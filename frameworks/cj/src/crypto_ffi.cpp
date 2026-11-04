@@ -875,7 +875,8 @@ namespace OHOS {
                 auto verify = FFIData::GetData<VerifyImpl>(id);
                 if (verify == nullptr) {
                     LOGE("[Verify] FFiOHOSVerifyVerify failed to get verify obj.");
-                    return HCF_INVALID_PARAMS;
+                    *errCode = HCF_INVALID_PARAMS;
+                    return false;
                 }
                 LOGD("[Verify] FFiOHOSVerifyVerify success");
                 return verify->Verify(data, signatureData, errCode);
