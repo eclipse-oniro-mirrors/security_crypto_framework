@@ -36,8 +36,6 @@
 #define MBEDTLS_ECC_FIELD_TYPE "Fp"
 #define ECC_PUBKEY_UNCOMPRESSED_PREFIX 0x04
 #define ECC_UNCOMPRESSED_POINT_LEN (1 + 2 * ECC_P256_COORDINATE_LEN)
-#define X509_FORMAT_PREFIX "X509|"
-#define UNCOMPRESSED_FORMAT "UNCOMPRESSED"
 
 #define EC_PRIVATE_K 6
 #define EC_PRIVATE_04_X_Y_K 7
@@ -234,24 +232,6 @@ static HcfResult WriteUncompressedPoint(const mbedtls_ecp_keypair *ecKey, HcfBlo
     }
     returnBlob->data = buf;
     returnBlob->len = olen;
-    return HCF_SUCCESS;
-}
-
-static HcfResult CheckEccPubKeyFormat(const char *format)
-{
-    if (format == NULL) {
-        return HCF_INVALID_PARAMS;
-    }
-    size_t prefixLen = strlen(X509_FORMAT_PREFIX);
-    if (strncmp(format, X509_FORMAT_PREFIX, prefixLen) != 0) {
-        LOGE("Invalid x509 prefix.");
-        return HCF_INVALID_PARAMS;
-    }
-    const char *suffix = format + prefixLen;
-    if (strcmp(suffix, UNCOMPRESSED_FORMAT) != 0) {
-        LOGE("Only UNCOMPRESSED format is supported.");
-        return HCF_INVALID_PARAMS;
-    }
     return HCF_SUCCESS;
 }
 

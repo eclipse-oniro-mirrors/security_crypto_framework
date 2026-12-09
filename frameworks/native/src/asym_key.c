@@ -293,6 +293,8 @@ static OH_Crypto_ErrCode CryptoAsymKeyGeneratorConvert(OH_CryptoAsymKeyGenerator
         if (retPubKey != HCF_SUCCESS) {
             HcfObjDestroy((*keyCtx)->pubKey);
             (*keyCtx)->pubKey = NULL;
+            HcfObjDestroy(*keyCtx);
+            *keyCtx = NULL;
             return GetOhCryptoErrCode(retPubKey);
         }
     }

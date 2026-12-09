@@ -55,6 +55,10 @@ static mbedtls_md_context_t *MbedtlsGetMdCtx(HcfMdSpi *self)
 
 static HcfResult MbedtlsEngineUpdateMd(HcfMdSpi *self, HcfBlob *input)
 {
+    if ((self == NULL) || (input == NULL)) {
+        LOGE("The input params is NULL!");
+        return HCF_INVALID_PARAMS;
+    }
     mbedtls_md_context_t *ctx = MbedtlsGetMdCtx(self);
     if (ctx == NULL) {
         LOGE("The CTX is NULL!");
