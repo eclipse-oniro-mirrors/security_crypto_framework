@@ -28,6 +28,10 @@ SymKeyImpl::~SymKeyImpl()
 
 int64_t SymKeyImpl::GetSymKeyObj()
 {
+    if (this->symKey_ == nullptr) {
+        ANI_LOGE_THROW(HCF_ERR_ANI, "symKey obj is nullptr!");
+        return 0;
+    }
     return reinterpret_cast<int64_t>(this->symKey_);
 }
 
@@ -42,6 +46,10 @@ void SymKeyImpl::ClearMem()
 
 int64_t SymKeyImpl::GetKeyObj()
 {
+    if (this->symKey_ == nullptr) {
+        ANI_LOGE_THROW(HCF_ERR_ANI, "symKey obj is nullptr!");
+        return 0;
+    }
     return reinterpret_cast<int64_t>(&this->symKey_->key);
 }
 

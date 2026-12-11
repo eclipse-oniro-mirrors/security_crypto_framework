@@ -152,6 +152,10 @@ string PubKeyImpl::GetEncodedPem(string_view format)
 
 int64_t PubKeyImpl::GetKeyObj()
 {
+    if (this->pubKey_ == nullptr) {
+        ANI_LOGE_THROW(HCF_ERR_ANI, "pubKey obj is nullptr!");
+        return 0;
+    }
     return reinterpret_cast<int64_t>(&this->pubKey_->base);
 }
 

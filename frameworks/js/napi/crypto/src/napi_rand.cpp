@@ -64,16 +64,12 @@ static void FreeCryptoFwkCtx(napi_env env, RandCtx *context)
         context->randomRef = nullptr;
     }
     if (context->seedBlob != nullptr) {
-        HcfFree(context->seedBlob->data);
-        context->seedBlob->data = nullptr;
-        context->seedBlob->len = 0;
+        HcfBlobDataClearAndFree(context->seedBlob);
         HcfFree(context->seedBlob);
         context->seedBlob = nullptr;
     }
     if (context->randBlob != nullptr) {
-        HcfFree(context->randBlob->data);
-        context->randBlob->data = nullptr;
-        context->randBlob->len = 0;
+        HcfBlobDataClearAndFree(context->randBlob);
         HcfFree(context->randBlob);
         context->randBlob = nullptr;
     }

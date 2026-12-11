@@ -194,6 +194,10 @@ PubKey PriKeyImpl::GetPubKeySync()
 
 int64_t PriKeyImpl::GetKeyObj()
 {
+    if (this->priKey_ == nullptr) {
+        ANI_LOGE_THROW(HCF_ERR_ANI, "priKey obj is nullptr!");
+        return 0;
+    }
     return reinterpret_cast<int64_t>(&this->priKey_->base);
 }
 

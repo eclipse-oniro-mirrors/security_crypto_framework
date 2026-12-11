@@ -104,9 +104,14 @@ static HcfResult KemEncapsulateExec(EVP_PKEY_CTX *ctx, HcfBlob *returnSharedSecr
         return HCF_ERR_CRYPTO_OPERATION;
     }
     returnWrappedKey->data = (uint8_t *)HcfMalloc(wrappedKeyLen, 0);
-    returnSharedSecret->data = (uint8_t *)HcfMalloc(sharedSecretLen, 0);
-    if (returnWrappedKey->data == NULL || returnSharedSecret->data == NULL) {
+    if (returnWrappedKey->data == NULL) {
         LOGE("Allocate encapsulate output memory failed.");
+        return HCF_ERR_MALLOC;
+    }
+    returnSharedSecret->data = (uint8_t *)HcfMalloc(sharedSecretLen, 0);
+    if (returnSharedSecret->data == NULL) {
+        LOGE("Allocate shared secret output memory failed.");
+        HcfFree(returnWrappedKey->data);
         return HCF_ERR_MALLOC;
     }
     returnWrappedKey->len = wrappedKeyLen;

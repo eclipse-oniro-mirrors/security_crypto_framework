@@ -74,16 +74,12 @@ static void FreeCryptoFwkCtx(napi_env env, MacCtx *context)
     }
     context->symKey = nullptr;
     if (context->inBlob != nullptr) {
-        HcfFree(context->inBlob->data);
-        context->inBlob->data = nullptr;
-        context->inBlob->len = 0;
+        HcfBlobDataClearAndFree(context->inBlob);
         HcfFree(context->inBlob);
         context->inBlob = nullptr;
     }
     if (context->outBlob != nullptr) {
-        HcfFree(context->outBlob->data);
-        context->outBlob->data = nullptr;
-        context->outBlob->len = 0;
+        HcfBlobDataClearAndFree(context->outBlob);
         HcfFree(context->outBlob);
         context->outBlob = nullptr;
     }

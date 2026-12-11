@@ -120,8 +120,6 @@ JSIValue CryptoFrameworkLiteModule::UpdateSync(const JSIValue thisVal, const JSI
 
     errCode = mdObj->update(mdObj, &inBlob);
     HcfBlobDataClearAndFree(&inBlob);
-    if (errCode != HCF_SUCCESS) {
-    }
 
     return ThrowErrorCodeResult(errCode);
 }
