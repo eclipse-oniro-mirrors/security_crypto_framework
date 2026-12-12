@@ -55,7 +55,7 @@ void CryptoEd25519VerifyTest::TearDown() {}
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -70,7 +70,7 @@ HcfObjectBase g_obj = {
 
 static const char *g_mock64Message = "ABCDABCDACBDABCDABCDABCDACBDABCDABCDABCDACBDABCDABCDABCDACBDABCD";
 static HcfBlob g_mock64Input = {
-    .data = (uint8_t *)g_mock64Message,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mock64Message)),
     .len = 65
 };
 
@@ -138,7 +138,7 @@ HWTEST_F(CryptoEd25519VerifyTest, CryptoEd25519VerifyTest003, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    verify->base.destroy((HcfObjectBase *)verify);
+    verify->base.destroy(reinterpret_cast<HcfObjectBase *>(verify));
 }
 
 HWTEST_F(CryptoEd25519VerifyTest, CryptoEd25519VerifyTest004, TestSize.Level0)
@@ -419,7 +419,7 @@ HWTEST_F(CryptoEd25519VerifyTest, CryptoEd25519VerifyTest016, TestSize.Level0)
     const char *algoName = verify->getAlgoName(nullptr);
     ASSERT_EQ(algoName, nullptr);
 
-    algoName = verify->getAlgoName((HcfVerify *)&g_obj);
+    algoName = verify->getAlgoName(reinterpret_cast<HcfVerify *>(&g_obj));
     ASSERT_EQ(algoName, nullptr);
 
     HcfObjDestroy(verify);
@@ -445,7 +445,7 @@ HWTEST_F(CryptoEd25519VerifyTest, CryptoEd25519VerifyTest018, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    ret = verify->init((HcfVerify *)&g_obj, nullptr, ed25519KeyPair_->pubKey);
+    ret = verify->init(reinterpret_cast<HcfVerify *>(&g_obj), nullptr, ed25519KeyPair_->pubKey);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(verify);

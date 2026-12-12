@@ -740,7 +740,7 @@ static HcfResult EngineRecover(HcfVerifySpi *self, HcfBlob *signatureData, HcfBl
         return HCF_ERR_CRYPTO_OPERATION;
     }
 
-    uint8_t *buf = (uint8_t *)HcfMalloc((uint32_t)bufLen, 0);
+    uint8_t *buf = (uint8_t *)HcfMalloc(bufLen, 0);
     if (buf == NULL) {
         LOGE("[error] HcfMalloc fail");
         return HCF_ERR_MALLOC;

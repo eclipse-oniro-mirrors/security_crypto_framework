@@ -54,7 +54,7 @@ void CryptoBrainPoolNoLengthSignTest::TearDown() {}
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -132,7 +132,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest003, Te
     HcfResult res = HcfSignCreate("ECC_BrainPoolP160r1|SHA256", &sign);
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
-    sign->base.destroy((HcfObjectBase *)sign);
+    sign->base.destroy(reinterpret_cast<HcfObjectBase *>(sign));
 }
 
 HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest004, TestSize.Level0)
@@ -187,7 +187,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest008, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    const char *algName = sign->getAlgoName((HcfSign *)&obj);
+    const char *algName = sign->getAlgoName(reinterpret_cast<HcfSign *>(&obj));
     ASSERT_EQ(algName, nullptr);
     HcfObjDestroy(sign);
 }
@@ -242,7 +242,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest011, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    res = sign->init((HcfSign *)(&obj), nullptr, keyPair->priKey);
+    res = sign->init(reinterpret_cast<HcfSign *>(&obj), nullptr, keyPair->priKey);
     ASSERT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(sign);
@@ -290,7 +290,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest014, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)(&obj));
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     HcfObjDestroy(sign);
 }
@@ -302,11 +302,11 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest015, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)(&obj));
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfBlob mockInput = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 1
     };
     res = sign->update(sign, &mockInput);
@@ -321,11 +321,11 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest016, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)(&obj));
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfBlob mockInput = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 1
     };
     res = sign->update(nullptr, &mockInput);
@@ -340,14 +340,14 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest017, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)(&obj));
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     HcfBlob mockInput = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 1
     };
 
-    res = sign->update((HcfSign *)(&obj), &mockInput);
+    res = sign->update(reinterpret_cast<HcfSign *>(&obj), &mockInput);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     HcfObjDestroy(sign);
 }
@@ -361,7 +361,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest018, Te
     ASSERT_NE(sign, nullptr);
 
     HcfBlob mockInput = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 1
     };
 
@@ -438,7 +438,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest021, Te
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
 
@@ -548,7 +548,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest025, Te
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = sign->sign((HcfSign *)(&obj), nullptr, &out);
+    res = sign->sign(reinterpret_cast<HcfSign *>(&obj), nullptr, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
     ASSERT_EQ(out.len, (const unsigned int)0);
@@ -633,7 +633,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest028, Te
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     HcfBlob out = {
@@ -690,7 +690,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest031, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(spiObj, nullptr);
 
-    res = spiObj->engineInit(spiObj, nullptr, (HcfPriKey *)&obj);
+    res = spiObj->engineInit(spiObj, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     HcfObjDestroy(spiObj);
 }
@@ -704,7 +704,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest032, Te
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -721,7 +721,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest033, Te
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate((HcfSignSpi *)&obj, &input);
@@ -750,7 +750,7 @@ HWTEST_F(CryptoBrainPoolNoLengthSignTest, CryptoBrainPoolNoLengthSignTest035, Te
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };

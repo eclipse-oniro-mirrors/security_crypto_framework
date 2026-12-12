@@ -49,7 +49,7 @@ HcfKeyPair *CryptoEccSignSubTest::ecc521KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -769,7 +769,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest442, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = sign->sign((HcfSign *)(&obj), nullptr, &out);
+    res = sign->sign(reinterpret_cast<HcfSign *>(&obj), nullptr, &out);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -833,7 +833,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest445, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -881,7 +881,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest447, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -942,7 +942,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest448, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -985,7 +985,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest927, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
 
@@ -1025,7 +1025,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest928, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -1098,7 +1098,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1005, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(spiObj, nullptr);
 
-    res = spiObj->engineInit(spiObj, nullptr, (HcfPriKey *)&obj);
+    res = spiObj->engineInit(spiObj, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -1120,7 +1120,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1006, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -1145,7 +1145,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1007, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate((HcfSignSpi *)&obj, &input);
@@ -1190,7 +1190,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1009, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -1311,7 +1311,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1101, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -1406,7 +1406,7 @@ HWTEST_F(CryptoEccSignSubTest, CryptoEccSignSubTest1102, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);

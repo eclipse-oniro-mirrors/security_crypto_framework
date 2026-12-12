@@ -53,14 +53,14 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest001, TestSize.Level0)
     ret = HcfCipherCreate("Blowfish|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest002, TestSize.Level0)
@@ -84,8 +84,8 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest002, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest003, TestSize.Level0)
@@ -108,14 +108,14 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest003, TestSize.Level0)
     ret = HcfCipherCreate("Blowfish|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest004, TestSize.Level0)
@@ -138,14 +138,14 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest004, TestSize.Level0)
     ret = HcfCipherCreate("Blowfish|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest005, TestSize.Level0)
@@ -153,7 +153,7 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest005, TestSize.Level0)
     uint8_t iv[SYM_ALG_IV_LEN] = {0};
     uint8_t keyMaterial[32] = {0};
     for (size_t i = 0; i < sizeof(keyMaterial); i++) {
-        keyMaterial[i] = (uint8_t)(i & 0xff);
+        keyMaterial[i] = static_cast<uint8_t>(i & 0xff);
     }
     uint8_t cipherText[SYM_ALG_CIPHER_TEXT_MAX_LEN] = {0};
     int cipherTextLen = SYM_ALG_CIPHER_TEXT_MAX_LEN;
@@ -171,14 +171,14 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest005, TestSize.Level0)
     ret = HcfCipherCreate("Blowfish|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest006, TestSize.Level0)
@@ -198,7 +198,7 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest006, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|ECB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -228,13 +228,13 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest007, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|ECB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
     EXPECT_EQ(cipherTextBlob.len, sizeof(plaintext));
 
-    ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &cipherTextBlob, &decryptedBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -272,7 +272,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest008, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -307,7 +309,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest009, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -340,7 +344,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest010, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|OFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -373,7 +379,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest011, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|OFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -406,7 +414,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest012, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|CFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -439,7 +449,9 @@ HWTEST_F(CryptoBlowfishCipherTest, CryptoBlowfishCipherTest013, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("Blowfish|CFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);

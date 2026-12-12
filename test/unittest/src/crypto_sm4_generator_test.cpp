@@ -67,7 +67,7 @@ static int32_t GenerateSymKey(const char *algoName, HcfSymKey **key)
     if (ret != 0) {
         LOGE("generateSymKey failed!");
     }
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
     return ret;
 }
 

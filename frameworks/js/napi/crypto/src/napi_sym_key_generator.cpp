@@ -215,6 +215,10 @@ static void AsyncKeyReturn(napi_env env, napi_status status, void *data)
     SymKeyGeneratorFwkCtx context = static_cast<SymKeyGeneratorFwkCtx>(data);
     NapiSymKey *napiSymKey = new (std::nothrow) NapiSymKey(context->returnSymKey);
     if (napiSymKey == nullptr) {
+        if (context->returnSymKey != nullptr) {
+            HcfObjDestroy(context->returnSymKey);
+            context->returnSymKey = nullptr;
+        }
         FreeSymKeyGeneratorFwkCtx(env, context);
         NAPI_LOG_THROW(env, HCF_ERR_MALLOC, "new napi sym key failed.");
         return;

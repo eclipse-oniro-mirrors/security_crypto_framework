@@ -91,11 +91,11 @@ static void FreeCryptoFwkCtx(napi_env env, MacCtx *context)
 static void FreeMacParams(HcfMacParamsSpec *params)
 {
     if (strcmp(params->algName, "HMAC") == 0) {
-        HcfFree(static_cast<void *>(const_cast<char *>(((HcfHmacParamsSpec *)params)->mdName)));
-        ((HcfHmacParamsSpec *)params)->mdName = nullptr;
+        HcfFree(static_cast<void *>(const_cast<char *>((reinterpret_cast<HcfHmacParamsSpec *>(params))->mdName)));
+        (reinterpret_cast<HcfHmacParamsSpec *>(params))->mdName = nullptr;
     } else if (strcmp(params->algName, "CMAC") == 0) {
-        HcfFree(static_cast<void *>(const_cast<char *>(((HcfCmacParamsSpec *)params)->cipherName)));
-        ((HcfCmacParamsSpec *)params)->cipherName = nullptr;
+        HcfFree(static_cast<void *>(const_cast<char *>((reinterpret_cast<HcfCmacParamsSpec *>(params))->cipherName)));
+        (reinterpret_cast<HcfCmacParamsSpec *>(params))->cipherName = nullptr;
     }
     HcfFree(params);
 }

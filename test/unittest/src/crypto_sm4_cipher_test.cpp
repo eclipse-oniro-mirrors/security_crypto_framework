@@ -64,9 +64,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest004, TestSize.Level0)
     ret = Sm4Encrypt(cipher, key, nullptr, cipherText, &cipherTextLen);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest005, TestSize.Level0)
@@ -93,9 +93,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest005, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest006, TestSize.Level0)
@@ -122,9 +122,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest006, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest007, TestSize.Level0)
@@ -151,9 +151,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest007, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest008, TestSize.Level0)
@@ -180,9 +180,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest008, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest009, TestSize.Level0)
@@ -209,9 +209,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest009, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest016, TestSize.Level0)
@@ -238,9 +238,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest016, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest017, TestSize.Level0)
@@ -267,9 +267,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest017, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest018, TestSize.Level0)
@@ -296,9 +296,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest018, TestSize.Level0)
     ret = Sm4Decrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest022, TestSize.Level0)
@@ -322,9 +322,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest022, TestSize.Level0)
     ret = Sm4NoUpdateEncrypt(cipher, key, nullptr, cipherText, &cipherTextLen);
     EXPECT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest023, TestSize.Level0)
@@ -351,9 +351,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest023, TestSize.Level0)
     ret = Sm4NoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest024, TestSize.Level0)
@@ -380,9 +380,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest024, TestSize.Level0)
     ret = Sm4NoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest025, TestSize.Level0)
@@ -409,9 +409,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest025, TestSize.Level0)
     ret = Sm4NoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest026, TestSize.Level0)
@@ -438,9 +438,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest026, TestSize.Level0)
     ret = Sm4NoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest027, TestSize.Level0)
@@ -467,9 +467,9 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest027, TestSize.Level0)
     ret = Sm4NoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest044, TestSize.Level0)
@@ -658,7 +658,7 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest065, TestSize.Level0)
     EXPECT_EQ(retkey, 0);
     res = HcfCipherSm4GeneratorSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(nullptr, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    res = cipher->init(nullptr, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(key);
@@ -713,7 +713,7 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest069, TestSize.Level0)
     };
 
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
 
     retkey = GenerateSymKeyForSm4("SM4_128", &key);
     EXPECT_EQ(retkey, 0);
@@ -762,7 +762,7 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest071, TestSize.Level0)
     };
 
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
 
     retkey = GenerateSymKeyForSm4("SM4_128", &key);
     EXPECT_EQ(retkey, 0);
@@ -784,7 +784,7 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest073, TestSize.Level0)
         .md = HCF_OPENSSL_DIGEST_SM3,
     };
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob out = { .data = nullptr, .len = 0 };
     res = HcfCipherSm4GeneratorSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -803,7 +803,7 @@ HWTEST_F(CryptoSM4CipherTest, CryptoSm4CipherTest074, TestSize.Level0)
         .md = HCF_OPENSSL_DIGEST_SM3,
     };
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
 
     res = HcfCipherSm4GeneratorSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);

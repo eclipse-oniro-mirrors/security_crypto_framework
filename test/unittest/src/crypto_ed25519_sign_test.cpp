@@ -58,13 +58,13 @@ void CryptoEd25519SignTest::TearDown() {}
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
 static const char *g_mock64Message = "ABCDABCDACBDABCDABCDABCDACBDABCDABCDABCDACBDABCDABCDABCDACBDABCD";
 static HcfBlob g_mock64Input = {
-    .data = (uint8_t *)g_mock64Message,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mock64Message)),
     .len = 65
 };
 
@@ -140,7 +140,7 @@ HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest003, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    sign->base.destroy((HcfObjectBase *)sign);
+    sign->base.destroy(reinterpret_cast<HcfObjectBase *>(sign));
 }
 
 HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest004, TestSize.Level0)
@@ -294,7 +294,7 @@ HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest008, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -380,7 +380,7 @@ HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest009, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     ret = sign->update(sign, &input);
@@ -513,7 +513,7 @@ HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest017, TestSize.Level0)
     const char *algoName = sign->getAlgoName(nullptr);
     ASSERT_EQ(algoName, nullptr);
 
-    algoName = sign->getAlgoName((HcfSign *)&g_obj);
+    algoName = sign->getAlgoName(reinterpret_cast<HcfSign *>(&g_obj));
     ASSERT_EQ(algoName, nullptr);
 
     HcfObjDestroy(sign);
@@ -539,7 +539,7 @@ HWTEST_F(CryptoEd25519SignTest, CryptoEd25519SignTest019, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    ret = sign->init((HcfSign *)&g_obj, nullptr, ed25519KeyPair_->priKey);
+    ret = sign->init(reinterpret_cast<HcfSign *>(&g_obj), nullptr, ed25519KeyPair_->priKey);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(sign);

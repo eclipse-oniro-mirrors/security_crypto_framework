@@ -502,12 +502,12 @@ HWTEST_F(CryptoAsymKeyCovTest, DestroyRsaCommParamsSpecTest001, TestSize.Level0)
     ASSERT_NE(spec, nullptr);
     (void)memset_s(spec, sizeof(HcfRsaCommParamsSpec), 0, sizeof(HcfRsaCommParamsSpec));
     const char *algNameStr = "RSA";
-    spec->base.algName = (char *)HcfMalloc(strlen(algNameStr) + 1, 0);
+    spec->base.algName = reinterpret_cast<char *>(HcfMalloc(strlen(algNameStr) + 1, 0));
     ASSERT_NE(spec->base.algName, nullptr);
     (void)strcpy_s(spec->base.algName, strlen(algNameStr) + 1, algNameStr);
     spec->base.specType = HCF_COMMON_PARAMS_SPEC;
     uint8_t nData[] = {0x00, 0x01};
-    spec->n.data = (uint8_t *)HcfMalloc(sizeof(nData), 0);
+    spec->n.data = reinterpret_cast<uint8_t *>(HcfMalloc(sizeof(nData), 0));
     ASSERT_NE(spec->n.data, nullptr);
     (void)memcpy_s(spec->n.data, sizeof(nData), nData, sizeof(nData));
     spec->n.len = sizeof(nData);

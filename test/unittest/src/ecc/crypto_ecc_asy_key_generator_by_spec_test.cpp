@@ -413,7 +413,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest1
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest102_2, TestSize.Level0)
@@ -429,7 +429,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest1
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest102_3, TestSize.Level0)
@@ -445,7 +445,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest1
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest102_4, TestSize.Level0)
@@ -461,7 +461,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest1
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 // for test:generator函数指针测试（异常）
@@ -928,7 +928,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 
     HcfObjDestroy(generator);
 }
@@ -949,7 +949,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(pubKey, nullptr);
 
-    pubKey->base.base.destroy((HcfObjectBase *)(&(pubKey->base.base)));
+    pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(pubKey->base.base)));
 
     HcfObjDestroy(generator);
 }
@@ -970,7 +970,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(priKey, nullptr);
 
-    priKey->base.base.destroy((HcfObjectBase *)(&(priKey->base.base)));
+    priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(priKey->base.base)));
 
     HcfObjDestroy(generator);
 }
@@ -991,7 +991,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 
     HcfObjDestroy(generator);
 }
@@ -1012,7 +1012,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(pubKey, nullptr);
 
-    pubKey->base.base.destroy((HcfObjectBase *)(&(pubKey->base.base)));
+    pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(pubKey->base.base)));
 
     HcfObjDestroy(generator);
 }
@@ -1033,7 +1033,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(priKey, nullptr);
 
-    priKey->base.base.destroy((HcfObjectBase *)(&(priKey->base.base)));
+    priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(priKey->base.base)));
 
     HcfObjDestroy(generator);
 }
@@ -1146,7 +1146,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -1169,7 +1169,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -1407,7 +1407,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *format = keyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = keyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
 
     ASSERT_EQ(format, nullptr);
 
@@ -1601,7 +1601,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecTest, CryptoEccAsyKeyGeneratorBySpecTest3
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *algName = keyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = keyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
 
     ASSERT_EQ(algName, nullptr);
 

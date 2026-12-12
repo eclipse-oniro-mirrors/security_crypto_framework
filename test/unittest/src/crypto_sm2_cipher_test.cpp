@@ -148,7 +148,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest007, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -169,7 +169,8 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest008, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, (enum HcfCryptoMode)123, (HcfKey *)keyPair->pubKey, nullptr);
+    HcfKey *tmpKey = reinterpret_cast<HcfKey *>(keyPair->pubKey);
+    res = cipher->init(cipher, static_cast<HcfCryptoMode>(123), tmpKey, nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -190,7 +191,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest009, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -212,7 +213,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest010, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -233,7 +234,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest011, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -254,7 +255,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest012, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(nullptr, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(nullptr, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -280,7 +281,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest013, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(aesCipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(aesCipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -312,12 +313,12 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest015, TestSize.Level0)
     res = generator->generateKeyPair(generator, nullptr, &keyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->update(cipher, &input, &encoutput);
     EXPECT_NE(res, HCF_SUCCESS);
@@ -343,13 +344,13 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest016, TestSize.Level0)
     EXPECT_NE(keyPair->priKey, nullptr);
     EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &input, &encoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -359,12 +360,12 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest016, TestSize.Level0)
     cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &encoutput, &decoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+    EXPECT_STREQ(reinterpret_cast<char *>(plan), reinterpret_cast<char *>(decoutput.data));
 
     HcfFree(encoutput.data);
     HcfFree(decoutput.data);
@@ -387,9 +388,9 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest017, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
@@ -399,13 +400,13 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest017, TestSize.Level0)
     HcfObjDestroy(generator);
     HcfObjDestroy(keyPair);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)dupKeyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(dupKeyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &input, &encoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -415,12 +416,12 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest017, TestSize.Level0)
     cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)dupKeyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(dupKeyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &encoutput, &decoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+    EXPECT_STREQ(reinterpret_cast<char *>(plan), reinterpret_cast<char *>(decoutput.data));
 
     HcfFree(encoutput.data);
     HcfFree(decoutput.data);
@@ -442,7 +443,9 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest018, TestSize.Level0)
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init((HcfCipher *)generator, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    HcfCipher *tmpCipher = reinterpret_cast<HcfCipher *>(generator);
+    HcfKey *tmpKey = reinterpret_cast<HcfKey *>(keyPair->pubKey);
+    res = cipher->init(tmpCipher, ENCRYPT_MODE, tmpKey, nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(generator);
@@ -467,9 +470,9 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest019, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     res = cipher->doFinal(cipher, &input, nullptr);
@@ -497,13 +500,13 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest020, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "12312123123";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfBlob blob;
-    res = cipher->doFinal((HcfCipher *)generator, &input, &blob);
+    res = cipher->doFinal(reinterpret_cast<HcfCipher *>(generator), &input, &blob);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -533,9 +536,9 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest022, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -556,7 +559,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest023, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(nullptr, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(nullptr, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -603,7 +606,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest025, TestSize.Level0)
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, nullptr, &encoutput);
     EXPECT_NE(res, HCF_SUCCESS);
@@ -633,8 +636,8 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest026, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(nullptr, &input, &encoutput);
     EXPECT_NE(res, HCF_SUCCESS);
@@ -705,7 +708,8 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest031, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, (enum HcfCryptoMode)123, (HcfKey *)sm2256KeyPair_->pubKey, nullptr);
+    HcfKey *tmpKey = reinterpret_cast<HcfKey *>(sm2256KeyPair_->pubKey);
+    res = cipher->init(cipher, static_cast<HcfCryptoMode>(123), tmpKey, nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(cipher);
@@ -737,7 +741,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest033, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)sm2256KeyPair_->priKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(sm2256KeyPair_->priKey), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(cipher);
@@ -753,7 +757,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest034, TestSize.Level0)
     };
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
@@ -791,7 +795,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest036, TestSize.Level0)
     };
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -834,7 +838,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest038, TestSize.Level0)
     };
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 0
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -881,7 +885,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest042, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -905,7 +909,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest048, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(cipher, SM2_MD_NAME_STR, &returnStr);
@@ -933,7 +937,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest049, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(cipher, OAEP_MGF1_PSRC_UINT8ARR, &returnStr);
@@ -961,7 +965,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest050, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->getCipherSpecString(cipher, SM2_MD_NAME_STR, nullptr);
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
@@ -987,7 +991,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest051, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(nullptr, SM2_MD_NAME_STR, &returnStr);
@@ -1015,7 +1019,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest052, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(cipher, SM2_MD_NAME_STR, &returnStr);
@@ -1043,7 +1047,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest052, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(cipher, OAEP_MGF1_PSRC_UINT8ARR, &returnStr);
@@ -1071,7 +1075,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest054, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->getCipherSpecString(cipher, SM2_MD_NAME_STR, nullptr);
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
@@ -1097,7 +1101,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest055, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(nullptr, SM2_MD_NAME_STR, &returnStr);
@@ -1125,7 +1129,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest056, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob returnUint8Array = {.data = nullptr, .len = 0};
     res = cipher->getCipherSpecUint8Array(cipher, SM2_MD_NAME_STR, &returnUint8Array);
@@ -1153,7 +1157,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest057, TestSize.Level0)
     };
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pSource = {.data = nullptr, .len = 0};
     res = cipher->setCipherSpecUint8Array(cipher, SM2_MD_NAME_STR, pSource);
@@ -1179,7 +1183,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest058, TestSize.Level0)
     EXPECT_NE(keyPair->priKey, nullptr);
     EXPECT_NE(keyPair->pubKey, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipherGeneratorSpi *cipher = nullptr;
     HcfCipherAttr params = {
@@ -1189,7 +1193,7 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest058, TestSize.Level0)
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     char *returnStr = nullptr;
     res = cipher->getCipherSpecString(cipher, SM2_MD_NAME_STR, &returnStr);
@@ -1203,12 +1207,12 @@ HWTEST_F(CryptoSm2CipherTest, CryptoSm2CipherTest058, TestSize.Level0)
     cipher = nullptr;
     res = HcfCipherSm2CipherSpiCreate(&params, &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &encoutput, &decoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+    EXPECT_STREQ(reinterpret_cast<char *>(plan), reinterpret_cast<char *>(decoutput.data));
 
     HcfFree(encoutput.data);
     HcfFree(decoutput.data);

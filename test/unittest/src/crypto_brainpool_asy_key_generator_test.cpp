@@ -192,7 +192,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest004, TestSize.Level0)
@@ -284,7 +284,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 }
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest015, TestSize.Level0)
@@ -325,7 +325,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -369,7 +369,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest023, TestSize.Level0)
 {
-    const char *format = g_160r1KeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = g_160r1KeyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 }
 
@@ -387,7 +387,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest026, TestSize.Level0)
 {
-    const char *algName = g_160r1KeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = g_160r1KeyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 }
 
@@ -416,7 +416,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest029, TestSize.Level0)
 {
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_160r1KeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    HcfResult res = g_160r1KeyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
@@ -461,7 +461,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
     HcfObjDestroy(keyPair);
 }
 
@@ -487,7 +487,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -531,7 +531,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest040, TestSize.Level0)
 {
-    const char *format = g_160r1KeyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = g_160r1KeyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 }
 
@@ -549,7 +549,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest043, TestSize.Level0)
 {
-    const char *algName = g_160r1KeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = g_160r1KeyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 }
 
@@ -578,7 +578,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest046, TestSize.Level0)
 {
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_160r1KeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    HcfResult res = g_160r1KeyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -683,7 +683,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 }
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest057, TestSize.Level0)
@@ -695,7 +695,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)keyPair);
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(keyPair));
 }
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest058, TestSize.Level0)
@@ -726,7 +726,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -770,7 +770,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest065, TestSize.Level0)
 {
-    const char *format = g_160r1ConvertKeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = g_160r1ConvertKeyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 }
 
@@ -788,7 +788,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest068, TestSize.Level0)
 {
-    const char *algName = g_160r1ConvertKeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = g_160r1ConvertKeyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 }
 
@@ -817,7 +817,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest071, TestSize.Level0)
 {
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_160r1ConvertKeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    HcfResult res = g_160r1ConvertKeyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
@@ -865,7 +865,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
     HcfObjDestroy(keyPair);
 }
 
@@ -884,7 +884,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -930,7 +930,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest082, TestSize.Level0)
 {
-    const char *format = g_160r1ConvertKeyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = g_160r1ConvertKeyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 }
 
@@ -948,7 +948,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest085, TestSize.Level0)
 {
-    const char *format = g_160r1ConvertKeyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *format = g_160r1ConvertKeyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 }
 
@@ -979,7 +979,7 @@ HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest0
 HWTEST_F(CryptoBrainPoolAsyKeyGeneratorTest, CryptoBrainPoolAsyKeyGeneratorTest088, TestSize.Level0)
 {
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult res = g_160r1ConvertKeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    HcfResult res = g_160r1ConvertKeyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);

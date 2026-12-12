@@ -28,7 +28,7 @@ extern "C" {
 
 class HcfMock final {
 public:
-    MOCK_METHOD(void *, HcfMalloc, (uint32_t, char));
+    MOCK_METHOD(void *, HcfMalloc, (size_t, char));
     MOCK_METHOD(int, OpensslEvpMdCtxSize, (const EVP_MD_CTX *));
     MOCK_METHOD(bool, HcfIsClassMatch, (const HcfObjectBase *, const char *));
     MOCK_METHOD(bool, HcfIsStrValid, (const char *, uint32_t));
@@ -62,7 +62,7 @@ extern HcfMock *g_mock;
 void SetMock(HcfMock *mock);
 void ResetMock(void);
 
-void *__real_HcfMalloc(uint32_t size, char val);
+void *__real_HcfMalloc(size_t size, char val);
 int __real_OpensslEvpMdCtxSize(const EVP_MD_CTX *ctx);
 bool __real_HcfIsClassMatch(const HcfObjectBase *obj, const char *className);
 bool __real_HcfIsStrValid(const char *str, uint32_t maxLen);

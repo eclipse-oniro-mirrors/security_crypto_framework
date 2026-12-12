@@ -71,7 +71,7 @@ static HcfResult BuildHmacParamsSpecFromObject(JSIValue specObj, HcfMacParamsSpe
     }
     tmp->base.algName = "HMAC";
     tmp->mdName = mdNameCopy;
-    *paramsSpec = (HcfMacParamsSpec *)tmp;
+    *paramsSpec = reinterpret_cast<HcfMacParamsSpec *>(tmp);
     JSI::ReleaseString(algName);
     JSI::ReleaseString(mdName);
     return HCF_SUCCESS;
@@ -82,7 +82,7 @@ static void FreeMacParams(HcfMacParamsSpec *paramsSpec)
     if (paramsSpec == nullptr) {
         return;
     }
-    HcfHmacParamsSpec *hmac = (HcfHmacParamsSpec *)paramsSpec;
+    HcfHmacParamsSpec *hmac = reinterpret_cast<HcfHmacParamsSpec *>(paramsSpec);
     if (hmac->mdName != nullptr) {
         HcfFree(const_cast<void *>(static_cast<const void *>(hmac->mdName)));
         hmac->mdName = nullptr;
@@ -166,7 +166,7 @@ JSIValue CryptoFrameworkLiteModule::MacInit(const JSIValue thisVal, const JSIVal
         LOGE("MacInit promise is not supported.");
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_NOT_SUPPORT), "MacInit promise is not supported.");
     }
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
@@ -174,8 +174,7 @@ JSIValue CryptoFrameworkLiteModule::MacInit(const JSIValue thisVal, const JSIVal
 
     HcfSymKey *symKey = nullptr;
     if (JSI::ValueIsObject(args[ARRAY_INDEX_ZERO])) {
-        symKey = reinterpret_cast<HcfSymKey *>(
-            (uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ZERO], "keyObj"));
+        symKey = GetValidObjFromJSI<HcfSymKey *>(args[ARRAY_INDEX_ZERO], "keyObj", JSI_ALG_SYM_KEY);
     }
     if (symKey == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
@@ -197,15 +196,14 @@ JSIValue CryptoFrameworkLiteModule::MacInitSync(const JSIValue thisVal, const JS
     if ((args == nullptr) || (argsNum != ARRAY_INDEX_ONE)) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacInitSync args is null!");
     }
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacInitSync macObj is null!");
     }
 
     HcfSymKey *symKey = nullptr;
     if (JSI::ValueIsObject(args[ARRAY_INDEX_ZERO])) {
-        symKey = reinterpret_cast<HcfSymKey *>(
-            (uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ZERO], "keyObj"));
+        symKey = GetValidObjFromJSI<HcfSymKey *>(args[ARRAY_INDEX_ZERO], "keyObj", JSI_ALG_SYM_KEY);
     }
     if (symKey == nullptr) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacInitSync symKey is null!");
@@ -228,7 +226,7 @@ JSIValue CryptoFrameworkLiteModule::MacUpdate(const JSIValue thisVal, const JSIV
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_NOT_SUPPORT),
             "MacUpdate promise is not supported.");
     }
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
@@ -258,7 +256,7 @@ JSIValue CryptoFrameworkLiteModule::MacUpdateSync(const JSIValue thisVal, const 
     if ((args == nullptr) || (argsNum != ARRAY_INDEX_ONE)) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacUpdateSync args is null!");
     }
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacUpdateSync macObj is null!");
     }
@@ -287,7 +285,7 @@ JSIValue CryptoFrameworkLiteModule::MacDoFinal(const JSIValue thisVal, const JSI
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_NOT_SUPPORT),
             "MacDoFinal promise is not supported.");
     }
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ZERO], HCF_INVALID_PARAMS, JSI::CreateUndefined());
         return JSI::CreateUndefined();
@@ -310,7 +308,7 @@ JSIValue CryptoFrameworkLiteModule::MacDoFinalSync(const JSIValue thisVal, const
 {
     (void)args;
     (void)argsNum;
-    HcfMac *macObj = reinterpret_cast<HcfMac *>((uint32_t)JSI::GetNumberProperty(thisVal, "macObj"));
+    HcfMac *macObj = GetValidObjFromJSI<HcfMac *>(thisVal, "macObj", JSI_ALG_MAC);
     if (macObj == nullptr) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "MacDoFinalSync macObj is null!");
     }

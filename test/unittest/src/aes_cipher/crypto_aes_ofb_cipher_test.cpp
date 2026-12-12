@@ -69,9 +69,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest001, TestSize.Level0)
     ret = AesDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest002, TestSize.Level0)
@@ -102,9 +102,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest002, TestSize.Level0)
     ret = AesDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest003, TestSize.Level0)
@@ -135,9 +135,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest003, TestSize.Level0)
     ret = AesDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest004, TestSize.Level0)
@@ -168,9 +168,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest004, TestSize.Level0)
     ret = AesNoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest005, TestSize.Level0)
@@ -201,9 +201,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest005, TestSize.Level0)
     ret = AesNoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest006, TestSize.Level0)
@@ -234,9 +234,9 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest006, TestSize.Level0)
     ret = AesNoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest007, TestSize.Level0)
@@ -267,8 +267,8 @@ HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest007, TestSize.Level0)
     ret = CompareFileContent();
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoAesOfbCipherTest, CryptoAesOfbCipherTest008, TestSize.Level0)

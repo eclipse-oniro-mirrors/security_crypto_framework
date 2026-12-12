@@ -52,7 +52,7 @@ void CryptoBrainPoolNoLengthVerifyTest::TearDown() {}
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -132,7 +132,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest003
 
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
-    verify->base.destroy((HcfObjectBase *)verify);
+    verify->base.destroy(reinterpret_cast<HcfObjectBase *>(verify));
 }
 
 HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest004, TestSize.Level0)
@@ -191,7 +191,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest008
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    const char *algName = verify->getAlgoName((HcfVerify *)(&obj));
+    const char *algName = verify->getAlgoName(reinterpret_cast<HcfVerify *>(&obj));
     ASSERT_EQ(algName, nullptr);
     HcfObjDestroy(verify);
 }
@@ -247,7 +247,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest011
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    res = verify->init((HcfVerify *)(&obj), nullptr, keyPair->pubKey);
+    res = verify->init(reinterpret_cast<HcfVerify *>(&obj), nullptr, keyPair->pubKey);
     ASSERT_NE(res, HCF_SUCCESS);
     HcfObjDestroy(verify);
     HcfObjDestroy(keyPair);
@@ -309,7 +309,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest014
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    res = verify->init(verify, nullptr, (HcfPubKey *)&obj);
+    res = verify->init(verify, nullptr, reinterpret_cast<HcfPubKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(verify);
@@ -378,7 +378,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest017
     res = verify->init(verify, nullptr, keyPair->pubKey);
     ASSERT_NE(res, HCF_INVALID_PARAMS);
 
-    res = verify->update((HcfVerify *)(&obj), &g_mockInput);
+    res = verify->update(reinterpret_cast<HcfVerify *>(&obj), &g_mockInput);
     ASSERT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(verify);
@@ -451,7 +451,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest020
     ASSERT_NE(res, HCF_INVALID_PARAMS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     res = verify->update(verify, &input);
@@ -632,7 +632,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest024
     res = verify->update(verify, &g_mockInput);
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    bool flag = verify->verify((HcfVerify *)&obj, nullptr, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), nullptr, &out);
     ASSERT_NE(flag, true);
 
     HcfFree(out.data);
@@ -676,7 +676,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest025
     res = verify->init(verify, nullptr, keyPair->pubKey);
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    bool flag = verify->verify((HcfVerify *)(&obj), nullptr, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), nullptr, &out);
     ASSERT_NE(flag, true);
 
     HcfFree(out.data);
@@ -725,7 +725,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest026
         .len = 1
     };
 
-    bool flag = verify->verify((HcfVerify *)(&obj), &input, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), &input, &out);
     ASSERT_NE(flag, true);
 
     HcfFree(out.data);
@@ -778,7 +778,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest029
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    res = spiObj->engineInit((HcfVerifySpi *)&obj, nullptr, (HcfPubKey *)&obj);
+    res = spiObj->engineInit((HcfVerifySpi *)&obj, nullptr, reinterpret_cast<HcfPubKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -795,7 +795,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest030
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -813,7 +813,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest031
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate((HcfVerifySpi *)&obj, &input);
@@ -844,7 +844,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest033
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -863,7 +863,7 @@ HWTEST_F(CryptoBrainPoolNoLengthVerifyTest, CryptoBrainPoolNoLengthVerifyTest034
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     bool isOk = spiObj->engineVerify((HcfVerifySpi *)&obj, &input, &input);

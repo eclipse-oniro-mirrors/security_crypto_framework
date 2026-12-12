@@ -61,8 +61,9 @@ static HcfResult ConstructEcc224CommParamsSpec(HcfEccCommParamsSpec **spec)
     eccCommSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
     eccCommSpec->field = reinterpret_cast<HcfECField *>(tmpField);
     eccCommSpec->field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.len = NID_secp224r1_len;
+    tmpField = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
+    tmpField->p.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+    (reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field))->p.len = NID_secp224r1_len;
     eccCommSpec->a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccCommSpec->a.len = NID_secp224r1_len;
     eccCommSpec->b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);

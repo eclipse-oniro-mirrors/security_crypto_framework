@@ -639,6 +639,8 @@ static void ConvertKeyAsyncWorkReturn(napi_env env, napi_status status, void *da
         NapiKeyPair *napiKeyPair = new (std::nothrow) NapiKeyPair(ctx->returnKeyPair);
         if (napiKeyPair == nullptr) {
             NAPI_LOG_THROW(env, HCF_ERR_MALLOC, "new napi key pair failed!");
+            HcfObjDestroy(ctx->returnKeyPair);
+            ctx->returnKeyPair = nullptr;
             FreeConvertKeyCtx(env, ctx);
             return;
         }

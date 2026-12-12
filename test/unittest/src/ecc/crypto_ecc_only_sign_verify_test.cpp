@@ -90,7 +90,7 @@ static void EccOnlySignVerifyDigestTest(const char *keyAlgoName, const char *mdN
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -664,7 +664,7 @@ HWTEST_F(CryptoEccOnlySignVerifyTest, CryptoEccOnlySignVerifyDigestTest026, Test
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only sign test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -721,7 +721,7 @@ HWTEST_F(CryptoEccOnlySignVerifyTest, CryptoEccOnlySignVerifyDigestTest027, Test
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only sign test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -765,7 +765,7 @@ HWTEST_F(CryptoEccOnlySignVerifyTest, CryptoEccOnlySignVerifyDigestTest028, Test
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only sign test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -815,7 +815,7 @@ HWTEST_F(CryptoEccOnlySignVerifyTest, CryptoEccOnlySignVerifyDigestTest029, Test
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -867,7 +867,7 @@ HWTEST_F(CryptoEccOnlySignVerifyTest, CryptoEccOnlySignVerifyDigestTest030, Test
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is ecc only verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;

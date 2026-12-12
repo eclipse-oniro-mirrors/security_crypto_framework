@@ -48,7 +48,7 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest001, TestSize.Level0)
 
     uint8_t keyMaterial[16] = {0};
     for (int i = 0; i < 16; i++) {
-        keyMaterial[i] = (uint8_t)(i + 1);
+        keyMaterial[i] = static_cast<uint8_t>(i + 1);
     }
     int ret = SymAlgConvertSymKey("CAST", keyMaterial, sizeof(keyMaterial), &key);
     ASSERT_EQ(ret, 0);
@@ -56,14 +56,14 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest001, TestSize.Level0)
     ret = HcfCipherCreate("CAST|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest002, TestSize.Level0)
@@ -76,7 +76,7 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest002, TestSize.Level0)
 
     uint8_t keyMaterial[16] = {0};
     for (int i = 0; i < 16; i++) {
-        keyMaterial[i] = (uint8_t)(i + 1);
+        keyMaterial[i] = static_cast<uint8_t>(i + 1);
     }
     int ret = SymAlgConvertSymKey("CAST", keyMaterial, sizeof(keyMaterial), &key);
     ASSERT_EQ(ret, 0);
@@ -90,8 +90,8 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest002, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest003, TestSize.Level0)
@@ -99,7 +99,7 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest003, TestSize.Level0)
     uint8_t iv[SYM_ALG_IV_LEN] = {0};
     uint8_t keyMaterial[16] = {0};
     for (int i = 0; i < 16; i++) {
-        keyMaterial[i] = (uint8_t)(i + 1);
+        keyMaterial[i] = static_cast<uint8_t>(i + 1);
     }
     uint8_t cipherText[SYM_ALG_CIPHER_TEXT_MAX_LEN] = {0};
     int cipherTextLen = SYM_ALG_CIPHER_TEXT_MAX_LEN;
@@ -117,14 +117,14 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest003, TestSize.Level0)
     ret = HcfCipherCreate("CAST|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest004, TestSize.Level0)
@@ -147,14 +147,14 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest004, TestSize.Level0)
     ret = HcfCipherCreate("CAST|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest005, TestSize.Level0)
@@ -172,7 +172,7 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest005, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("CAST|ECB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -181,8 +181,8 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest005, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest008, TestSize.Level0)
@@ -206,7 +206,9 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest008, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("CAST|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -215,8 +217,8 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest008, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest009, TestSize.Level0)
@@ -242,7 +244,9 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest009, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("CAST|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -251,8 +255,8 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest009, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest010, TestSize.Level0)
@@ -282,7 +286,9 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest010, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("CAST|OFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -291,8 +297,8 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest010, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest011, TestSize.Level0)
@@ -320,7 +326,9 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest011, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("CAST|CFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -329,7 +337,7 @@ HWTEST_F(CryptoCastCipherTest, CryptoCastCipherTest011, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 }

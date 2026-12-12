@@ -177,7 +177,7 @@ HWTEST_F(CryptoRSAOnlySignVerifyTest, CryptoRSAOnlySignVerifyTest003, TestSize.L
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -232,7 +232,7 @@ HWTEST_F(CryptoRSAOnlySignVerifyTest, CryptoRSAOnlySignVerifyTest004, TestSize.L
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -284,7 +284,7 @@ HWTEST_F(CryptoRSAOnlySignVerifyTest, CryptoRSAOnlySignVerifyTest005, TestSize.L
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -342,7 +342,7 @@ HWTEST_F(CryptoRSAOnlySignVerifyTest, CryptoRSAOnlySignVerifyTest006, TestSize.L
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -399,7 +399,7 @@ HWTEST_F(CryptoRSAOnlySignVerifyTest, CryptoRSAOnlySignVerifyTest007, TestSize.L
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;

@@ -148,7 +148,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest007, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest008, TestSize.Level0)
@@ -319,7 +319,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest018, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 
     HcfObjDestroy(generator);
 }
@@ -370,7 +370,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest022, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -599,7 +599,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest039, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -879,7 +879,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest060, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->base)));
 
     HcfObjDestroy(generator);
 }
@@ -930,7 +930,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest064, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->pubKey->base.base)));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -1159,7 +1159,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorTest, CryptoSm2AsyKeyGeneratorTest081, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);

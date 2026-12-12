@@ -75,7 +75,7 @@ HcfObjectBase g_obj = {
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -91,7 +91,7 @@ static HcfResult ConstructSm2256CommParamsSpec(HcfAsyKeyParamsSpec **spec)
     if (eccCommSpec == nullptr) {
         return HCF_INVALID_PARAMS;
     }
-    *spec = (HcfAsyKeyParamsSpec *)eccCommSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec);
     return HCF_SUCCESS;
 }
 
@@ -115,7 +115,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_NE(pubKey, nullptr);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -296,7 +296,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(priKey, nullptr);
 
-    priKey->base.base.destroy((HcfObjectBase *)(&(priKey->base.base)));
+    priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>((&(priKey->base.base))));
     HcfObjDestroy(generator);
     HcfFree(g_eccCommSpec);
     DestroyEccPriKeySpec(reinterpret_cast<HcfEccPriKeyParamsSpec *>(paramSpec));
@@ -509,7 +509,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(priKey, nullptr);
 
-    const char *format = priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 
     HcfObjDestroy(priKey);
@@ -593,7 +593,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(priKey, nullptr);
 
-    const char *algName = priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(priKey);
@@ -686,7 +686,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_NE(priKey, nullptr);
 
     HcfBlob blob = {.data = nullptr, .len = 0};
-    res = priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -798,13 +798,13 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_NE(keyPair, nullptr);
 
     uint8_t plan[] = "this is sm2 cipher test!\0";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan) + 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan)) + 1};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
 
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &input, &encoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -814,12 +814,12 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     cipher = nullptr;
     res = HcfCipherCreate("SM2|SM3", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)keyPair->priKey, nullptr);
+    res = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->priKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = cipher->doFinal(cipher, &encoutput, &decoutput);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfObjDestroy(cipher);
-    EXPECT_STREQ((char *)plan, (char *)decoutput.data);
+    EXPECT_STREQ(reinterpret_cast<char *>(plan), reinterpret_cast<char *>(decoutput.data));
 
     HcfFree(encoutput.data);
     HcfFree(decoutput.data);
@@ -857,7 +857,8 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecSubTest, CryptoSm2AsyKeyGeneratorBySpecTe
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_SUCCESS);
 
@@ -1205,8 +1206,8 @@ static HcfResult ConstructSm2256KeyPairParamsSpecByGet(HcfEccKeyPairParamsSpec *
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = eccCommSpec->field;
     eccKeyPairSpec->base.field->fieldType = eccCommSpec->field->fieldType;
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data = params[ZERO].data;
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = params[ZERO].len;
+    (reinterpret_cast<HcfECFieldFp *>((eccKeyPairSpec->base.field)))->p.data = params[ZERO].data;
+    (reinterpret_cast<HcfECFieldFp *>((eccKeyPairSpec->base.field)))->p.len = params[ZERO].len;
     eccKeyPairSpec->base.a.data = params[ONE].data;
     eccKeyPairSpec->base.a.len = params[ONE].len;
     eccKeyPairSpec->base.b.data = params[TWO].data;

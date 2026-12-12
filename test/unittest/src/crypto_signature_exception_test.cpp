@@ -54,10 +54,10 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest001, TestSize
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     DestroyRsaSign(nullptr);
-    DestroyRsaSign((HcfObjectBase *)&g_obj);
+    DestroyRsaSign(reinterpret_cast<HcfObjectBase *>(&g_obj));
 
     DestroyRsaVerify(nullptr);
-    DestroyRsaVerify((HcfObjectBase *)&g_obj);
+    DestroyRsaVerify(reinterpret_cast<HcfObjectBase *>(&g_obj));
 }
 
 HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest002, TestSize.Level0)
@@ -83,7 +83,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest003, TestSize
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     uint8_t plan[] = "this is signature test!\0";
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
     ret = EngineSignUpdate((HcfSignSpi *)&g_obj, &input);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
@@ -101,7 +101,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest004, TestSize
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     uint8_t plan[] = "this is verify test!\0";
-    HcfBlob output = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob output = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
     ret = EngineSignUpdate((HcfSignSpi *)&g_obj, &output);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
@@ -132,7 +132,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest006, TestSize
     ASSERT_EQ(ret, false);
 
     uint8_t plan[] = "this is verify test!\0";
-    HcfBlob output = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob output = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
     ret = EngineVerify((HcfVerifySpi *)&g_obj, nullptr, &output);
     ASSERT_EQ(ret, false);
 }
@@ -150,7 +150,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest007, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    HcfSignSpi signObj { .base = *(HcfObjectBase *)sign };
+    HcfSignSpi signObj { .base = *reinterpret_cast<HcfObjectBase *>(sign) };
 
     ret = EngineSetSignSpecInt(&signObj, PSS_SALT_LEN_INT, RSA_PSS_SALTLEN_DIGEST);
     ASSERT_NE(ret, HCF_SUCCESS);
@@ -161,7 +161,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest007, TestSize
     ret = EngineSetSignSpecInt(&signObj, PSS_SALT_LEN_INT, RSA_PSS_SALTLEN_MAX);
     ASSERT_NE(ret, HCF_SUCCESS);
 
-    sign->base.destroy((HcfObjectBase *)sign);
+    sign->base.destroy(reinterpret_cast<HcfObjectBase *>(sign));
 }
 
 HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest008, TestSize.Level0)
@@ -203,7 +203,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest010, TestSize
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    HcfVerifySpi verifyObj { .base = *(HcfObjectBase *)verify };
+    HcfVerifySpi verifyObj { .base = *reinterpret_cast<HcfObjectBase *>(verify) };
 
     ret = EngineSetVerifySpecInt(&verifyObj, PSS_SALT_LEN_INT, RSA_PSS_SALTLEN_DIGEST);
     ASSERT_NE(ret, HCF_SUCCESS);
@@ -214,7 +214,7 @@ HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest010, TestSize
     ret = EngineSetVerifySpecInt(&verifyObj, PSS_SALT_LEN_INT, RSA_PSS_SALTLEN_MAX);
     ASSERT_NE(ret, HCF_SUCCESS);
 
-    verify->base.destroy((HcfObjectBase *)verify);
+    verify->base.destroy(reinterpret_cast<HcfObjectBase *>(verify));
 }
 
 HWTEST_F(CryptoSignatureExceptionTest, CryptoSignatureExceptionTest011, TestSize.Level0)

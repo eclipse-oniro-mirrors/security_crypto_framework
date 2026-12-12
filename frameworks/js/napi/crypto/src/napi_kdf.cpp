@@ -518,7 +518,8 @@ static bool GetScryptParamsSpec(napi_env env, napi_value arg, HcfKdfParamsSpec *
     uint64_t p = 0;
     uint64_t maxMemory = 0;
     if (!GetUint64FromKdfParams(env, arg, SCRYPT_N, n) || !GetUint64FromKdfParams(env, arg, SCRYPT_R, r) ||
-        !GetUint64FromKdfParams(env, arg, SCRYPT_P, p) || !GetUint64FromKdfParams(env, arg, SCRYPT_MEMORY, maxMemory)) {
+        !GetUint64FromKdfParams(env, arg, SCRYPT_P, p) ||
+        !GetUint64FromKdfParams(env, arg, SCRYPT_MEMORY, maxMemory)) {
         LOGE("failed to get valid num");
         return false;
     }

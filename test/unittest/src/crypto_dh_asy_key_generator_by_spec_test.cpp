@@ -957,7 +957,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest024
     const char *algorithmName = g_dhKeyPair->pubKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = g_dhKeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = g_dhKeyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 }
 
@@ -972,7 +972,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest025
     res = g_dhKeyPair->pubKey->base.getEncoded(&(g_dhKeyPair->pubKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = g_dhKeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = g_dhKeyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -984,7 +984,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest026
     const char *formatName = g_dhKeyPair->pubKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = g_dhKeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = g_dhKeyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 }
 
@@ -993,7 +993,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest027
     const char *algorithmName = g_dhKeyPair->priKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = g_dhKeyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = g_dhKeyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 }
 
@@ -1008,7 +1008,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest028
     res = g_dhKeyPair->priKey->base.getEncoded(&(g_dhKeyPair->priKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = g_dhKeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = g_dhKeyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1020,7 +1020,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest029
     const char *formatName = g_dhKeyPair->priKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = g_dhKeyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = g_dhKeyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 }
 
@@ -1050,7 +1050,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest030
     ASSERT_EQ(returnBigInteger.data, nullptr);
     ASSERT_EQ(returnBigInteger.len, 0);
 
-    res = pubKey->getAsyKeySpecBigInteger((HcfPubKey *)&g_obj, DH_PK_BN, &returnBigInteger);
+    res = pubKey->getAsyKeySpecBigInteger(reinterpret_cast<HcfPubKey *>(&g_obj), DH_PK_BN, &returnBigInteger);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(returnBigInteger.data, nullptr);
     ASSERT_EQ(returnBigInteger.len, 0);
@@ -1063,7 +1063,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest030
     ASSERT_EQ(res, HCF_NOT_SUPPORT);
     ASSERT_EQ(returnInt, 0);
 
-    res = pubKey->getAsyKeySpecInt((HcfPubKey *)&g_obj, DH_L_NUM, &returnInt);
+    res = pubKey->getAsyKeySpecInt(reinterpret_cast<HcfPubKey *>(&g_obj), DH_L_NUM, &returnInt);
     ASSERT_EQ(res, HCF_NOT_SUPPORT);
     ASSERT_EQ(returnInt, 0);
 
@@ -1107,7 +1107,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest031
     ASSERT_EQ(returnBigInteger.data, nullptr);
     ASSERT_EQ(returnBigInteger.len, 0);
 
-    res = priKey->getAsyKeySpecBigInteger((HcfPriKey *)&g_obj, DH_PK_BN, &returnBigInteger);
+    res = priKey->getAsyKeySpecBigInteger(reinterpret_cast<HcfPriKey *>(&g_obj), DH_PK_BN, &returnBigInteger);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(returnBigInteger.data, nullptr);
     ASSERT_EQ(returnBigInteger.len, 0);
@@ -1120,7 +1120,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorBySpecTest, CryptoDHAsyKeyGeneratorBySpecTest031
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(returnInt, 0);
 
-    res = priKey->getAsyKeySpecInt((HcfPriKey *)&g_obj, DH_L_NUM, &returnInt);
+    res = priKey->getAsyKeySpecInt(reinterpret_cast<HcfPriKey *>(&g_obj), DH_L_NUM, &returnInt);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(returnInt, 0);
 

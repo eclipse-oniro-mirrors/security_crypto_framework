@@ -54,8 +54,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest001, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest002, TestSize.Level0)
@@ -80,8 +80,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest002, TestSize.Level0)
     ret = SymAlgNoUpdateDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest003, TestSize.Level0)
@@ -106,8 +106,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest003, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest004, TestSize.Level0)
@@ -131,8 +131,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest004, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest005, TestSize.Level0)
@@ -145,7 +145,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest005, TestSize.Level0)
 
     uint8_t keyMaterial256[256] = {0};
     for (size_t i = 0; i < sizeof(keyMaterial256); i++) {
-        keyMaterial256[i] = (uint8_t)(i & 0xff);
+        keyMaterial256[i] = static_cast<uint8_t>(i & 0xff);
     }
     int ret = SymAlgConvertSymKey("RC4", keyMaterial256, sizeof(keyMaterial256), &key);
     ASSERT_EQ(ret, 0);
@@ -159,8 +159,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest005, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest006, TestSize.Level0)
@@ -178,7 +178,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest006, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -187,8 +187,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest006, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest007, TestSize.Level0)
@@ -206,7 +206,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest007, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -215,8 +215,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest007, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest008, TestSize.Level0)
@@ -233,7 +233,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest008, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -242,8 +242,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest008, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest009, TestSize.Level0)
@@ -262,7 +262,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest009, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -271,8 +271,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest009, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest010, TestSize.Level0)
@@ -296,7 +296,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest010, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -305,8 +305,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest010, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest011, TestSize.Level0)
@@ -324,7 +324,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest011, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -333,8 +333,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest011, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest012, TestSize.Level0)
@@ -353,7 +353,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest012, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -362,8 +362,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest012, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest013, TestSize.Level0)
@@ -382,7 +382,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest013, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -391,8 +391,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest013, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest014, TestSize.Level0)
@@ -411,7 +411,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest014, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -420,8 +420,8 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest014, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest015, TestSize.Level0)
@@ -440,7 +440,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest015, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC4", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -449,7 +449,7 @@ HWTEST_F(CryptoRc4CipherTest, CryptoRc4CipherTest015, TestSize.Level0)
     if (cipherTextBlob.data != nullptr) {
         HcfBlobDataFree(&cipherTextBlob);
     }
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 }

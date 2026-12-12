@@ -115,9 +115,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest001, TestSize.Level0)
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
     HcfBlobDataFree(&plainOutput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest002, TestSize.Level0)
@@ -159,9 +159,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest002, TestSize.Level0)
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
     HcfBlobDataFree(&plainOutput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest003, TestSize.Level0)
@@ -203,9 +203,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest003, TestSize.Level0)
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
     HcfBlobDataFree(&plainOutput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest004, TestSize.Level0)
@@ -247,9 +247,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest004, TestSize.Level0)
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
     HcfBlobDataFree(&plainOutput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest005, TestSize.Level0)
@@ -266,8 +266,8 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest005, TestSize.Level0)
     ret = cipher->init(nullptr, ENCRYPT_MODE, &(key->key), nullptr);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest006, TestSize.Level0)
@@ -280,7 +280,7 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest006, TestSize.Level0)
     ret = cipher->init(cipher, ENCRYPT_MODE, nullptr, nullptr);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest007, TestSize.Level0)
@@ -301,9 +301,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest007, TestSize.Level0)
     ret = cipher->init(reinterpret_cast<HcfCipher *>(generator), ENCRYPT_MODE, &(key->key), nullptr);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest008, TestSize.Level0)
@@ -344,9 +344,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest009, TestSize.Level0)
     ASSERT_NE(ret, 0);
 
     HcfBlobDataFree(&keyBlob);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest010, TestSize.Level0)
@@ -379,9 +379,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest010, TestSize.Level0)
     ASSERT_NE(ret, 0);
 
     HcfBlobDataFree(&keyBlob);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest011, TestSize.Level0)
@@ -411,9 +411,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest011, TestSize.Level0)
 
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest012, TestSize.Level0)
@@ -442,9 +442,9 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest012, TestSize.Level0)
     ret = AesWrapEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, &keyBlob, &cipherInput);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest013, TestSize.Level0)
@@ -481,8 +481,8 @@ HWTEST_F(CryptoAesWrapCipherTest, CryptoAesWrapCipherTest013, TestSize.Level0)
 
     HcfBlobDataFree(&keyBlob);
     HcfBlobDataFree(&cipherInput);
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)generator);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 }

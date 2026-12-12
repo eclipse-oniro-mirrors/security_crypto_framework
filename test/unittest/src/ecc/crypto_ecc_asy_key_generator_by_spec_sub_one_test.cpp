@@ -795,7 +795,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_NE(keyPair, nullptr);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
@@ -957,7 +957,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
 
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
@@ -1028,7 +1028,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -1051,7 +1051,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&(keyPair->priKey->base.base)));
     keyPair->priKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -1193,7 +1193,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *format = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = keyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
 
     ASSERT_EQ(format, nullptr);
 
@@ -1291,7 +1291,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *algName = keyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = keyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
 
     ASSERT_EQ(algName, nullptr);
 
@@ -1576,7 +1576,7 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubOneTest, CryptoEccAsyKeyGeneratorBySpe
     ASSERT_NE(keyPair, nullptr);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);

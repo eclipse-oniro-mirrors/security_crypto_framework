@@ -101,7 +101,7 @@ static HcfResult BuildIvParamsSpec(JSIValue paramsObj, HcfParamsSpec **paramsSpe
         return ret;
     }
     ivSpec->base.getType = GetIvParamsSpecType;
-    *paramsSpec = (HcfParamsSpec *)ivSpec;
+    *paramsSpec = reinterpret_cast<HcfParamsSpec *>(ivSpec);
     return HCF_SUCCESS;
 }
 
@@ -140,7 +140,7 @@ static HcfResult BuildAeadParamsSpec(JSIValue paramsObj, HcfParamsSpec **paramsS
         return HCF_INVALID_PARAMS;
     }
     aeadSpec->base.getType = GetAeadParamsSpecType;
-    *paramsSpec = (HcfParamsSpec *)aeadSpec;
+    *paramsSpec = reinterpret_cast<HcfParamsSpec *>(aeadSpec);
     return HCF_SUCCESS;
 }
 
@@ -151,11 +151,11 @@ static void FreeParamsSpec(HcfParamsSpec *paramsSpec)
     }
     const char *typeName = (paramsSpec->getType == nullptr) ? nullptr : paramsSpec->getType();
     if ((typeName != nullptr) && (strcmp(typeName, "AeadParamsSpec") == 0)) {
-        HcfAeadParamsSpec *aead = (HcfAeadParamsSpec *)paramsSpec;
+        HcfAeadParamsSpec *aead = reinterpret_cast<HcfAeadParamsSpec *>(paramsSpec);
         HcfBlobDataFree(&aead->nonce);
         HcfBlobDataFree(&aead->aad);
     } else if ((typeName != nullptr) && (strcmp(typeName, "IvParamsSpec") == 0)) {
-        HcfIvParamsSpec *iv = (HcfIvParamsSpec *)paramsSpec;
+        HcfIvParamsSpec *iv = reinterpret_cast<HcfIvParamsSpec *>(paramsSpec);
         HcfBlobDataFree(&iv->iv);
     }
     HcfFree(paramsSpec);
@@ -234,7 +234,7 @@ static HcfSymKey *ExtractCipherKey(JSIValue keyArg)
     if (!JSI::ValueIsObject(keyArg)) {
         return nullptr;
     }
-    return reinterpret_cast<HcfSymKey *>((uint32_t)JSI::GetNumberProperty(keyArg, "keyObj"));
+    return GetValidObjFromJSI<HcfSymKey *>(keyArg, "keyObj", JSI_ALG_SYM_KEY);
 }
 
 static HcfResult BuildCipherParamsSpec(JSIValue paramsVal, HcfParamsSpec **paramsSpec)
@@ -266,7 +266,7 @@ static HcfResult BuildCipherParamsSpec(JSIValue paramsVal, HcfParamsSpec **param
 static HcfResult DoCipherInitCore(JSIValue thisVal, JSIValue opModeVal, JSIValue keyArg, JSIValue paramsVal)
 {
     HcfCipher *cipher =
-        reinterpret_cast<HcfCipher *>((uint32_t)JSI::GetNumberProperty(thisVal, "cipherObj"));
+        GetValidObjFromJSI<HcfCipher *>(thisVal, "cipherObj", JSI_ALG_CIPHER);
     if (cipher == nullptr) {
         LOGE("DoCipherInitCore cipher is null!");
         return HCF_INVALID_PARAMS;
@@ -326,7 +326,7 @@ JSIValue CryptoFrameworkLiteModule::CipherInitSync(const JSIValue thisVal, const
 static HcfResult DoCipherUpdateCore(JSIValue thisVal, JSIValue dataArg, HcfBlob *outBlob)
 {
     HcfCipher *cipher =
-        reinterpret_cast<HcfCipher *>((uint32_t)JSI::GetNumberProperty(thisVal, "cipherObj"));
+        GetValidObjFromJSI<HcfCipher *>(thisVal, "cipherObj", JSI_ALG_CIPHER);
     if (cipher == nullptr) {
         LOGE("DoCipherUpdateCore cipher is null!");
         return HCF_INVALID_PARAMS;
@@ -401,7 +401,7 @@ JSIValue CryptoFrameworkLiteModule::CipherDoFinal(const JSIValue thisVal, const 
             "CipherDoFinal promise is not supported.");
     }
     HcfCipher *cipher =
-        reinterpret_cast<HcfCipher *>((uint32_t)JSI::GetNumberProperty(thisVal, "cipherObj"));
+        GetValidObjFromJSI<HcfCipher *>(thisVal, "cipherObj", JSI_ALG_CIPHER);
     if (cipher == nullptr) {
         LOGE("CipherDoFinal cipher is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
@@ -439,7 +439,7 @@ JSIValue CryptoFrameworkLiteModule::CipherDoFinal(const JSIValue thisVal, const 
 JSIValue CryptoFrameworkLiteModule::CipherDoFinalSync(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum)
 {
     HcfCipher *cipher =
-        reinterpret_cast<HcfCipher *>((uint32_t)JSI::GetNumberProperty(thisVal, "cipherObj"));
+        GetValidObjFromJSI<HcfCipher *>(thisVal, "cipherObj", JSI_ALG_CIPHER);
     if (cipher == nullptr) {
         LOGE("CipherDoFinalSync cipher is null!");
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS),

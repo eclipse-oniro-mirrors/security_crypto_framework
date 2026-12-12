@@ -272,7 +272,7 @@ HWTEST_F(CryptoDHKeyAgreementTest, CryptoDHKeyAgreementTest003, TestSize.Level0)
 
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyAgreement, nullptr);
-    keyAgreement->base.destroy((HcfObjectBase *)keyAgreement);
+    keyAgreement->base.destroy(reinterpret_cast<HcfObjectBase *>(keyAgreement));
 }
 
 HWTEST_F(CryptoDHKeyAgreementTest, CryptoDHKeyAgreementTest004, TestSize.Level0)
@@ -330,7 +330,7 @@ HWTEST_F(CryptoDHKeyAgreementTest, CryptoDHKeyAgreementTest007, TestSize.Level0)
     const char *algName1 = keyAgreement->getAlgoName(nullptr);
     ASSERT_EQ(algName1, nullptr);
 
-    const char *algName2 = keyAgreement->getAlgoName((HcfKeyAgreement *)(&g_obj));
+    const char *algName2 = keyAgreement->getAlgoName(reinterpret_cast<HcfKeyAgreement *>(&g_obj));
     ASSERT_EQ(algName2, nullptr);
     HcfObjDestroy(keyAgreement);
 }
@@ -354,7 +354,8 @@ HWTEST_F(CryptoDHKeyAgreementTest, CryptoDHKeyAgreementTest008, TestSize.Level0)
     ASSERT_EQ(out.data, nullptr);
     ASSERT_EQ(out.len, (const unsigned int)0);
 
-    res = keyAgreement->generateSecret((HcfKeyAgreement *)&g_obj, dh1536KeyPair_->priKey, dh1536KeyPair_->pubKey, &out);
+    HcfKeyAgreement *tmpAgreement = reinterpret_cast<HcfKeyAgreement *>(&g_obj);
+    res = keyAgreement->generateSecret(tmpAgreement, dh1536KeyPair_->priKey, dh1536KeyPair_->pubKey, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
     ASSERT_EQ(out.len, (const unsigned int)0);
@@ -386,12 +387,12 @@ HWTEST_F(CryptoDHKeyAgreementTest, CryptoDHKeyAgreementTest010, TestSize.Level0)
     res = spiObj->engineGenerateSecret((HcfKeyAgreementSpi *)&g_obj, dh1536KeyPair_->priKey, dh1536KeyPair_->pubKey,
         &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    res = spiObj->engineGenerateSecret(spiObj, (HcfPriKey *)&g_obj, dh1536KeyPair_->pubKey, &out);
+    res = spiObj->engineGenerateSecret(spiObj, reinterpret_cast<HcfPriKey *>(&g_obj), dh1536KeyPair_->pubKey, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
-    res = spiObj->engineGenerateSecret(spiObj, dh1536KeyPair_->priKey, (HcfPubKey *)&g_obj, &out);
+    res = spiObj->engineGenerateSecret(spiObj, dh1536KeyPair_->priKey, reinterpret_cast<HcfPubKey *>(&g_obj), &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    EVP_PKEY *pubPKey = NewEvpPkeyByDh(((HcfOpensslDhPubKey *)dh1536KeyPair_->pubKey)->pk, true);
+    EVP_PKEY *pubPKey = NewEvpPkeyByDh((reinterpret_cast<HcfOpensslDhPubKey *>(dh1536KeyPair_->pubKey))->pk, true);
     EXPECT_NE(pubPKey, nullptr);
     EVP_PKEY_free(pubPKey);
     HcfFree(out.data);

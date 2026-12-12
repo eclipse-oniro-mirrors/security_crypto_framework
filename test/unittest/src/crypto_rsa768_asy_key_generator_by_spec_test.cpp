@@ -1833,7 +1833,7 @@ HWTEST_F(CryptoRsa768AsyKeyGeneratorBySpecTest, CryptoRsa768AsyKeyGeneratorBySpe
 
     EXPECT_NE(keyPair->priKey->getAsyKeySpecInt, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)keyPair->pubKey);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(keyPair->pubKey));
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
 }

@@ -62,14 +62,14 @@ static string g_mlDsa65AlgoName = "ML-DSA-65";
 
 static const char *MOCK_MESSAGE = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)MOCK_MESSAGE,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(MOCK_MESSAGE)),
     .len = 12
 };
 
 static const char *MOCK64_MESSAGE =
     "0123456789012345678901234567890123456789012345678901234567890123";
 static HcfBlob g_mock64Input = {
-    .data = (uint8_t *)MOCK64_MESSAGE,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(MOCK64_MESSAGE)),
     .len = 64
 };
 
@@ -260,7 +260,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaSignVerifyWrongDataTest001, TestS
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     const char *wrongMsg = "wrong data";
-    HcfBlob wrongInput = { .data = (uint8_t *)wrongMsg, .len = 10 };
+    HcfBlob wrongInput = { .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(wrongMsg)), .len = 10 };
     bool flag = verify->verify(verify, &wrongInput, &out);
     ASSERT_EQ(flag, false);
 
@@ -619,7 +619,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaSignGetAlgoNameNullptrTest001, Te
     const char *algName = sign->getAlgoName(nullptr);
     ASSERT_EQ(algName, nullptr);
 
-    algName = sign->getAlgoName((HcfSign *)&g_obj);
+    algName = sign->getAlgoName(reinterpret_cast<HcfSign *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(sign);
@@ -649,7 +649,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaVerifyGetAlgoNameNullptrTest001, 
     const char *algName = verify->getAlgoName(nullptr);
     ASSERT_EQ(algName, nullptr);
 
-    algName = verify->getAlgoName((HcfVerify *)&g_obj);
+    algName = verify->getAlgoName(reinterpret_cast<HcfVerify *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(verify);
@@ -675,7 +675,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaSignInitWrongClassTest001, TestSi
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    ret = sign->init((HcfSign *)&g_obj, nullptr, mlDsa65KeyPair_->priKey);
+    ret = sign->init(reinterpret_cast<HcfSign *>(&g_obj), nullptr, mlDsa65KeyPair_->priKey);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(sign);
@@ -717,7 +717,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaVerifyInitWrongClassTest001, Test
     ASSERT_EQ(ret, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    ret = verify->init((HcfVerify *)&g_obj, nullptr, mlDsa65KeyPair_->pubKey);
+    ret = verify->init(reinterpret_cast<HcfVerify *>(&g_obj), nullptr, mlDsa65KeyPair_->pubKey);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(verify);
@@ -794,7 +794,7 @@ HWTEST_F(CryptoMlDsaSignVerifyTest, CryptoMlDsaSignWrongClassTest001, TestSize.L
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    ret = sign->sign((HcfSign *)&g_obj, &g_mockInput, &out);
+    ret = sign->sign(reinterpret_cast<HcfSign *>(&g_obj), &g_mockInput, &out);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(sign);

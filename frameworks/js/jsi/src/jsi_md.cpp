@@ -42,7 +42,7 @@ JSIValue CryptoFrameworkLiteModule::CreateMd(const JSIValue thisVal, const JSIVa
         JSI::ReleaseString(alg);
         return ThrowErrorCodeResult(res);
     }
-    res = ListAddObjNode(JSI_ALG_MD, (uint32_t)mdObj);
+    res = ListAddObjNode(JSI_ALG_MD, reinterpret_cast<uint32_t>(mdObj));
     if (res != HCF_SUCCESS) {
         LOGE("md add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(mdObj));
@@ -65,7 +65,7 @@ JSIValue CryptoFrameworkLiteModule::CreateMd(const JSIValue thisVal, const JSIVa
     JSI::SetNamedProperty(serviceObj, "squeeze", squeeze);
     JSI::SetNamedProperty(serviceObj, "squeezeSync", squeezeSync);
     JSI::SetNamedProperty(serviceObj, "getMdLength", getMdLength);
-    JSI::SetNumberProperty(serviceObj, "mdObj", (double)(uint32_t)mdObj);
+    JSI::SetNumberProperty(serviceObj, "mdObj", static_cast<double>(reinterpret_cast<uint32_t>(mdObj)));
     JSI::ReleaseValueList(update, updateSync, digest, digestSync, squeeze, squeezeSync, getMdLength, ARGS_END);
 
     JSI::ReleaseString(alg);
@@ -77,7 +77,7 @@ JSIValue CryptoFrameworkLiteModule::Update(const JSIValue thisVal, const JSIValu
     if ((args == nullptr) || (argsNum != ARGS_SIZE_TWO)) {
         return JSI::CreateUndefined();
     }
-    HcfMd *mdObj = reinterpret_cast<HcfMd *>((uint32_t)JSI::GetNumberProperty(thisVal, "mdObj"));
+    HcfMd *mdObj = GetValidObjFromJSI<HcfMd *>(thisVal, "mdObj", JSI_ALG_MD);
     if (mdObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
@@ -107,7 +107,7 @@ JSIValue CryptoFrameworkLiteModule::UpdateSync(const JSIValue thisVal, const JSI
     if ((args == nullptr) || (argsNum != ARRAY_INDEX_ONE)) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
-    HcfMd *mdObj = reinterpret_cast<HcfMd *>((uint32_t)JSI::GetNumberProperty(thisVal, "mdObj"));
+    HcfMd *mdObj = GetValidObjFromJSI<HcfMd *>(thisVal, "mdObj", JSI_ALG_MD);
     if (mdObj == nullptr) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
@@ -129,7 +129,7 @@ JSIValue CryptoFrameworkLiteModule::Digest(const JSIValue thisVal, const JSIValu
     if ((args == nullptr) || (argsNum != ARRAY_INDEX_ONE)) {
         return JSI::CreateUndefined();
     }
-    HcfMd *mdObj = reinterpret_cast<HcfMd *>((uint32_t)JSI::GetNumberProperty(thisVal, "mdObj"));
+    HcfMd *mdObj = GetValidObjFromJSI<HcfMd *>(thisVal, "mdObj", JSI_ALG_MD);
     if (mdObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ZERO], HCF_INVALID_PARAMS, JSI::CreateUndefined());
         return JSI::CreateUndefined();
@@ -152,7 +152,7 @@ JSIValue CryptoFrameworkLiteModule::DigestSync(const JSIValue thisVal, const JSI
 {
     (void)args;
     (void)argsNum;
-    HcfMd *mdObj = reinterpret_cast<HcfMd *>((uint32_t)JSI::GetNumberProperty(thisVal, "mdObj"));
+    HcfMd *mdObj = GetValidObjFromJSI<HcfMd *>(thisVal, "mdObj", JSI_ALG_MD);
     if (mdObj == nullptr) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
@@ -190,7 +190,7 @@ JSIValue CryptoFrameworkLiteModule::GetMdLength(const JSIValue thisVal, const JS
 {
     (void)args;
     (void)argsNum;
-    HcfMd *mdObj = reinterpret_cast<HcfMd *>((uint32_t)JSI::GetNumberProperty(thisVal, "mdObj"));
+    HcfMd *mdObj = GetValidObjFromJSI<HcfMd *>(thisVal, "mdObj", JSI_ALG_MD);
     if (mdObj == nullptr) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }

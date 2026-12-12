@@ -58,7 +58,7 @@ HcfKeyPair *CryptoEccNoLengthVerifySubTest::ecc521KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -83,15 +83,15 @@ HcfECFieldFp g_fieldFp;
 static HcfResult ConstructEcc224KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
 {
     HcfEccKeyPairParamsSpec *eccKeyPairSpec = &g_ecc224KeyPairSpec;
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = tmpField;
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
     eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccKeyPairSpec->base.a.len = NID_secp224r1_len;
     eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
@@ -110,22 +110,22 @@ static HcfResult ConstructEcc224KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
     eccKeyPairSpec->sk.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigSk : g_ecc224CorrectLittleSk);
     eccKeyPairSpec->sk.len = NID_secp224r1_len;
 
-    *spec = (HcfAsyKeyParamsSpec *)eccKeyPairSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec);
     return HCF_SUCCESS;
 }
 
 static HcfResult ConstructEcc256KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
 {
     HcfEccKeyPairParamsSpec *eccKeyPairSpec = &g_ecc256KeyPairSpec;
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = tmpField;
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc256CorrectBigP : g_ecc256CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_X9_62_prime256v1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = NID_X9_62_prime256v1_len;
     eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc256CorrectBigA : g_ecc256CorrectLittleA);
     eccKeyPairSpec->base.a.len = NID_X9_62_prime256v1_len;
     eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc256CorrectBigB : g_ecc256CorrectLittleB);
@@ -144,22 +144,22 @@ static HcfResult ConstructEcc256KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
     eccKeyPairSpec->sk.data = (IS_BIG_ENDIAN ? g_ecc256CorrectBigSk : g_ecc256CorrectLittleSk);
     eccKeyPairSpec->sk.len = NID_X9_62_prime256v1_len;
 
-    *spec = (HcfAsyKeyParamsSpec *)eccKeyPairSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec);
     return HCF_SUCCESS;
 }
 
 static HcfResult ConstructEcc384KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
 {
     HcfEccKeyPairParamsSpec *eccKeyPairSpec = &g_ecc384KeyPairSpec;
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = tmpField;
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc384CorrectBigP : g_ecc384CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp384r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = NID_secp384r1_len;
     eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc384CorrectBigA : g_ecc384CorrectLittleA);
     eccKeyPairSpec->base.a.len = NID_secp384r1_len;
     eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc384CorrectBigB : g_ecc384CorrectLittleB);
@@ -178,22 +178,22 @@ static HcfResult ConstructEcc384KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
     eccKeyPairSpec->sk.data = (IS_BIG_ENDIAN ? g_ecc384CorrectBigSk : g_ecc384CorrectLittleSk);
     eccKeyPairSpec->sk.len = NID_secp384r1_len;
 
-    *spec = (HcfAsyKeyParamsSpec *)eccKeyPairSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec);
     return HCF_SUCCESS;
 }
 
 static HcfResult ConstructEcc521KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
 {
     HcfEccKeyPairParamsSpec *eccKeyPairSpec = &g_ecc521KeyPairSpec;
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = tmpField;
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc521CorrectBigP : g_ecc521CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp521r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = NID_secp521r1_len;
     eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc521CorrectBigA : g_ecc521CorrectLittleA);
     eccKeyPairSpec->base.a.len = NID_secp521r1_len;
     eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc521CorrectBigB : g_ecc521CorrectLittleB);
@@ -212,7 +212,7 @@ static HcfResult ConstructEcc521KeyPairParamsSpec(HcfAsyKeyParamsSpec **spec)
     eccKeyPairSpec->sk.data = (IS_BIG_ENDIAN ? g_ecc521CorrectBigSk : g_ecc521CorrectLittleSk);
     eccKeyPairSpec->sk.len = NID_secp521r1_len;
 
-    *spec = (HcfAsyKeyParamsSpec *)eccKeyPairSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccKeyPairSpec);
     return HCF_SUCCESS;
 }
 
@@ -1627,7 +1627,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest442, Test
 
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    bool flag = verify->verify((HcfVerify *)(&obj), nullptr, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), nullptr, &out);
 
     ASSERT_EQ(flag, false);
 
@@ -1758,7 +1758,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest445, Test
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, &input, &out);
@@ -1837,7 +1837,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest448, Test
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob mockOut = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, nullptr, &mockOut);
@@ -1883,7 +1883,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest504, Test
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(spiObj, nullptr);
 
-    res = spiObj->engineInit(spiObj, nullptr, (HcfPubKey *)&obj);
+    res = spiObj->engineInit(spiObj, nullptr, reinterpret_cast<HcfPubKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -1899,7 +1899,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest505, Test
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -1918,7 +1918,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest506, Test
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate((HcfVerifySpi *)&obj, &input);
@@ -1951,7 +1951,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest508, Test
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -1971,7 +1971,7 @@ HWTEST_F(CryptoEccNoLengthVerifySubTest, CryptoEccNoLengthVerifySubTest509, Test
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     bool isOk = spiObj->engineVerify((HcfVerifySpi *)&obj, &input, &input);

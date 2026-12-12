@@ -18,7 +18,7 @@
 #include "log.h"
 #include "securec.h"
 
-void *HcfMalloc(uint32_t size, char val)
+void *HcfMalloc(size_t size, char val)
 {
     if (size == 0) {
         LOGE("Malloc size is invalid");

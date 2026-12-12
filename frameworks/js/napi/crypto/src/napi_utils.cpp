@@ -299,7 +299,10 @@ bool GetBigIntFromNapiValue(napi_env env, napi_value arg, HcfBigInteger *bigInt)
     int signBit;
     size_t wordCount;
 
-    napi_get_value_bigint_words(env, arg, nullptr, &wordCount, nullptr);
+    if (napi_get_value_bigint_words(env, arg, nullptr, &wordCount, nullptr) != napi_ok) {
+        LOGE("failed to get bigint word count.");
+        return false;
+    }
     if ((wordCount == 0) || (wordCount > (INT_MAX / sizeof(uint64_t)))) {
         LOGE("Get big int failed.");
         return false;

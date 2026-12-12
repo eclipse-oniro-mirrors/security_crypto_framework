@@ -64,7 +64,7 @@ HWTEST_F(NativeAsymCipherTest, NativeAsymCipherTest001, TestSize.Level0)
 
     const char *testData = "Hello, RSA!";
     Crypto_DataBlob in = {
-        .data = (uint8_t *)testData,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(testData)),
         .len = strlen(testData)
     };
 
@@ -194,7 +194,7 @@ HWTEST_F(NativeAsymCipherTest, NativeAsymCipherTest005, TestSize.Level0)
 
     const char *testData = "Hello, SM2!";
     Crypto_DataBlob in = {
-        .data = (uint8_t *)testData,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(testData)),
         .len = strlen(testData)
     };
 
@@ -238,7 +238,7 @@ HWTEST_F(NativeAsymCipherTest, NativeAsymCipherTest006, TestSize.Level0)
 
     const char *testData = "Hello, SM2!";
     Crypto_DataBlob in = {
-        .data = (uint8_t *)testData,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(testData)),
         .len = strlen(testData)
     };
 

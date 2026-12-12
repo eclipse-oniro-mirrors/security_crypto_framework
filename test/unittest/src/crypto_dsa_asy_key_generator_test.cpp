@@ -317,7 +317,7 @@ HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest302, TestSize
 HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest305, TestSize.Level0)
 {
     dsa2048KeyPair_->base.destroy(nullptr);
-    dsa2048KeyPair_->base.destroy((HcfObjectBase *)&g_obj);
+    dsa2048KeyPair_->base.destroy(reinterpret_cast<HcfObjectBase *>(&g_obj));
 
     const char *pkClassName = dsa2048KeyPair_->pubKey->base.base.getClass();
     EXPECT_STREQ(pkClassName, OPENSSL_DSA_PUBKEY_CLASS);
@@ -346,7 +346,7 @@ HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest306, TestSize
 HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest309, TestSize.Level0)
 {
     dsa2048KeyPair_->pubKey->base.base.destroy(nullptr);
-    dsa2048KeyPair_->pubKey->base.base.destroy((HcfObjectBase *)&g_obj);
+    dsa2048KeyPair_->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(&g_obj));
 
     const char *alg = dsa2048KeyPair_->pubKey->base.getAlgorithm(&(dsa2048KeyPair_->pubKey->base));
     EXPECT_STREQ(alg, g_algNameDSA);
@@ -360,7 +360,7 @@ HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest310, TestSize
 
 HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest311, TestSize.Level1)
 {
-    const char *alg = dsa2048KeyPair_->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *alg = dsa2048KeyPair_->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(alg, nullptr);
 }
 
@@ -394,7 +394,7 @@ HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest314, TestSize
 HWTEST_F(CryptoDsaAsyKeyGeneratorTest, CryptoDsaAsyKeyGeneratorTest315, TestSize.Level1)
 {
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    HcfResult ret = dsa2048KeyPair_->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    HcfResult ret = dsa2048KeyPair_->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
 
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
