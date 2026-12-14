@@ -25,17 +25,17 @@ namespace ACELite {
 static JSIValue CreateCryptoMode(void)
 {
     JSIValue cryptoMode = JSI::CreateObject();
-    JSI::SetNumberProperty(cryptoMode, "ENCRYPT_MODE", (double)ENCRYPT_MODE);
-    JSI::SetNumberProperty(cryptoMode, "DECRYPT_MODE", (double)DECRYPT_MODE);
+    JSI::SetNumberProperty(cryptoMode, "ENCRYPT_MODE", static_cast<double>(ENCRYPT_MODE));
+    JSI::SetNumberProperty(cryptoMode, "DECRYPT_MODE", static_cast<double>(DECRYPT_MODE));
     return cryptoMode;
 }
 
 static JSIValue CreateAsyKeyDataItem(void)
 {
     JSIValue asyKeyDataItem = JSI::CreateObject();
-    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_X_Y", (double)EC_PUBLIC_X_Y);
-    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_04_X_Y", (double)EC_PUBLIC_04_X_Y);
-    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_COMPRESS_X", (double)EC_PUBLIC_COMPRESS_X);
+    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_X_Y", static_cast<double>(EC_PUBLIC_X_Y));
+    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_04_X_Y", static_cast<double>(EC_PUBLIC_04_X_Y));
+    JSI::SetNumberProperty(asyKeyDataItem, "EC_PUBLIC_COMPRESS_X", static_cast<double>(EC_PUBLIC_COMPRESS_X));
     return asyKeyDataItem;
 }
 

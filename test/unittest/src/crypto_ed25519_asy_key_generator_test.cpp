@@ -78,7 +78,7 @@ HcfObjectBase g_obj = {
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -180,7 +180,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest003, 
     HcfResult res = TestHcfAsyKeyGeneratorCreate(g_ed25519AlgoName.c_str(), &generator);
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest004, TestSize.Level0)
@@ -825,7 +825,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest032, 
     const char *algorithmName = keyPair->pubKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = keyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = keyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -848,7 +848,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest033, 
     res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -869,7 +869,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest034, 
     const char *formatName = keyPair->pubKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = keyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = keyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -915,7 +915,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest036, 
     const char *algorithmName = keyPair->priKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = keyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = keyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -939,7 +939,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest037, 
     res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = keyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -961,7 +961,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest038, 
     const char *formatName = formatName = keyPair->priKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = keyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1037,7 +1037,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest041, 
     const char *algorithmName = keyPair->pubKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = keyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = keyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1062,7 +1062,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest042, 
     res = keyPair->pubKey->base.getEncoded(&(keyPair->pubKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1083,7 +1083,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest043, 
     const char *formatName = formatName = keyPair->pubKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = keyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = keyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1101,7 +1101,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest044, 
     const char *algorithmName = keyPair->priKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = keyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = keyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1126,7 +1126,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest045, 
     res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = keyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1147,7 +1147,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest046, 
     const char *formatName = formatName = keyPair->priKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = keyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1182,7 +1182,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519AsyKeyGeneratorTest048, 
         &g_mockEd25519PriKeyBlob, &keyPair);
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
     HcfBlob blob = { .data = nullptr, .len = 0 };
     res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1405,7 +1405,7 @@ HWTEST_F(CryptoEd25519AsyKeyGeneratorTest, CryptoEd25519GetPubKeyFromPriKeyErrTe
     res = keyPair->priKey->getPubKey(keyPair->priKey, nullptr);
     ASSERT_NE(res, HCF_SUCCESS);
 
-    res = keyPair->priKey->getPubKey((HcfPriKey *)&g_obj, &pubKey);
+    res = keyPair->priKey->getPubKey(reinterpret_cast<HcfPriKey *>(&g_obj), &pubKey);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(pubKey, nullptr);
 

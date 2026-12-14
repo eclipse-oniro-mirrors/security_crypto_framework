@@ -112,7 +112,7 @@ HWTEST_F(CryptoBrainPoolKeyAgreementTest, CryptoBrainPoolKeyAgreementTest007, Te
 
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyAgreement, nullptr);
-    keyAgreement->base.destroy((HcfObjectBase *)keyAgreement);
+    keyAgreement->base.destroy(reinterpret_cast<HcfObjectBase *>(keyAgreement));
 }
 
 HWTEST_F(CryptoBrainPoolKeyAgreementTest, CryptoBrainPoolKeyAgreementTest008, TestSize.Level0)
@@ -173,7 +173,7 @@ HWTEST_F(CryptoBrainPoolKeyAgreementTest, CryptoBrainPoolKeyAgreementTest012, Te
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyAgreement, nullptr);
 
-    const char *algName = keyAgreement->getAlgoName((HcfKeyAgreement *)(&obj));
+    const char *algName = keyAgreement->getAlgoName(reinterpret_cast<HcfKeyAgreement *>(&obj));
     ASSERT_EQ(algName, nullptr);
     HcfObjDestroy(keyAgreement);
 }

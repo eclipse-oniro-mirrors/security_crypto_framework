@@ -495,7 +495,7 @@ HcfResult ConstructEcc521PubKeyParamsSpec(HcfAsyKeyParamsSpec **spec)
 HcfResult ConstructEcc521PriKeyParamsSpec(HcfAsyKeyParamsSpec **spec)
 {
     HcfEccPriKeyParamsSpec *eccPriKeySpec = &g_ecc521PriKeySpec;
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccPriKeySpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccPriKeySpec->base.base.specType = HCF_PRIVATE_KEY_SPEC;

@@ -65,7 +65,7 @@ void CryptoEccKeyUtilTest::TearDown() {}
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -798,7 +798,7 @@ HWTEST_F(CryptoEccKeyUtilTest, CryptoEccKeyUtilTest022, TestSize.Level0)
 
     HcfKeyPair *returnKeyPair = nullptr;
     res = returnObj->generateKeyPair(returnObj, &returnKeyPair);
-    returnKeyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    returnKeyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(returnKeyPair, nullptr);
 

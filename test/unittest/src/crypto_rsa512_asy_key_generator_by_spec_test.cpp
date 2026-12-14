@@ -1834,7 +1834,7 @@ HWTEST_F(CryptoRsa512AsyKeyGeneratorBySpecTest, CryptoRsa512AsyKeyGeneratorBySpe
 
     EXPECT_NE(keyPair->priKey->getAsyKeySpecInt, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)keyPair->pubKey);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(keyPair->pubKey));
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
 }

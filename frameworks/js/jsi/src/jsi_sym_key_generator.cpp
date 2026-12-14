@@ -126,7 +126,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateSymKeySync(const JSIValue thisVal, c
 static HcfResult DoConvertSymKeyCore(JSIValue thisVal, JSIValue keyDataVal, HcfSymKey **outKey)
 {
     HcfSymKeyGenerator *generator =
-        reinterpret_cast<HcfSymKeyGenerator *>((uint32_t)JSI::GetNumberProperty(thisVal, "genObj"));
+        GetValidObjFromJSI<HcfSymKeyGenerator *>(thisVal, "genObj", JSI_ALG_SYM_KEY);
     if (generator == nullptr) {
         return HCF_INVALID_PARAMS;
     }

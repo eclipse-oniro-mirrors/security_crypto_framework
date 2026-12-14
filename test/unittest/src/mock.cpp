@@ -32,7 +32,7 @@ void ResetMock(void)
     g_mock = nullptr;
 }
 
-void *__wrap_HcfMalloc(uint32_t size, char val)
+void *__wrap_HcfMalloc(size_t size, char val)
 {
     if (g_mock != nullptr) {
         return g_mock->HcfMalloc(size, val);

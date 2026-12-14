@@ -86,8 +86,8 @@ private:
     static JSIValue GetCipherSpec(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
     // AsyKey
     static JSIValue ConstructKeyPairJsObject(HcfKeyPair *keyPair);
-    static JSIValue ConstructPubKeyJsObject(HcfPubKey *pubKey);
-    static JSIValue ConstructPriKeyJsObject(HcfPriKey *priKey);
+    static JSIValue ConstructPubKeyJsObject(HcfPubKey *pubKey, HcfKeyPair *keyPair);
+    static JSIValue ConstructPriKeyJsObject(HcfPriKey *priKey, HcfKeyPair *keyPair);
     static JSIValue GenerateKeyPair(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
     static JSIValue GenerateKeyPairSync(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);
     static JSIValue ConvertKey(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum);

@@ -46,7 +46,7 @@ JSIValue CryptoFrameworkLiteModule::CreateKeyAgreement(const JSIValue thisVal, c
         JSI::ReleaseString(alg);
         return ThrowErrorCodeResult(res);
     }
-    res = ListAddObjNode(JSI_ALG_KEY_AGREEMENT, (uint32_t)keyAgreement);
+    res = ListAddObjNode(JSI_ALG_KEY_AGREEMENT, reinterpret_cast<uint32_t>(keyAgreement));
     if (res != HCF_SUCCESS) {
         LOGE("key agreement add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(keyAgreement));
@@ -63,7 +63,8 @@ JSIValue CryptoFrameworkLiteModule::CreateKeyAgreement(const JSIValue thisVal, c
     if (algo != nullptr) {
         JSI::SetStringProperty(serviceObj, "algName", algo);
     }
-    JSI::SetNumberProperty(serviceObj, "keyAgreementObj", (double)(uint32_t)keyAgreement);
+    uint32_t agreementAddr = reinterpret_cast<uint32_t>(keyAgreement);
+    JSI::SetNumberProperty(serviceObj, "keyAgreementObj", static_cast<double>(agreementAddr));
     JSI::ReleaseValueList(generateSecret, generateSecretSync, ARGS_END);
 
     JSI::ReleaseString(alg);
@@ -77,20 +78,20 @@ JSIValue CryptoFrameworkLiteModule::GenerateSecretSync(const JSIValue thisVal, c
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
     HcfKeyAgreement *keyAgreement =
-        reinterpret_cast<HcfKeyAgreement *>((uint32_t)JSI::GetNumberProperty(thisVal, "keyAgreementObj"));
+        GetValidObjFromJSI<HcfKeyAgreement *>(thisVal, "keyAgreementObj", JSI_ALG_KEY_AGREEMENT);
     if (keyAgreement == nullptr) {
         LOGE("GenerateSecretSync keyAgreement is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
 
     HcfPriKey *priKey =
-        reinterpret_cast<HcfPriKey *>((uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ZERO], "priKeyObj"));
+        GetValidSubKeyFromJSI<HcfPriKey *>(args[ARRAY_INDEX_ZERO], "priKeyObj");
     if (priKey == nullptr) {
         LOGE("GenerateSecretSync priKey is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
     HcfPubKey *pubKey =
-        reinterpret_cast<HcfPubKey *>((uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ONE], "pubKeyObj"));
+        GetValidSubKeyFromJSI<HcfPubKey *>(args[ARRAY_INDEX_ONE], "pubKeyObj");
     if (pubKey == nullptr) {
         LOGE("GenerateSecretSync pubKey is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
@@ -121,21 +122,21 @@ JSIValue CryptoFrameworkLiteModule::GenerateSecret(const JSIValue thisVal, const
             "GenerateSecret promise is not supported.");
     }
     HcfKeyAgreement *keyAgreement =
-        reinterpret_cast<HcfKeyAgreement *>((uint32_t)JSI::GetNumberProperty(thisVal, "keyAgreementObj"));
+        GetValidObjFromJSI<HcfKeyAgreement *>(thisVal, "keyAgreementObj", JSI_ALG_KEY_AGREEMENT);
     if (keyAgreement == nullptr) {
         LOGE("GenerateSecret keyAgreement is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_TWO], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
     }
     HcfPriKey *priKey =
-        reinterpret_cast<HcfPriKey *>((uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ZERO], "priKeyObj"));
+        GetValidSubKeyFromJSI<HcfPriKey *>(args[ARRAY_INDEX_ZERO], "priKeyObj");
     if (priKey == nullptr) {
         LOGE("GenerateSecret priKey is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_TWO], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
     }
     HcfPubKey *pubKey =
-        reinterpret_cast<HcfPubKey *>((uint32_t)JSI::GetNumberProperty(args[ARRAY_INDEX_ONE], "pubKeyObj"));
+        GetValidSubKeyFromJSI<HcfPubKey *>(args[ARRAY_INDEX_ONE], "pubKeyObj");
     if (pubKey == nullptr) {
         LOGE("GenerateSecret pubKey is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_TWO], HCF_INVALID_PARAMS, JSI::CreateNull());

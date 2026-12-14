@@ -256,7 +256,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest102, TestSize.Level
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyAgreement, nullptr);
 
-    keyAgreement->base.destroy((HcfObjectBase *)keyAgreement);
+    keyAgreement->base.destroy(reinterpret_cast<HcfObjectBase *>(keyAgreement));
 }
 
 HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest103, TestSize.Level0)
@@ -323,7 +323,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest107, TestSize.Level
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyAgreement, nullptr);
 
-    const char *algName = keyAgreement->getAlgoName((HcfKeyAgreement *)(&obj));
+    const char *algName = keyAgreement->getAlgoName(reinterpret_cast<HcfKeyAgreement *>(&obj));
 
     ASSERT_EQ(algName, nullptr);
 
@@ -433,7 +433,8 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest206, TestSize.Level
     ASSERT_NE(keyAgreement, nullptr);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = keyAgreement->generateSecret((HcfKeyAgreement *)(&obj), ecc256KeyPair_->priKey, ecc256KeyPair_->pubKey, &out);
+    HcfKeyAgreement *tmpAgreement = reinterpret_cast<HcfKeyAgreement *>(&obj);
+    res = keyAgreement->generateSecret(tmpAgreement, ecc256KeyPair_->priKey, ecc256KeyPair_->pubKey, &out);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
@@ -451,7 +452,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest207, TestSize.Level
     ASSERT_NE(keyAgreement, nullptr);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = keyAgreement->generateSecret(keyAgreement, (HcfPriKey *)(&obj), ecc256KeyPair_->pubKey, &out);
+    res = keyAgreement->generateSecret(keyAgreement, reinterpret_cast<HcfPriKey *>(&obj), ecc256KeyPair_->pubKey, &out);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
@@ -469,7 +470,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest208, TestSize.Level
     ASSERT_NE(keyAgreement, nullptr);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = keyAgreement->generateSecret(keyAgreement, ecc256KeyPair_->priKey, (HcfPubKey *)(&obj), &out);
+    res = keyAgreement->generateSecret(keyAgreement, ecc256KeyPair_->priKey, reinterpret_cast<HcfPubKey *>(&obj), &out);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
@@ -564,7 +565,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest305, TestSize.Level
     ASSERT_NE(spiObj, nullptr);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = spiObj->engineGenerateSecret(spiObj, (HcfPriKey *)&obj, ecc256KeyPair_->pubKey, &out);
+    res = spiObj->engineGenerateSecret(spiObj, reinterpret_cast<HcfPriKey *>(&obj), ecc256KeyPair_->pubKey, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -583,7 +584,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementTest306, TestSize.Level
     ASSERT_NE(spiObj, nullptr);
 
     HcfBlob out = { .data = nullptr, .len = 0 };
-    res = spiObj->engineGenerateSecret(spiObj, ecc256KeyPair_->priKey, (HcfPubKey *)&obj, &out);
+    res = spiObj->engineGenerateSecret(spiObj, ecc256KeyPair_->priKey, reinterpret_cast<HcfPubKey *>(&obj), &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -1065,7 +1066,7 @@ HWTEST_F(CryptoEccKeyAgreementTest, CryptoEccKeyAgreementPubKeyFromPriKeyErrTest
     res = keyPair->priKey->getPubKey(keyPair->priKey, nullptr);
     ASSERT_NE(res, HCF_SUCCESS);
 
-    res = keyPair->priKey->getPubKey((HcfPriKey *)&obj, &pubKey);
+    res = keyPair->priKey->getPubKey(reinterpret_cast<HcfPriKey *>(&obj), &pubKey);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(pubKey, nullptr);
 

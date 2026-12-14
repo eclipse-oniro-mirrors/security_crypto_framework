@@ -33,10 +33,10 @@ JSIValue CryptoFrameworkLiteModule::ConstructKeyPairJsObject(HcfKeyPair *keyPair
         LOGE("Create keyPairObj failed!");
         return nullptr;
     }
-    JSI::SetNumberProperty(keyPairObj, "keyPairObj", (double)(uint32_t)keyPair);
+    JSI::SetNumberProperty(keyPairObj, "keyPairObj", static_cast<double>(reinterpret_cast<uint32_t>(keyPair)));
 
     if (keyPair->pubKey != nullptr) {
-        JSIValue pubKeyObj = ConstructPubKeyJsObject(keyPair->pubKey);
+        JSIValue pubKeyObj = ConstructPubKeyJsObject(keyPair->pubKey, keyPair);
         if (pubKeyObj != nullptr) {
             JSI::SetNamedProperty(keyPairObj, "pubKey", pubKeyObj);
             JSI::ReleaseValue(pubKeyObj);
@@ -44,7 +44,7 @@ JSIValue CryptoFrameworkLiteModule::ConstructKeyPairJsObject(HcfKeyPair *keyPair
     }
 
     if (keyPair->priKey != nullptr) {
-        JSIValue priKeyObj = ConstructPriKeyJsObject(keyPair->priKey);
+        JSIValue priKeyObj = ConstructPriKeyJsObject(keyPair->priKey, keyPair);
         if (priKeyObj != nullptr) {
             JSI::SetNamedProperty(keyPairObj, "priKey", priKeyObj);
             JSI::ReleaseValue(priKeyObj);
@@ -73,7 +73,7 @@ JSIValue CryptoFrameworkLiteModule::CreateAsyKeyGenerator(const JSIValue thisVal
         JSI::ReleaseString(alg);
         return ThrowErrorCodeResult(res);
     }
-    res = ListAddObjNode(JSI_ALG_ASY_KEY_GENERATOR, (uint32_t)generator);
+    res = ListAddObjNode(JSI_ALG_ASY_KEY_GENERATOR, reinterpret_cast<uint32_t>(generator));
     if (res != HCF_SUCCESS) {
         LOGE("asy key generator add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(generator));
@@ -98,7 +98,7 @@ JSIValue CryptoFrameworkLiteModule::CreateAsyKeyGenerator(const JSIValue thisVal
     if (algo != nullptr) {
         JSI::SetStringProperty(serviceObj, "algName", algo);
     }
-    JSI::SetNumberProperty(serviceObj, "generatorObj", (double)(uint32_t)generator);
+    JSI::SetNumberProperty(serviceObj, "generatorObj", static_cast<double>(reinterpret_cast<uint32_t>(generator)));
     JSI::ReleaseValueList(generateKeyPair, generateKeyPairSync, convertKey, convertKeySync,
         convertPemKey, convertPemKeySync, ARGS_END);
 
@@ -111,7 +111,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateKeyPairSync(const JSIValue thisVal, 
     (void)args;
     (void)argsNum;
     HcfAsyKeyGenerator *generator =
-        reinterpret_cast<HcfAsyKeyGenerator *>((uint32_t)JSI::GetNumberProperty(thisVal, "generatorObj"));
+        GetValidObjFromJSI<HcfAsyKeyGenerator *>(thisVal, "generatorObj", JSI_ALG_ASY_KEY_GENERATOR);
     if (generator == nullptr) {
         LOGE("GenerateKeyPairSync generator is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
@@ -123,7 +123,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateKeyPairSync(const JSIValue thisVal, 
         LOGE("GenerateKeyPairSync generateKeyPair err res %d!", res);
         return ThrowErrorCodeResult(res);
     }
-    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, (uint32_t)keyPair);
+    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, reinterpret_cast<uint32_t>(keyPair));
     if (res != HCF_SUCCESS) {
         LOGE("GenerateKeyPairSync add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(keyPair));
@@ -155,7 +155,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateKeyPair(const JSIValue thisVal, cons
             "GenerateKeyPair promise is not supported.");
     }
     HcfAsyKeyGenerator *generator =
-        reinterpret_cast<HcfAsyKeyGenerator *>((uint32_t)JSI::GetNumberProperty(thisVal, "generatorObj"));
+        GetValidObjFromJSI<HcfAsyKeyGenerator *>(thisVal, "generatorObj", JSI_ALG_ASY_KEY_GENERATOR);
     if (generator == nullptr) {
         LOGE("GenerateKeyPair generator is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ZERO], HCF_INVALID_PARAMS, JSI::CreateNull());
@@ -168,7 +168,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateKeyPair(const JSIValue thisVal, cons
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ZERO], res, JSI::CreateNull());
         return JSI::CreateUndefined();
     }
-    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, (uint32_t)keyPair);
+    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, reinterpret_cast<uint32_t>(keyPair));
     if (res != HCF_SUCCESS) {
         LOGE("GenerateKeyPair add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(keyPair));
@@ -196,7 +196,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertKeySync(const JSIValue thisVal, const
         return ThrowErrorCodeResult(HCF_NOT_SUPPORT);
     }
     HcfAsyKeyGenerator *generator =
-        reinterpret_cast<HcfAsyKeyGenerator *>((uint32_t)JSI::GetNumberProperty(thisVal, "generatorObj"));
+        GetValidObjFromJSI<HcfAsyKeyGenerator *>(thisVal, "generatorObj", JSI_ALG_ASY_KEY_GENERATOR);
     if (generator == nullptr) {
         LOGE("ConvertKeySync generator is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
@@ -217,7 +217,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertKeySync(const JSIValue thisVal, const
         LOGE("ConvertKeySync convertKey err res %d!", res);
         return ThrowErrorCodeResult(res);
     }
-    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, (uint32_t)keyPair);
+    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, reinterpret_cast<uint32_t>(keyPair));
     if (res != HCF_SUCCESS) {
         LOGE("ConvertKeySync add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(keyPair));
@@ -240,7 +240,7 @@ static bool ConvertKeyParseParams(const JSIValue thisVal, const JSIValue *args,
         CallbackErrorCodeOrDataResult(thisVal, callback, HCF_NOT_SUPPORT, JSI::CreateNull());
         return false;
     }
-    *generator = reinterpret_cast<HcfAsyKeyGenerator *>((uint32_t)JSI::GetNumberProperty(thisVal, "generatorObj"));
+    *generator = GetValidObjFromJSI<HcfAsyKeyGenerator *>(thisVal, "generatorObj", JSI_ALG_ASY_KEY_GENERATOR);
     if (*generator == nullptr) {
         LOGE("ConvertKey generator is null!");
         CallbackErrorCodeOrDataResult(thisVal, callback, HCF_INVALID_PARAMS, JSI::CreateNull());
@@ -280,7 +280,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertKey(const JSIValue thisVal, const JSI
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_TWO], res, JSI::CreateNull());
         return JSI::CreateUndefined();
     }
-    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, (uint32_t)keyPair);
+    res = ListAddObjNode(JSI_ALG_ASY_KEY_PAIR, reinterpret_cast<uint32_t>(keyPair));
     if (res != HCF_SUCCESS) {
         LOGE("ConvertKey add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(keyPair));

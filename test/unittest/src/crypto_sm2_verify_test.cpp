@@ -43,7 +43,7 @@ HcfKeyPair *CryptoSm2VerifyTest::g_sm2256KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -178,7 +178,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest010, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    verify->base.destroy((HcfObjectBase *)verify);
+    verify->base.destroy(reinterpret_cast<HcfObjectBase *>(verify));
 }
 
 HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest011, TestSize.Level0)
@@ -409,7 +409,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest024, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     res = verify->update(verify, &input);
@@ -586,7 +586,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest028, TestSize.Level0)
 
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    bool flag = verify->verify((HcfVerify *)(&obj), nullptr, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), nullptr, &out);
 
     ASSERT_EQ(flag, false);
 
@@ -717,7 +717,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest031, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, &input, &out);
@@ -796,7 +796,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest034, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob mockOut = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, nullptr, &mockOut);
@@ -840,7 +840,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest037, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -881,7 +881,7 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest039, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -1002,7 +1002,8 @@ static void OpensslMockTestFunc(uint32_t mallocCount, HcfBlob *out)
             continue;
         }
         uint8_t pSourceData[] = "1234567812345678\0";
-        HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+        uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+        HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
         res = verify->setVerifySpecUint8Array(verify, SM2_USER_ID_UINT8ARR, pSource);
         if (res != HCF_SUCCESS) {
             HcfObjDestroy(verify);
@@ -1030,7 +1031,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest042, TestSize.Level0)
     ASSERT_NE(verify, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(verify, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_SUCCESS);
 
@@ -1059,7 +1061,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest043, TestSize.Level0)
     ASSERT_NE(verify, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(verify, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1092,7 +1095,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest045, TestSize.Level0)
     ASSERT_NE(verify, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
@@ -1109,7 +1113,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest046, TestSize.Level0)
     ASSERT_NE(verify, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(verify, PSS_SALT_LEN_INT, pSource);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
@@ -1129,7 +1134,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest047, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(verify, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1168,7 +1174,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest049, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_NE(res, HCF_SUCCESS);
@@ -1188,7 +1195,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest050, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = verify->setVerifySpecUint8Array(verify, PSS_SALT_LEN_INT, pSource);
 
     ASSERT_NE(res, HCF_SUCCESS);
@@ -1340,7 +1348,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest058, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(spiObj, nullptr);
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = spiObj->engineSetVerifySpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1367,7 +1376,8 @@ HWTEST_F(CryptoSm2VerifyTest, CryptoSm2VerifyTest059, TestSize.Level0)
         0xF0, 0x71, 0x17, 0x6F, 0x06, 0x28, 0x11
     };
     const char *plainText = "hello world";
-    HcfBlob plainTextBlob = { .data = (uint8_t *)plainText, .len = strlen(plainText) };
+    uint8_t *plainData = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(plainText));
+    HcfBlob plainTextBlob = { .data = plainData, .len = strlen(plainText) };
     HcfBlob pubKey = { .data = pk, .len = 91 };
     HcfBlob signDataBlob = { .data = signData, .len = 71};
 

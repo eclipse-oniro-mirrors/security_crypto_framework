@@ -604,14 +604,14 @@ HWTEST_F(CryptoEccAsyKeyGeneratorBySpecSubFourTest, CryptoEccAsyKeyGeneratorBySp
 static HcfResult ConstructEcc521KeyPairParamsSpecByGet(HcfEccKeyPairParamsSpec *eccKeyPairSpec,
     HcfBigInteger *params, int h)
 {
-    HcfECField *tmpField = (HcfECField *)(&g_fieldFp);
+    HcfECField *tmpField = reinterpret_cast<HcfECField *>(&g_fieldFp);
 
     eccKeyPairSpec->base.base.algName = const_cast<char *>(g_eccAlgName.c_str());
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = tmpField;
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data = params[ZERO].data;
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = params[ZERO].len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data = params[ZERO].data;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = params[ZERO].len;
     eccKeyPairSpec->base.a.data = params[ONE].data;
     eccKeyPairSpec->base.a.len = params[ONE].len;
     eccKeyPairSpec->base.b.data = params[TWO].data;

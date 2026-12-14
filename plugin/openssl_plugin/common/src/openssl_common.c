@@ -17,6 +17,7 @@
 
 #include "securec.h"
 
+#include <limits.h>
 #include <string.h>
 #include <openssl/err.h>
 #include "config.h"
@@ -464,10 +465,15 @@ HcfResult BigIntegerToBigNum(const HcfBigInteger *src, BIGNUM **dest)
         return HCF_INVALID_PARAMS;
     }
 
+    if (src->len > INT_MAX) {
+        LOGE("BigInteger len is too large.");
+        return HCF_INVALID_PARAMS;
+    }
+
     if (IsBigEndian()) {
-        *dest = OpensslBin2Bn((src->data), (src->len), *dest);
+        *dest = OpensslBin2Bn((src->data), (int)(src->len), *dest);
     } else {
-        *dest = OpensslLeBin2Bn((src->data), (src->len), *dest);
+        *dest = OpensslLeBin2Bn((src->data), (int)(src->len), *dest);
     }
 
     if (*dest == NULL) {

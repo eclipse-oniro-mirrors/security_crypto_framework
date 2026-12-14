@@ -16,13 +16,14 @@
 #ifndef HCF_MEMORY_H
 #define HCF_MEMORY_H
 
+#include <stddef.h>
 #include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void* HcfMalloc(uint32_t size, char val);
+void* HcfMalloc(size_t size, char val);
 void HcfFree(void* addr);
 
 #define SELF_FREE_PTR(PTR, FREE_FUNC) \

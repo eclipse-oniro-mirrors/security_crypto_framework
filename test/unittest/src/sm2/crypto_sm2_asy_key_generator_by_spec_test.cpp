@@ -76,7 +76,7 @@ static HcfResult ConstructSm2256CommParamsSpec(HcfAsyKeyParamsSpec **spec)
     if (eccCommSpec == nullptr) {
         return HCF_INVALID_PARAMS;
     }
-    *spec = (HcfAsyKeyParamsSpec *)eccCommSpec;
+    *spec = reinterpret_cast<HcfAsyKeyParamsSpec *>(eccCommSpec);
     return HCF_SUCCESS;
 }
 
@@ -167,7 +167,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
     FreeEccCommParamsSpec(reinterpret_cast<HcfEccCommParamsSpec *>(paramSpec));
     HcfFree(paramSpec);
 }
@@ -420,7 +420,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->base.destroy((HcfObjectBase *)(&(keyPair->base)));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>((&(keyPair->base))));
     HcfObjDestroy(generator);
     DestroyEccKeyPairSpec(reinterpret_cast<HcfEccKeyPairParamsSpec *>(paramSpec));
     HcfFree(g_eccCommSpec);
@@ -525,7 +525,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->pubKey->base.base.destroy((HcfObjectBase *)(&(keyPair->pubKey->base.base)));
+    keyPair->pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>((&(keyPair->pubKey->base.base))));
     keyPair->pubKey = nullptr;
 
     HcfObjDestroy(keyPair);
@@ -665,7 +665,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *format = keyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = keyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -750,7 +750,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *algName = keyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = keyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -843,7 +843,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_NE(keyPair, nullptr);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1007,7 +1007,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->base.base.destroy((HcfObjectBase *)(&(keyPair->priKey->base.base)));
+    keyPair->priKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>((&(keyPair->priKey->base.base))));
     keyPair->priKey = nullptr;
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
@@ -1146,7 +1146,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *format = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = keyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1231,7 +1231,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    const char *algName = keyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = keyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1324,7 +1324,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_NE(keyPair, nullptr);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    res = keyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1504,7 +1504,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(pubKey, nullptr);
 
-    pubKey->base.base.destroy((HcfObjectBase *)(&(pubKey->base.base)));
+    pubKey->base.base.destroy(reinterpret_cast<HcfObjectBase *>((&(pubKey->base.base))));
     HcfObjDestroy(generator);
     DestroyEccPubKeySpec(reinterpret_cast<HcfEccPubKeyParamsSpec *>(paramSpec));
     HcfFree(g_eccCommSpec);
@@ -1637,7 +1637,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(pubKey, nullptr);
 
-    const char *format = pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *format = pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(format, nullptr);
 
     HcfObjDestroy(pubKey);
@@ -1721,7 +1721,7 @@ HWTEST_F(CryptoSm2AsyKeyGeneratorBySpecTest, CryptoSm2AsyKeyGeneratorBySpecTest0
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(pubKey, nullptr);
 
-    const char *algName = pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algName = pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(pubKey);

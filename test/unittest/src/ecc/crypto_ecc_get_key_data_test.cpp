@@ -150,7 +150,8 @@ static void CheckPriRoundTrip(HcfAsyKeyGenerator *generator, const HcfBlob *inpu
     HcfKeyPair *outKeyPair = nullptr;
     HcfBlob outPriK = { .data = nullptr, .len = 0 };
     HcfBlob outPriFull = { .data = nullptr, .len = 0 };
-    int32_t res = generator->convertKey(generator, nullptr, nullptr, (HcfBlob *)inputPri, &outKeyPair);
+    HcfBlob *tmpBlob = const_cast<HcfBlob *>(inputPri);
+    int32_t res = generator->convertKey(generator, nullptr, nullptr, tmpBlob, &outKeyPair);
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(outKeyPair, nullptr);
     ASSERT_NE(outKeyPair->priKey, nullptr);
@@ -174,7 +175,8 @@ static void CheckPubRoundTrip(HcfAsyKeyGenerator *generator, const HcfBlob *inpu
     HcfBlob outPubXY = { .data = nullptr, .len = 0 };
     HcfBlob outPub04 = { .data = nullptr, .len = 0 };
     HcfBlob outPubCompress = { .data = nullptr, .len = 0 };
-    int32_t res = generator->convertKey(generator, nullptr, (HcfBlob *)inputPub, nullptr, &outKeyPair);
+    HcfBlob *tmpBlob = const_cast<HcfBlob *>(inputPub);
+    int32_t res = generator->convertKey(generator, nullptr, tmpBlob, nullptr, &outKeyPair);
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(outKeyPair, nullptr);
     ASSERT_NE(outKeyPair->pubKey, nullptr);
@@ -278,7 +280,7 @@ static int32_t EccGetEncodedPemTest(const char *curveName)
         goto EXIT;
     }
 
-    res = keyPair->pubKey->base.getEncodedPem((HcfKey *)keyPair->pubKey, "X509", &pem);
+    res = keyPair->pubKey->base.getEncodedPem(reinterpret_cast<HcfKey *>(keyPair->pubKey), "X509", &pem);
     if (res != HCF_SUCCESS || pem == nullptr || !ContainsText(pem, "BEGIN PUBLIC KEY")) {
         res = HCF_ERR_CRYPTO_OPERATION;
         goto EXIT;
@@ -299,7 +301,7 @@ static int32_t EccGetEncodedPemTest(const char *curveName)
     }
     HCF_FREE_PTR(pem);
 
-    res = keyPair->pubKey->base.getEncodedPem((HcfKey *)keyPair->pubKey, "PKCS8", &pem);
+    res = keyPair->pubKey->base.getEncodedPem(reinterpret_cast<HcfKey *>(keyPair->pubKey), "PKCS8", &pem);
     if (res == HCF_SUCCESS || pem != nullptr) {
         res = HCF_ERR_CRYPTO_OPERATION;
         goto EXIT;

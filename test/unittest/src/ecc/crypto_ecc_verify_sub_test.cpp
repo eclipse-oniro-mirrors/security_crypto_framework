@@ -49,7 +49,7 @@ HcfKeyPair *CryptoEccVerifySubTest::ecc521KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -1390,7 +1390,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest442, TestSize.Level0)
 
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    bool flag = verify->verify((HcfVerify *)(&obj), nullptr, &out);
+    bool flag = verify->verify(reinterpret_cast<HcfVerify *>(&obj), nullptr, &out);
 
     ASSERT_EQ(flag, false);
 
@@ -1521,7 +1521,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest445, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, &input, &out);
@@ -1600,7 +1600,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest448, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob mockOut = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     bool flag = verify->verify(verify, nullptr, &mockOut);
@@ -1666,7 +1666,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest505, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(spiObj, nullptr);
 
-    res = spiObj->engineInit(spiObj, nullptr, (HcfPubKey *)&obj);
+    res = spiObj->engineInit(spiObj, nullptr, reinterpret_cast<HcfPubKey *>(&obj));
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(spiObj);
@@ -1688,7 +1688,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest506, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -1713,7 +1713,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest507, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate((HcfVerifySpi *)&obj, &input);
@@ -1758,7 +1758,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest509, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -1784,7 +1784,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest510, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     bool isOk = spiObj->engineVerify((HcfVerifySpi *)&obj, &input, &input);
@@ -1902,7 +1902,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest601, TestSize.Level0)
 
     ASSERT_EQ(flag, true);
     HcfObjDestroy(verify);
-    HcfBlobDataFree((HcfBlob *)&out);
+    HcfBlobDataFree(reinterpret_cast<HcfBlob *>(&out));
 
     uint32_t mallocCount = GetMallocNum();
     MemoryMockTestFunc(mallocCount, &out);
@@ -1961,7 +1961,7 @@ HWTEST_F(CryptoEccVerifySubTest, CryptoEccVerifySubTest602, TestSize.Level0)
 
     uint32_t mallocCount = GetOpensslCallNum();
     OpensslMockTestFunc(mallocCount, &out);
-    HcfBlobDataFree((HcfBlob *)&out);
+    HcfBlobDataFree(reinterpret_cast<HcfBlob *>(&out));
     EndRecordOpensslCallNum();
 }
 }

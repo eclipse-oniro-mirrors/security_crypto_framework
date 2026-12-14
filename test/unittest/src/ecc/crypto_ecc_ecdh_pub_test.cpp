@@ -907,12 +907,12 @@ static const char *g_inputMessageOne = "This is Sign test plan1";
 static const char *g_inputMessageTwo = "This is Sign test plan2";
 
 static HcfBlob g_inputOne = {
-    .data = (uint8_t *)g_inputMessageOne,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_inputMessageOne)),
     .len = 24
 };
 
 static HcfBlob g_inputTwo = {
-    .data = (uint8_t *)g_inputMessageTwo,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_inputMessageTwo)),
     .len = 24
 };
 

@@ -412,11 +412,15 @@ static HcfResult ValidateAndStripPkcs7Padding(uint8_t *outBuf, size_t dataLen, b
         LOGE("Invalid pkcs7 padding %d!", padLen);
         return HCF_ERR_CRYPTO_OPERATION;
     }
+    bool valid = true;
     for (size_t i = dataLen - padLen; i < dataLen; i++) {
         if (outBuf[i] != padLen) {
-            LOGE("Invalid pkcs7 padding data!");
-            return HCF_ERR_CRYPTO_OPERATION;
+            valid = false;
         }
+    }
+    if (!valid) {
+        LOGE("Invalid pkcs7 padding data!");
+        return HCF_ERR_CRYPTO_OPERATION;
     }
     *plainLen = dataLen - padLen;
     return HCF_SUCCESS;

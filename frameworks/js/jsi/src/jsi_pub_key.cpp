@@ -26,14 +26,15 @@
 namespace OHOS {
 namespace ACELite {
 
-JSIValue CryptoFrameworkLiteModule::ConstructPubKeyJsObject(HcfPubKey *pubKey)
+JSIValue CryptoFrameworkLiteModule::ConstructPubKeyJsObject(HcfPubKey *pubKey, HcfKeyPair *keyPair)
 {
     JSIValue pubKeyObj = JSI::CreateObject();
     if (pubKeyObj == nullptr) {
         LOGE("Create pubKeyObj failed!");
         return nullptr;
     }
-    JSI::SetNumberProperty(pubKeyObj, "pubKeyObj", (double)(uint32_t)pubKey);
+    JSI::SetNumberProperty(pubKeyObj, "pubKeyObj", static_cast<double>(reinterpret_cast<uint32_t>(pubKey)));
+    JSI::SetNumberProperty(pubKeyObj, "keyPairObj", static_cast<double>(reinterpret_cast<uint32_t>(keyPair)));
     JSIValue getEncodedDer = JSI::CreateFunction(PubKeyGetEncodedDer);
     JSIValue getEncoded = JSI::CreateFunction(PubKeyGetEncoded);
     JSIValue getEncodedPem = JSI::CreateFunction(PubKeyGetEncodedPem);
@@ -48,11 +49,11 @@ JSIValue CryptoFrameworkLiteModule::ConstructPubKeyJsObject(HcfPubKey *pubKey)
     JSI::SetNamedProperty(pubKeyObj, "getKeySize", getKeySize);
     JSI::SetNamedProperty(pubKeyObj, "getKeyData", getKeyData);
     JSI::SetNamedProperty(pubKeyObj, "getKeyDataSync", getKeyDataSync);
-    const char *algo = pubKey->base.getAlgorithm((HcfKey *)pubKey);
+    const char *algo = pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubKey));
     if (algo != nullptr) {
         JSI::SetStringProperty(pubKeyObj, "algName", algo);
     }
-    const char *format = pubKey->base.getFormat((HcfKey *)pubKey);
+    const char *format = pubKey->base.getFormat(reinterpret_cast<HcfKey *>(pubKey));
     if (format != nullptr) {
         JSI::SetStringProperty(pubKeyObj, "format", format);
     }
@@ -107,12 +108,12 @@ JSIValue CryptoFrameworkLiteModule::PubKeyGetKeyDataSync(const JSIValue thisVal,
         LOGE("PubKeyGetKeyDataSync args is err!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
-    HcfPubKey *pubKey = reinterpret_cast<HcfPubKey *>((uint32_t)JSI::GetNumberProperty(thisVal, "pubKeyObj"));
+    HcfPubKey *pubKey = GetValidSubKeyFromJSI<HcfPubKey *>(thisVal, "pubKeyObj");
     if (pubKey == nullptr) {
         LOGE("PubKeyGetKeyDataSync pubKey is null!");
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
-    uint32_t type = (uint32_t)JSI::ValueToNumber(args[ARRAY_INDEX_ZERO]);
+    uint32_t type = static_cast<uint32_t>(JSI::ValueToNumber(args[ARRAY_INDEX_ZERO]));
     HcfBlob returnBlob = { .data = nullptr, .len = 0 };
     HcfResult res = pubKey->getKeyData(pubKey, type, &returnBlob);
     if (res != HCF_SUCCESS) {
@@ -135,13 +136,13 @@ JSIValue CryptoFrameworkLiteModule::PubKeyGetKeyData(const JSIValue thisVal, con
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_NOT_SUPPORT),
             "PubKeyGetKeyData promise is not supported.");
     }
-    HcfPubKey *pubKey = reinterpret_cast<HcfPubKey *>((uint32_t)JSI::GetNumberProperty(thisVal, "pubKeyObj"));
+    HcfPubKey *pubKey = GetValidSubKeyFromJSI<HcfPubKey *>(thisVal, "pubKeyObj");
     if (pubKey == nullptr) {
         LOGE("PubKeyGetKeyData pubKey is null!");
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
     }
-    uint32_t type = (uint32_t)JSI::ValueToNumber(args[ARRAY_INDEX_ZERO]);
+    uint32_t type = static_cast<uint32_t>(JSI::ValueToNumber(args[ARRAY_INDEX_ZERO]));
     HcfBlob returnBlob = { .data = nullptr, .len = 0 };
     HcfResult res = pubKey->getKeyData(pubKey, type, &returnBlob);
     if (res != HCF_SUCCESS) {

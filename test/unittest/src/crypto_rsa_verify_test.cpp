@@ -195,7 +195,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest130, TestSize.Level0)
     HcfVerify *verify = nullptr;
     res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init(verify, nullptr, (HcfPubKey *)keyPair->priKey);
+    res = verify->init(verify, nullptr, reinterpret_cast<HcfPubKey *>(keyPair->priKey));
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -215,7 +215,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest140, TestSize.Level0)
     HcfVerify *verify = nullptr;
     res = HcfVerifyCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &verify);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = verify->init((HcfVerify *)generator, nullptr, keyPair->pubKey);
+    res = verify->init(reinterpret_cast<HcfVerify *>(generator), nullptr, keyPair->pubKey);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(keyPair);
@@ -235,8 +235,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest150, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    res = verify->update((HcfVerify *)generator, &input);
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
+    res = verify->update(reinterpret_cast<HcfVerify *>(generator), &input);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfObjDestroy(verify);
@@ -255,8 +255,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest160, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
-    bool result = verify->verify((HcfVerify *)generator, &input, &input);
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
+    bool result = verify->verify(reinterpret_cast<HcfVerify *>(generator), &input, &input);
     EXPECT_NE(result, true);
 
     HcfObjDestroy(verify);
@@ -272,7 +272,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest170, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     res = verify->update(verify, &input);
     EXPECT_NE(res, HCF_SUCCESS);
 
@@ -288,7 +288,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest180, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     bool result = verify->verify(verify, nullptr, &input);
     EXPECT_NE(result, true);
 
@@ -380,7 +380,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest200, TestSize.Level0)
 
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -418,7 +418,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest210, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -456,7 +456,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest220, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA512", &sign);
@@ -494,7 +494,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest230, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
@@ -533,9 +533,9 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest240, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
-    HcfBlob invalidverifyData = {.data = errorverify, .len = strlen((char *)errorverify)};
+    HcfBlob invalidverifyData = {.data = errorverify, .len = strlen(reinterpret_cast<char *>(errorverify))};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -573,7 +573,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest250, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
@@ -612,7 +612,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest260, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -652,7 +652,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest270, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
@@ -693,8 +693,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest280, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+    HcfBlob input = {.data = plan1, .len = strlen(reinterpret_cast<char *>(plan1))};
+    HcfBlob inputEx = {.data = plan2, .len = strlen(reinterpret_cast<char *>(plan2))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -743,9 +743,9 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest290, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input1 = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob input2 = {.data = plan2, .len = strlen((char *)plan2)};
-    HcfBlob input3 = {.data = plan3, .len = strlen((char *)plan3)};
+    HcfBlob input1 = {.data = plan1, .len = strlen(reinterpret_cast<char *>(plan1))};
+    HcfBlob input2 = {.data = plan2, .len = strlen(reinterpret_cast<char *>(plan2))};
+    HcfBlob input3 = {.data = plan3, .len = strlen(reinterpret_cast<char *>(plan3))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
@@ -1017,7 +1017,7 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest308, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PKCS1|SHA256", &sign);
@@ -1057,8 +1057,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest001, TestSize.Level0)
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+    HcfBlob input = {.data = plan1, .len = strlen(reinterpret_cast<char *>(plan1))};
+    HcfBlob inputEx = {.data = plan2, .len = strlen(reinterpret_cast<char *>(plan2))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -1120,8 +1120,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest002, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
     EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+    HcfBlob input = {.data = plan1, .len = strlen(reinterpret_cast<char *>(plan1))};
+    HcfBlob inputEx = {.data = plan2, .len = strlen(reinterpret_cast<char *>(plan2))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);
@@ -1181,8 +1181,8 @@ HWTEST_F(CryptoRsaVerifyTest, CryptoRsaVerifyTest003, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
     EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = plan1, .len = strlen((char *)plan1)};
-    HcfBlob inputEx = {.data = plan2, .len = strlen((char *)plan2)};
+    HcfBlob input = {.data = plan1, .len = strlen(reinterpret_cast<char *>(plan1))};
+    HcfBlob inputEx = {.data = plan2, .len = strlen(reinterpret_cast<char *>(plan2))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate("RSA1024|PSS|SHA256|MGF1_SHA256", &sign);

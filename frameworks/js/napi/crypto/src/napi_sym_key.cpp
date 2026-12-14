@@ -48,6 +48,10 @@ napi_value NapiSymKey::JsClearMem(napi_env env, napi_callback_info info)
         return nullptr;
     }
     HcfSymKey *key = napiSymKey->GetSymKey();
+    if (key == nullptr) {
+        NAPI_LOG_THROW(env, HCF_INVALID_PARAMS, "failed to get sym key obj!");
+        return nullptr;
+    }
     key->clearMem(key);
     return nullptr;
 }

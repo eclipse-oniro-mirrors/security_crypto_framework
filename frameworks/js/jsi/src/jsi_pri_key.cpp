@@ -26,14 +26,15 @@
 namespace OHOS {
 namespace ACELite {
 
-JSIValue CryptoFrameworkLiteModule::ConstructPriKeyJsObject(HcfPriKey *priKey)
+JSIValue CryptoFrameworkLiteModule::ConstructPriKeyJsObject(HcfPriKey *priKey, HcfKeyPair *keyPair)
 {
     JSIValue priKeyObj = JSI::CreateObject();
     if (priKeyObj == nullptr) {
         LOGE("Create priKeyObj failed!");
         return nullptr;
     }
-    JSI::SetNumberProperty(priKeyObj, "priKeyObj", (double)(uint32_t)priKey);
+    JSI::SetNumberProperty(priKeyObj, "priKeyObj", static_cast<double>(reinterpret_cast<uint32_t>(priKey)));
+    JSI::SetNumberProperty(priKeyObj, "keyPairObj", static_cast<double>(reinterpret_cast<uint32_t>(keyPair)));
     JSIValue getEncoded = JSI::CreateFunction(PriKeyGetEncoded);
     JSIValue getEncodedDer = JSI::CreateFunction(PriKeyGetEncodedDer);
     JSIValue getEncodedPem = JSI::CreateFunction(PriKeyGetEncodedPem);
@@ -54,11 +55,11 @@ JSIValue CryptoFrameworkLiteModule::ConstructPriKeyJsObject(HcfPriKey *priKey)
     JSI::SetNamedProperty(priKeyObj, "getKeyData", getKeyData);
     JSI::SetNamedProperty(priKeyObj, "getKeyDataSync", getKeyDataSync);
     JSI::SetNamedProperty(priKeyObj, "clearMem", clearMem);
-    const char *algo = priKey->base.getAlgorithm((HcfKey *)priKey);
+    const char *algo = priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(priKey));
     if (algo != nullptr) {
         JSI::SetStringProperty(priKeyObj, "algName", algo);
     }
-    const char *format = priKey->base.getFormat((HcfKey *)priKey);
+    const char *format = priKey->base.getFormat(reinterpret_cast<HcfKey *>(priKey));
     if (format != nullptr) {
         JSI::SetStringProperty(priKeyObj, "format", format);
     }
@@ -143,7 +144,7 @@ JSIValue CryptoFrameworkLiteModule::PriKeyClearMem(const JSIValue thisVal, const
 {
     (void)args;
     (void)argsNum;
-    HcfPriKey *priKey = reinterpret_cast<HcfPriKey *>((uint32_t)JSI::GetNumberProperty(thisVal, "priKeyObj"));
+    HcfPriKey *priKey = GetValidSubKeyFromJSI<HcfPriKey *>(thisVal, "priKeyObj");
     if (priKey == nullptr) {
         LOGE("PriKeyClearMem priKey is null!");
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "PriKeyClearMem priKey is null!");

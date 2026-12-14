@@ -170,16 +170,17 @@ HWTEST_F(CryptoRsaCipherSubTest, CryptoRsaCipherTest009, TestSize.Level0)
     EXPECT_EQ(res, HCF_SUCCESS);
     EXPECT_NE(keyPair, nullptr);
 
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plan), .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob encoutput = {.data = nullptr, .len = 0};
     HcfCipher *cipher = nullptr;
     res = HcfCipherCreate("RSA|PKCS1_OAEP|SHA256|MGF1_SHA256", &cipher);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)keyPair->pubKey, nullptr);
+    res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(keyPair->pubKey), nullptr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "123456\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     // enum error
     res = cipher->setCipherSpecUint8Array(reinterpret_cast<HcfCipher *>(&g_obj),
         OAEP_MD_NAME_STR, pSource);

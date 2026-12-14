@@ -334,7 +334,7 @@ namespace OHOS {
                 return CCM_PARAMS_SPEC.c_str();
             }
 
-            void *HcfMalloc(uint32_t size, char val)
+            void *HcfMalloc(size_t size, char val)
             {
                 if ((size == 0) || (size > MAX_MEMORY_SIZE)) {
                     LOGE("malloc size is invalid");

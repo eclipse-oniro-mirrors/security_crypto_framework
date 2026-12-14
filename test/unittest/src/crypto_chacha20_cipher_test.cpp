@@ -73,10 +73,10 @@ static int32_t Chacha20Encrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec 
     uint8_t *cipherText, int *cipherTextLen)
 {
     uint8_t plainText[] = "this is test!";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = 13};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = 13};
     HcfBlob output = {};
     int32_t maxLen = *cipherTextLen;
-    int32_t ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params);
+    int32_t ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
     if (ret != 0) {
         LOGE("init failed! %{public}d", ret);
         return ret;
@@ -116,10 +116,10 @@ static int32_t Chacha20Decrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec 
     uint8_t *cipherText, int cipherTextLen)
 {
     uint8_t plainText[] = "this is test!";
-    HcfBlob input = {.data = (uint8_t *)cipherText, .len = static_cast<size_t>(cipherTextLen)};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(cipherText), .len = static_cast<size_t>(cipherTextLen)};
     HcfBlob output = {};
     int32_t maxLen = cipherTextLen;
-    int32_t ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, params);
+    int32_t ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
     if (ret != 0) {
         LOGE("init failed! %{public}d", ret);
         return ret;
@@ -176,8 +176,8 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest001, TestSize.Level0)
     ret = Chacha20Encrypt(cipher, key, nullptr, cipherText, &cipherTextLen);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest002, TestSize.Level0)
@@ -199,14 +199,14 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest002, TestSize.Level0)
     ret = HcfCipherCreate("ChaCha20", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Chacha20Encrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = Chacha20Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = Chacha20Decrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = Chacha20Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest003, TestSize.Level0)
@@ -235,17 +235,17 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest003, TestSize.Level0)
     ret = HcfCipherCreate("ChaCha20|Poly1305", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Chacha20Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Chacha20Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Chacha20Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Chacha20Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest004, TestSize.Level0)
@@ -274,11 +274,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherTest004, TestSize.Level0)
     ret = HcfCipherCreate("ChaCha20|Poly1305", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Chacha20Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Chacha20Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, HCF_ERR_PARAMETER_CHECK_FAILED);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherErrTest001, TestSize.Level0)
@@ -292,11 +292,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherErrTest001, TestSize.Leve
     StartRecordOpensslCallNum();
     ret = cipher->init(cipher, ENCRYPT_MODE, nullptr, nullptr);
     ASSERT_NE(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_NE(ret, HCF_SUCCESS);
     EndRecordOpensslCallNum();
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20CipherErrTest002, TestSize.Level0)
@@ -347,7 +347,7 @@ static HcfResult Chacha20SegmentedEncrypt(HcfCipher *cipher, HcfSymKey *key, Hcf
 {
     uint8_t plainText[] = "This is a test message for ChaCha20 segmented encryption!";
     size_t plainTextLen = sizeof(plainText) - 1;
-    HcfResult ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params);
+    HcfResult ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
     if (ret != HCF_SUCCESS) {
         return ret;
     }
@@ -357,7 +357,7 @@ static HcfResult Chacha20SegmentedEncrypt(HcfCipher *cipher, HcfSymKey *key, Hcf
     while (inputOffset < plainTextLen) {
         size_t currentSegmentSize = (plainTextLen - inputOffset > segmentSize) ?
             segmentSize : (plainTextLen - inputOffset);
-        HcfBlob input = { .data = (uint8_t *)(plainText + inputOffset), .len = currentSegmentSize };
+        HcfBlob input = { .data = reinterpret_cast<uint8_t *>(plainText + inputOffset), .len = currentSegmentSize };
         HcfBlob output = {};
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
@@ -399,7 +399,7 @@ static HcfResult Chacha20SegmentedDecrypt(HcfCipher *cipher, HcfSymKey *key, Hcf
     size_t expectedPlainTextLen = sizeof(expectedPlainText) - 1;
     uint8_t plainText[256] = {0};
     size_t plainTextLen = sizeof(plainText);
-    HcfResult ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, params);
+    HcfResult ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
     if (ret != HCF_SUCCESS) {
         return ret;
     }
@@ -409,7 +409,7 @@ static HcfResult Chacha20SegmentedDecrypt(HcfCipher *cipher, HcfSymKey *key, Hcf
     while (inputOffset < cipherTextLen) {
         size_t currentSegmentSize = (cipherTextLen - inputOffset > segmentSize) ?
             segmentSize : (cipherTextLen - inputOffset);
-        HcfBlob input = { .data = (uint8_t *)(cipherText + inputOffset), .len = currentSegmentSize };
+        HcfBlob input = { .data = const_cast<uint8_t *>(cipherText + inputOffset), .len = currentSegmentSize };
         HcfBlob output = {};
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
@@ -461,13 +461,13 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20SegmentedTest001, TestSize.Leve
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 16;
 
-    ret = Chacha20SegmentedEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = Chacha20SegmentedEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = Chacha20SegmentedDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = Chacha20SegmentedDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, HCF_SUCCESS);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 
@@ -498,18 +498,18 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20SegmentedTest002, TestSize.Leve
     spec.iv.data = iv;
     spec.iv.len = sizeof(iv);
 
-    ret = Chacha20SegmentedEncrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Chacha20SegmentedEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, HCF_SUCCESS);
 
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Chacha20SegmentedDecrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Chacha20SegmentedDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, HCF_SUCCESS);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 
@@ -533,12 +533,12 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20SegmentedTest003, TestSize.Leve
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 8;
 
-    ret = Chacha20SegmentedEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = Chacha20SegmentedEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
 
     ASSERT_NE(ret, HCF_SUCCESS);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 
@@ -556,37 +556,37 @@ static void OpensslMockTestFunc(uint32_t mallocCount, HcfParamsSpec *params, Hcf
         }
         ret = HcfCipherCreate("ChaCha20", &cipher);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
             continue;
         }
-        ret = cipher->init(cipher, mode, (HcfKey *)key, params);
+        ret = cipher->init(cipher, mode, reinterpret_cast<HcfKey *>(key), params);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         uint8_t plainText[] = "ChaCha20 test data for mock";
-        HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+        HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
         HcfBlob output = {.data = nullptr, .len = 0};
 
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
 
         ret = cipher->doFinal(cipher, nullptr, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
 
-        HcfObjDestroy((HcfObjectBase *)key);
-        HcfObjDestroy((HcfObjectBase *)cipher);
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
     }
 }
 
@@ -607,25 +607,25 @@ static void OpensslMockTestFuncPoly1305(uint32_t mallocCount, HcfParamsSpec *par
 
         ret = HcfCipherCreate("ChaCha20|Poly1305", &cipher);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
             continue;
         }
 
-        ret = cipher->init(cipher, mode, (HcfKey *)key, params);
+        ret = cipher->init(cipher, mode, reinterpret_cast<HcfKey *>(key), params);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
 
         uint8_t plainText[] = "ChaCha20-Poly1305 test data for mock";
-        HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+        HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
         HcfBlob output = {.data = nullptr, .len = 0};
 
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
@@ -634,14 +634,14 @@ static void OpensslMockTestFuncPoly1305(uint32_t mallocCount, HcfParamsSpec *par
         HcfBlob finalInput = {.data = finalData, .len = sizeof(finalData) - 1};
         ret = cipher->doFinal(cipher, &finalInput, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
 
-        HcfObjDestroy((HcfObjectBase *)key);
-        HcfObjDestroy((HcfObjectBase *)cipher);
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
     }
 }
 
@@ -662,11 +662,13 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MockTest001, TestSize.Level0)
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 16;
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20 test data for mock test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -677,11 +679,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MockTest001, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetOpensslCallNum();
-    OpensslMockTestFunc(mallocCount, (HcfParamsSpec *)&ivSpec, ENCRYPT_MODE);
+    OpensslMockTestFunc(mallocCount, reinterpret_cast<HcfParamsSpec *>(&ivSpec), ENCRYPT_MODE);
 
     EndRecordOpensslCallNum();
 }
@@ -710,11 +712,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MockTest002, TestSize.Level0)
     spec.iv.data = iv;
     spec.iv.len = sizeof(iv);
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&spec);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), reinterpret_cast<HcfParamsSpec *>(&spec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20-Poly1305 test data for mock test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -727,11 +729,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MockTest002, TestSize.Level0)
     ASSERT_EQ(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetOpensslCallNum();
-    OpensslMockTestFuncPoly1305(mallocCount, (HcfParamsSpec *)&spec, ENCRYPT_MODE);
+    OpensslMockTestFuncPoly1305(mallocCount, reinterpret_cast<HcfParamsSpec *>(&spec), ENCRYPT_MODE);
 
     EndRecordOpensslCallNum();
 }
@@ -760,11 +762,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DecryptMockTest001, TestSize.Le
     spec.iv.data = iv;
     spec.iv.len = sizeof(iv);
 
-    ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&spec);
+    ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), reinterpret_cast<HcfParamsSpec *>(&spec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20-Poly1305 test data for mock test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -777,11 +779,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DecryptMockTest001, TestSize.Le
     ASSERT_NE(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetOpensslCallNum();
-    OpensslMockTestFuncPoly1305(mallocCount, (HcfParamsSpec *)&spec, DECRYPT_MODE);
+    OpensslMockTestFuncPoly1305(mallocCount, reinterpret_cast<HcfParamsSpec *>(&spec), DECRYPT_MODE);
 
     EndRecordOpensslCallNum();
 }
@@ -804,11 +806,13 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DecryptMockTest002, TestSize.Le
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 16;
 
-    ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, DECRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20 test data for mock test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -819,11 +823,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DecryptMockTest002, TestSize.Le
     ASSERT_EQ(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetOpensslCallNum();
-    OpensslMockTestFunc(mallocCount, (HcfParamsSpec *)&ivSpec, DECRYPT_MODE);
+    OpensslMockTestFunc(mallocCount, reinterpret_cast<HcfParamsSpec *>(&ivSpec), DECRYPT_MODE);
 
     EndRecordOpensslCallNum();
 }
@@ -852,10 +856,12 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DoFinalWithInputTest001, TestSi
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 16;
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = plainTextLen};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = plainTextLen};
     HcfBlob output = {};
     ret = cipher->doFinal(cipher, &input, &output);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -866,7 +872,9 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DoFinalWithInputTest001, TestSi
         HcfBlobDataFree(&output);
     }
 
-    ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, DECRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     HcfBlob decryptInput = {.data = cipherText, .len = cipherTextLen};
@@ -883,8 +891,8 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20DoFinalWithInputTest001, TestSi
     ASSERT_EQ(decryptedTextLen, plainTextLen);
     ASSERT_EQ(memcmp(plainText, decryptedText, plainTextLen), 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20Poly1305DoFinalWithInputTest001, TestSize.Level0)
@@ -915,10 +923,10 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20Poly1305DoFinalWithInputTest001
         .tag = {.data = tag, .len = sizeof(tag)}
     };
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&spec);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), reinterpret_cast<HcfParamsSpec *>(&spec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = plainTextLen};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = plainTextLen};
     HcfBlob output = {};
     ret = cipher->doFinal(cipher, &input, &output);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -932,7 +940,7 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20Poly1305DoFinalWithInputTest001
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = cipher->init(cipher, DECRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&spec);
+    ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), reinterpret_cast<HcfParamsSpec *>(&spec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     HcfBlob decryptInput = {.data = cipherText, .len = cipherTextLen};
@@ -949,8 +957,8 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20Poly1305DoFinalWithInputTest001
     ASSERT_EQ(decryptedTextLen, plainTextLen);
     ASSERT_EQ(memcmp(plainText, decryptedText, plainTextLen), 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 static void MemoryMallocTestFunc(uint32_t mallocCount, HcfParamsSpec *params)
@@ -969,32 +977,32 @@ static void MemoryMallocTestFunc(uint32_t mallocCount, HcfParamsSpec *params)
 
         ret = HcfCipherCreate("ChaCha20", &cipher);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
             continue;
         }
 
-        ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params);
+        ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
 
         uint8_t plainText[] = "ChaCha20 memory malloc test data";
-        HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+        HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
         HcfBlob output = {.data = nullptr, .len = 0};
 
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
 
         ret = cipher->doFinal(cipher, nullptr, &output);
-        HcfObjDestroy((HcfObjectBase *)key);
-        HcfObjDestroy((HcfObjectBase *)cipher);
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
         if (ret == HCF_SUCCESS) {
             HcfBlobDataFree(&output);
         }
@@ -1017,32 +1025,32 @@ static void MemoryMallocTestFuncPoly1305(uint32_t mallocCount, HcfParamsSpec *pa
 
         ret = HcfCipherCreate("ChaCha20|Poly1305", &cipher);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
             continue;
         }
 
-        ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params);
+        ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
 
         uint8_t plainText[] = "ChaCha20-Poly1305 memory malloc test data";
-        HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+        HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
         HcfBlob output = {.data = nullptr, .len = 0};
 
         ret = cipher->update(cipher, &input, &output);
         if (ret != HCF_SUCCESS) {
-            HcfObjDestroy((HcfObjectBase *)key);
-            HcfObjDestroy((HcfObjectBase *)cipher);
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+            HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
             continue;
         }
         HcfBlobDataFree(&output);
 
         ret = cipher->doFinal(cipher, nullptr, &output);
-        HcfObjDestroy((HcfObjectBase *)key);
-        HcfObjDestroy((HcfObjectBase *)cipher);
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+        HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
         if (ret == HCF_SUCCESS) {
             HcfBlobDataFree(&output);
         }
@@ -1067,11 +1075,13 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MemoryMallocTest001, TestSize.L
     ivSpec.iv.data = iv;
     ivSpec.iv.len = 16;
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20 memory malloc test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -1082,11 +1092,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MemoryMallocTest001, TestSize.L
     ASSERT_EQ(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetMallocNum();
-    MemoryMallocTestFunc(mallocCount, (HcfParamsSpec *)&ivSpec);
+    MemoryMallocTestFunc(mallocCount, reinterpret_cast<HcfParamsSpec *>(&ivSpec));
 
     EndRecordMallocNum();
 }
@@ -1115,11 +1125,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MemoryMallocTest002, TestSize.L
     spec.iv.data = iv;
     spec.iv.len = sizeof(iv);
 
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&spec);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), reinterpret_cast<HcfParamsSpec *>(&spec));
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     uint8_t plainText[] = "ChaCha20-Poly1305 memory malloc test";
-    HcfBlob input = {.data = (uint8_t *)plainText, .len = sizeof(plainText) - 1};
+    HcfBlob input = {.data = reinterpret_cast<uint8_t *>(plainText), .len = sizeof(plainText) - 1};
     HcfBlob output = {.data = nullptr, .len = 0};
 
     ret = cipher->update(cipher, &input, &output);
@@ -1130,11 +1140,11 @@ HWTEST_F(CryptoChacha20CipherTest, CryptoChacha20MemoryMallocTest002, TestSize.L
     ASSERT_EQ(ret, HCF_SUCCESS);
     HcfBlobDataFree(&output);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 
     uint32_t mallocCount = GetMallocNum();
-    MemoryMallocTestFuncPoly1305(mallocCount, (HcfParamsSpec *)&spec);
+    MemoryMallocTestFuncPoly1305(mallocCount, reinterpret_cast<HcfParamsSpec *>(&spec));
 
     EndRecordMallocNum();
 }

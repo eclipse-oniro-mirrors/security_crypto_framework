@@ -117,6 +117,25 @@ HcfResult ListAddObjNode(LiteAlgType type, uint32_t addAddr)
     return HCF_SUCCESS;
 }
 
+bool ListFindObjNode(LiteAlgType type, uint32_t findAddr)
+{
+    ObjList *obj = nullptr;
+    ObjList *objNext = nullptr;
+    ListNode *header = GetListHeader(type);
+    if (header == nullptr || header->next == nullptr) {
+        return false;
+    }
+    LIST_FOR_EACH_ENTRY_SAFE(obj, objNext, header, ObjList, listNode) {
+        if (obj == nullptr) {
+            continue;
+        }
+        if ((obj->objAddr != 0) && (obj->objAddr == findAddr)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 void ListDeleteObjNode(LiteAlgType type, uint32_t deleteAddr)
 {
     ObjList *obj = nullptr;

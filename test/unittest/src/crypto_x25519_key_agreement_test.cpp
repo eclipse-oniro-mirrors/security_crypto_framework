@@ -124,7 +124,7 @@ HWTEST_F(CryptoX25519KeyAgreementTest, CryptoX25519KeyAgreementTest003, TestSize
     HcfKeyAgreement *keyAgreement = nullptr;
     HcfResult res = TestHcfKeyAgreementCreate(g_x25519AlgoName, &keyAgreement);
     ASSERT_EQ(res, HCF_SUCCESS);
-    keyAgreement->base.destroy((HcfObjectBase *)keyAgreement);
+    keyAgreement->base.destroy(reinterpret_cast<HcfObjectBase *>(keyAgreement));
 }
 
 HWTEST_F(CryptoX25519KeyAgreementTest, CryptoX25519KeyAgreementTest004, TestSize.Level0)
@@ -195,7 +195,7 @@ HWTEST_F(CryptoX25519KeyAgreementTest, CryptoX25519KeyAgreementTest007, TestSize
     algName = keyAgreement->getAlgoName(nullptr);
     ASSERT_EQ(algName, nullptr);
 
-    algName = keyAgreement->getAlgoName((HcfKeyAgreement *)(&g_obj));
+    algName = keyAgreement->getAlgoName(reinterpret_cast<HcfKeyAgreement *>(&g_obj));
     ASSERT_EQ(algName, nullptr);
 
     HcfObjDestroy(keyAgreement);
@@ -225,7 +225,7 @@ HWTEST_F(CryptoX25519KeyAgreementTest, CryptoX25519KeyAgreementTest008, TestSize
     ASSERT_EQ(out.data, nullptr);
     ASSERT_EQ(out.len, (const unsigned int)0);
 
-    res = keyAgreement->generateSecret((HcfKeyAgreement *)&g_obj, ed25519KeyPair_->priKey,
+    res = keyAgreement->generateSecret(reinterpret_cast<HcfKeyAgreement *>(&g_obj), ed25519KeyPair_->priKey,
     ed25519KeyPair_->pubKey, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(out.data, nullptr);
@@ -266,10 +266,10 @@ HWTEST_F(CryptoX25519KeyAgreementTest, CryptoX25519KeyAgreementTest010, TestSize
         &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = spiObj->engineGenerateSecret(spiObj, (HcfPriKey *)&g_obj, x25519KeyPair_->pubKey, &out);
+    res = spiObj->engineGenerateSecret(spiObj, reinterpret_cast<HcfPriKey *>(&g_obj), x25519KeyPair_->pubKey, &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = spiObj->engineGenerateSecret(spiObj, x25519KeyPair_->priKey, (HcfPubKey *)&g_obj, &out);
+    res = spiObj->engineGenerateSecret(spiObj, x25519KeyPair_->priKey, reinterpret_cast<HcfPubKey *>(&g_obj), &out);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     HcfFree(out.data);
     HcfObjDestroy(spiObj);

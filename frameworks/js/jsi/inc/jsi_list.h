@@ -57,6 +57,7 @@ typedef struct {
 
 void ListObjInit(LiteAlgType type);
 HcfResult ListAddObjNode(LiteAlgType type, uint32_t addAddr);
+bool ListFindObjNode(LiteAlgType type, uint32_t findAddr);
 void ListDeleteObjNode(LiteAlgType type, uint32_t deleteAddr);
 void ListDestroy(LiteAlgType type);
 

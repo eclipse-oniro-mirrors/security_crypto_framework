@@ -49,7 +49,7 @@ HcfKeyPair *CryptoEccSignTest::ecc521KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -438,7 +438,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest102, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    sign->base.destroy((HcfObjectBase *)sign);
+    sign->base.destroy(reinterpret_cast<HcfObjectBase *>(sign));
 }
 
 HWTEST_F(CryptoEccSignTest, CryptoEccSignTest103, TestSize.Level0)
@@ -505,7 +505,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest107, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    const char *algName = sign->getAlgoName((HcfSign *)(&obj));
+    const char *algName = sign->getAlgoName(reinterpret_cast<HcfSign *>(&obj));
 
     ASSERT_EQ(algName, nullptr);
 
@@ -835,7 +835,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest222, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init((HcfSign *)(&obj), nullptr, ecc256KeyPair_->priKey);
+    res = sign->init(reinterpret_cast<HcfSign *>(&obj), nullptr, ecc256KeyPair_->priKey);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -884,7 +884,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest225, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)(&obj));
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(&obj));
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1302,7 +1302,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest322, TestSize.Level0)
 
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    res = sign->update((HcfSign *)(&obj), &g_mockInput);
+    res = sign->update(reinterpret_cast<HcfSign *>(&obj), &g_mockInput);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1379,7 +1379,7 @@ HWTEST_F(CryptoEccSignTest, CryptoEccSignTest326, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     res = sign->update(sign, &input);

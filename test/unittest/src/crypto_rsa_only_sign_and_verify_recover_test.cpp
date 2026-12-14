@@ -118,7 +118,7 @@ static void RsaOnlySignTest(const char *keyAlgoName, const char *algoName, const
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = keyPair->priKey;
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen(plan)};
+    HcfBlob input = {.data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(plan)), .len = strlen(plan)};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate(algoName, &sign);
@@ -144,7 +144,7 @@ static void RsaOnlySignIncorrectTest(const char *keyAlgoName, const char *algoNa
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = keyPair->priKey;
-    HcfBlob input = {.data = (uint8_t *)plan, .len = strlen(plan)};
+    HcfBlob input = {.data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(plan)), .len = strlen(plan)};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
     res = HcfSignCreate(algoName, &sign);
@@ -176,7 +176,7 @@ static void RsaOnlySignVerifyDigestTest(const char *keyAlgoName, const char *mdN
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -231,7 +231,7 @@ static void RsaOnlySignVerifyDigestTestError(const char *keyAlgoName, const char
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa only sign verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob digest = {.data = nullptr, .len = 0};
 
     HcfMd *mdObj = nullptr;
@@ -407,7 +407,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaOnlySignTest280, TestSi
 
     HcfPubKey *pubKey = keyPair->pubKey;
 
-    res = sign->init(sign, nullptr, (HcfPriKey *)pubKey);
+    res = sign->init(sign, nullptr, reinterpret_cast<HcfPriKey *>(pubKey));
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(sign);
@@ -423,7 +423,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaOnlySignTest290, TestSi
     res = HcfSignCreate("RSA1024|PKCS1|NoHash|OnlySign", &sign);
     EXPECT_EQ(res, HCF_SUCCESS);
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfAsyKeyGenerator *generator = nullptr;
     res = HcfAsyKeyGeneratorCreate("RSA1024|PRIMES_2", &generator);
     HcfKeyPair *keyPair = nullptr;
@@ -451,7 +451,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaOnlySignTest291, TestSi
     EXPECT_EQ(res, HCF_SUCCESS);
 
     uint8_t plan[] = "this is rsa verify test.";
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob signatureData = {.data = nullptr, .len = 0};
     res = sign->sign(sign, &input, &signatureData);
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
@@ -723,7 +723,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaVerifyRecoverTest280, T
 
     HcfPriKey *priKey = keyPair->priKey;
 
-    res = verify->init(verify, nullptr, (HcfPubKey *)priKey);
+    res = verify->init(verify, nullptr, reinterpret_cast<HcfPubKey *>(priKey));
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
 
     HcfObjDestroy(verify);
@@ -744,7 +744,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaVerifyRecoverTest291, T
 
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfBlob rawSignatureData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
@@ -780,7 +780,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaVerifyRecoverErrTest01,
 
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfBlob rawSignatureData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
@@ -868,7 +868,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaVerifyRecoverTest300, T
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfBlob rawSignatureData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;
@@ -910,7 +910,7 @@ HWTEST_F(CryptoRsaOnlySignAndVerifyRecoverTest, CryptoRsaVerifyRecoverTest310, T
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    HcfBlob input = {.data = plan, .len = strlen((char *)plan)};
+    HcfBlob input = {.data = plan, .len = strlen(reinterpret_cast<char *>(plan))};
     HcfBlob verifyData = {.data = nullptr, .len = 0};
     HcfBlob rawSignatureData = {.data = nullptr, .len = 0};
     HcfSign *sign = nullptr;

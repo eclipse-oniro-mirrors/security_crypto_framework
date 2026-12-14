@@ -536,8 +536,9 @@ static HcfResult ConstructEcc224CommParamsSpec(HcfEccCommParamsSpec **spec)
     eccCommSpec->base.specType = HCF_COMMON_PARAMS_SPEC;
     eccCommSpec->field = reinterpret_cast<HcfECField *>(tmpField);
     eccCommSpec->field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccCommSpec->field))->p.len = NID_secp224r1_len;
+    tmpField = reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field);
+    tmpField->p.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
+    (reinterpret_cast<HcfECFieldFp *>(eccCommSpec->field))->p.len = NID_secp224r1_len;
     eccCommSpec->a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccCommSpec->a.len = NID_secp224r1_len;
     eccCommSpec->b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
@@ -571,9 +572,9 @@ static HcfResult ConstructEcc224PubKeyParamsSpec(HcfEccPubKeyParamsSpec **spec)
     eccPubKeySpec->base.base.specType = HCF_PUBLIC_KEY_SPEC;
     eccPubKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
     eccPubKeySpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccPubKeySpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccPubKeySpec->base.field))->p.len = NID_secp224r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccPubKeySpec->base.field))->p.len = NID_secp224r1_len;
     eccPubKeySpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccPubKeySpec->base.a.len = NID_secp224r1_len;
     eccPubKeySpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
@@ -611,9 +612,9 @@ static HcfResult ConstructEcc224PriKeyParamsSpec(HcfEccPriKeyParamsSpec **spec)
     eccPriKeySpec->base.base.specType = HCF_PRIVATE_KEY_SPEC;
     eccPriKeySpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
     eccPriKeySpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccPriKeySpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccPriKeySpec->base.field))->p.len = NID_secp224r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccPriKeySpec->base.field))->p.len = NID_secp224r1_len;
     eccPriKeySpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccPriKeySpec->base.a.len = NID_secp224r1_len;
     eccPriKeySpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);
@@ -649,9 +650,9 @@ static HcfResult ConstructEcc224KeyPairParamsSpec(HcfEccKeyPairParamsSpec **spec
     eccKeyPairSpec->base.base.specType = HCF_KEY_PAIR_SPEC;
     eccKeyPairSpec->base.field = reinterpret_cast<HcfECField *>(tmpField);
     eccKeyPairSpec->base.field->fieldType = const_cast<char *>(g_eccFieldType.c_str());
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.data =
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.data =
         (IS_BIG_ENDIAN ? g_ecc224CorrectBigP : g_ecc224CorrectLittleP);
-    ((HcfECFieldFp *)(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
+    (reinterpret_cast<HcfECFieldFp *>(eccKeyPairSpec->base.field))->p.len = NID_secp224r1_len;
     eccKeyPairSpec->base.a.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigA : g_ecc224CorrectLittleA);
     eccKeyPairSpec->base.a.len = NID_secp224r1_len;
     eccKeyPairSpec->base.b.data = (IS_BIG_ENDIAN ? g_ecc224CorrectBigB : g_ecc224CorrectLittleB);

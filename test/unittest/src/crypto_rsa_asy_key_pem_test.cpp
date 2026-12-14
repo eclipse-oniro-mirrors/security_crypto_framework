@@ -848,13 +848,13 @@ static void RsaAsyKeyPemTest3(const char *algoName, const char *pubKeyPkcs1Str, 
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -877,13 +877,13 @@ static void RsaAsyKeyPemTest4(const char *algoName, const char *pubKeyX509Str, c
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -907,13 +907,13 @@ static void RsaAsyKeyPemTest5(const char *algoName, const char *pubKeyPkcs1Str, 
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -951,13 +951,13 @@ static void RsaAsyKeyPemTest6(const char *algoName, const char *pubKeyPkcs1Str, 
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -995,13 +995,13 @@ static void RsaAsyKeyPemTest7(const char *algoName, const char *pubKeyPkcs1Str, 
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -1039,13 +1039,13 @@ static void RsaAsyKeyPemTest8(const char *algoName, const char *pubKeyPkcs1Str, 
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, pubKeyPkcs1Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, pubKeyX509Str);
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -1261,11 +1261,11 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest003, TestSize.Level0
     EXPECT_NE(res, HCF_SUCCESS);
 
     pubkey = dupKeyPair->pubKey;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, nullptr, &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), nullptr, &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     pubkey = dupKeyPair->pubKey;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", nullptr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
@@ -1299,19 +1299,19 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest004, TestSize.Level0
 
     HcfPubKey *pubkey = dupKeyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS8", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS8", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     pubkey = dupKeyPair->pubKey;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "test", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "test", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     pubkey = dupKeyPair->pubKey;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "pkcs1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "pkcs1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     pubkey = dupKeyPair->pubKey;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "x509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "x509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
@@ -1373,11 +1373,11 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest006, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *p1Str = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &p1Str);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &p1Str);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(p1Str, nullptr);
     char *x509Str = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &x509Str);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &x509Str);
     EXPECT_EQ(res, HCF_SUCCESS);
     EXPECT_NE(x509Str, nullptr);
     HCF_FREE_PTR(x509Str);
@@ -1411,10 +1411,10 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest007, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
 
@@ -1445,10 +1445,10 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest008, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
 
@@ -1479,10 +1479,10 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest009, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
 
@@ -1512,10 +1512,10 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest010, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
 
@@ -1545,10 +1545,10 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemErrorTest011, TestSize.Level0
     ASSERT_NE(keyPair, nullptr);
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(retStr, nullptr);
 
@@ -1586,14 +1586,14 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemSpiTest001, TestSize.Level0)
 
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, g_testPubkeyPkcs1Str2048.c_str());
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
     retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, g_testPubkeyX509Str2048.c_str());
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -1640,14 +1640,14 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyPemSpiTest002, TestSize.Level0)
 
     HcfPubKey *pubkey = keyPair->pubKey;
     char *retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "PKCS1", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     int32_t cmpRes = strcmp(retStr, g_testPubkeyPkcs1Str1024.c_str());
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
     HcfFree(retStr);
 
     retStr = nullptr;
-    res = pubkey->base.getEncodedPem((HcfKey *)pubkey, "X509", &retStr);
+    res = pubkey->base.getEncodedPem(reinterpret_cast<HcfKey *>(pubkey), "X509", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
     cmpRes = strcmp(retStr, g_testPubkeyX509Str1024.c_str());
     EXPECT_EQ(cmpRes, HCF_SUCCESS);
@@ -1791,7 +1791,7 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyDecodeTest, TestSize.Level0)
 
     HcfKeyDecodingParamsSpec *decSpec = (HcfKeyDecodingParamsSpec *)HcfMalloc(sizeof(HcfKeyDecodingParamsSpec), 0);
     ASSERT_NE(decSpec, nullptr);
-    decSpec->password = (char *)HcfMalloc(strlen("123456") + 1, 0);
+    decSpec->password = reinterpret_cast<char *>(HcfMalloc(strlen("123456") + 1, 0));
     ASSERT_NE(decSpec->password, nullptr);
     (void)memcpy_s((void *)decSpec->password, strlen("123456") + 1, "123456", strlen("123456") + 1);
 
@@ -1831,7 +1831,7 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest, TestSize.Level0)
     char *retStr = nullptr;
     HcfPriKey *prikey = keyPair->priKey;
     spec->password = (char *)"";
-    spec->cipher = (char *)HcfMalloc(strlen("AES-128-CBC") + 1, 0);
+    spec->cipher = reinterpret_cast<char *>(HcfMalloc(strlen("AES-128-CBC") + 1, 0));
     ASSERT_NE(spec->cipher, nullptr);
     (void)memcpy_s((void *)spec->cipher, strlen("AES-128-CBC") + 1, "AES-128-CBC", strlen("AES-128-CBC") + 1);
 
@@ -1839,7 +1839,7 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest, TestSize.Level0)
     res = prikey->getEncodedPem(prikey, params, "PKCS1", &retStr);
     EXPECT_EQ(res, HCF_INVALID_PARAMS);
 
-    spec->password = (char *)HcfMalloc(strlen("123456") + 1, 0);
+    spec->password = reinterpret_cast<char *>(HcfMalloc(strlen("123456") + 1, 0));
     ASSERT_NE(spec->password, nullptr);
     (void)memcpy_s((void *)spec->password, strlen("123456") + 1, "123456", strlen("123456") + 1);
 
@@ -1873,12 +1873,12 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest_DifferentCiphers, Tes
         HcfKeyEncodingParamsSpec *spec = (HcfKeyEncodingParamsSpec *)HcfMalloc(sizeof(HcfKeyEncodingParamsSpec), 0);
         ASSERT_NE(spec, nullptr);
 
-        spec->password = (char *)HcfMalloc(strlen(passwords[i]) + 1, 0);
+        spec->password = reinterpret_cast<char *>(HcfMalloc(strlen(passwords[i]) + 1, 0));
         ASSERT_NE(spec->password, nullptr);
         (void)memcpy_s((void *)spec->password, strlen(passwords[i]) + 1,
             passwords[i], strlen(passwords[i]) + 1);
 
-        spec->cipher = (char *)HcfMalloc(strlen(ciphers[i]) + 1, 0);
+        spec->cipher = reinterpret_cast<char *>(HcfMalloc(strlen(ciphers[i]) + 1, 0));
         ASSERT_NE(spec->cipher, nullptr);
         (void)memcpy_s((void *)spec->cipher, strlen(ciphers[i]) + 1, ciphers[i], strlen(ciphers[i]) + 1);
 
@@ -1886,12 +1886,12 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest_DifferentCiphers, Tes
 
         char *retStr = nullptr;
         HcfPriKey *prikey = keyPair->priKey;
-        res = prikey->getEncodedPem((const HcfPriKey *)prikey, params, "PKCS8", &retStr);
+        res = prikey->getEncodedPem(reinterpret_cast<const HcfPriKey *>(prikey), params, "PKCS8", &retStr);
         EXPECT_EQ(res, HCF_SUCCESS);
 
         HcfKeyDecodingParamsSpec *decSpec = (HcfKeyDecodingParamsSpec *)HcfMalloc(sizeof(HcfKeyDecodingParamsSpec), 0);
         ASSERT_NE(decSpec, nullptr);
-        decSpec->password = (char *)HcfMalloc(strlen(passwords[i]) + 1, 0);
+        decSpec->password = reinterpret_cast<char *>(HcfMalloc(strlen(passwords[i]) + 1, 0));
         ASSERT_NE(decSpec->password, nullptr);
         (void)memcpy_s((void *)decSpec->password, strlen(passwords[i]) + 1,
             passwords[i], strlen(passwords[i]) + 1);
@@ -1924,12 +1924,12 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest_WrongPassword, TestSi
 
     HcfKeyEncodingParamsSpec *spec = (HcfKeyEncodingParamsSpec *)HcfMalloc(sizeof(HcfKeyEncodingParamsSpec), 0);
     ASSERT_NE(spec, nullptr);
-    spec->password = (char *)HcfMalloc(strlen("correctPW") + 1, 0);
+    spec->password = reinterpret_cast<char *>(HcfMalloc(strlen("correctPW") + 1, 0));
     ASSERT_NE(spec->password, nullptr);
     (void)memcpy_s((void *)spec->password, strlen("correctPW") + 1,
         "correctPW", strlen("correctPW") + 1);
 
-    spec->cipher = (char *)HcfMalloc(strlen("AES-128-CBC") + 1, 0);
+    spec->cipher = reinterpret_cast<char *>(HcfMalloc(strlen("AES-128-CBC") + 1, 0));
     ASSERT_NE(spec->cipher, nullptr);
     (void)memcpy_s((void *)spec->cipher, strlen("AES-128-CBC") + 1,
         "AES-128-CBC", strlen("AES-128-CBC") + 1);
@@ -1938,12 +1938,12 @@ HWTEST_F(CryptoRsaAsyKeyPemTest, CryptoRsaAsyKeyEncodeTest_WrongPassword, TestSi
 
     char *retStr = nullptr;
     HcfPriKey *prikey = keyPair->priKey;
-    res = prikey->getEncodedPem((const HcfPriKey *)prikey, params, "PKCS8", &retStr);
+    res = prikey->getEncodedPem(reinterpret_cast<const HcfPriKey *>(prikey), params, "PKCS8", &retStr);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyDecodingParamsSpec *decSpec = (HcfKeyDecodingParamsSpec *)HcfMalloc(sizeof(HcfKeyDecodingParamsSpec), 0);
     ASSERT_NE(decSpec, nullptr);
-    decSpec->password = (char *)HcfMalloc(strlen("wrongPW") + 1, 0);
+    decSpec->password = reinterpret_cast<char *>(HcfMalloc(strlen("wrongPW") + 1, 0));
     ASSERT_NE(decSpec->password, nullptr);
     (void)memcpy_s((void *)decSpec->password, strlen("wrongPW") + 1, "wrongPW", strlen("wrongPW") + 1);
 

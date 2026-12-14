@@ -43,7 +43,7 @@ HcfKeyPair *CryptoSm2SignTest::sm2256KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -165,7 +165,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest010, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(sign, nullptr);
 
-    sign->base.destroy((HcfObjectBase *)sign);
+    sign->base.destroy(reinterpret_cast<HcfObjectBase *>(sign));
 }
 
 HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest011, TestSize.Level0)
@@ -396,7 +396,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest024, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     res = sign->update(sign, &input);
@@ -537,7 +537,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest030, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     HcfBlob out = { .data = nullptr, .len = 0 };
@@ -585,7 +585,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest032, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -646,7 +646,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest033, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -677,7 +677,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest034, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
 
@@ -704,7 +704,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest035, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -753,7 +753,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest039, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = spiObj->engineUpdate(nullptr, &input);
@@ -870,7 +870,7 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest042, TestSize.Level0)
 
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -921,7 +921,8 @@ static void OpensslMockTestFunc(uint32_t mallocCount, HcfBlob *input)
             continue;
         }
         uint8_t pSourceData[] = "1234567812345678\0";
-        HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+        uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+        HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
         res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
         if (res != HCF_SUCCESS) {
             HcfObjDestroy(sign);
@@ -967,12 +968,13 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest043, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_SUCCESS);
     const char *message = "hello world";
     HcfBlob input = {
-        .data = (uint8_t *)message,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(message)),
         .len = 12
     };
     res = sign->update(sign, &input);
@@ -1003,7 +1005,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest044, TestSize.Level0)
     ASSERT_NE(sign, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1036,7 +1039,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest046, TestSize.Level0)
     ASSERT_NE(sign, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
@@ -1053,7 +1057,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest047, TestSize.Level0)
     ASSERT_NE(sign, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, PSS_SALT_LEN_INT, pSource);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
@@ -1073,7 +1078,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest048, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1112,7 +1118,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest050, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
 
     ASSERT_NE(res, HCF_SUCCESS);
@@ -1132,7 +1139,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest051, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, PSS_SALT_LEN_INT, pSource);
 
     ASSERT_NE(res, HCF_SUCCESS);
@@ -1282,7 +1290,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest059, TestSize.Level0)
     ASSERT_NE(spiObj, nullptr);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = spiObj->engineSetSignSpecUint8Array(nullptr, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1302,7 +1311,8 @@ HWTEST_F(CryptoSm2SignTest, CryptoSm2SignTest060, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     uint8_t pSourceData[] = "1234567812345678\0";
-    HcfBlob pSource = {.data = (uint8_t *)pSourceData, .len = strlen((char *)pSourceData)};
+    uint8_t *pSrc = reinterpret_cast<uint8_t *>(pSourceData);
+    HcfBlob pSource = {.data = pSrc, .len = strlen(reinterpret_cast<char *>(pSourceData))};
     res = sign->setSignSpecUint8Array(sign, SM2_USER_ID_UINT8ARR, pSource);
     ASSERT_EQ(res, HCF_SUCCESS);
 

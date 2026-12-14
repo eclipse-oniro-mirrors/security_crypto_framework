@@ -106,7 +106,7 @@ HWTEST_F(CryptoX25519AsyKeyGeneratorBySpecTest, CryptoX25519AsyKeyGeneratorBySpe
         &paramSpec, &returnObj);
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    returnObj->base.destroy((HcfObjectBase *)returnObj);
+    returnObj->base.destroy(reinterpret_cast<HcfObjectBase *>(returnObj));
     DestroyAlg25519KeyPairSpec(reinterpret_cast<HcfAlg25519KeyPairParamsSpec *>(paramSpec));
 }
 

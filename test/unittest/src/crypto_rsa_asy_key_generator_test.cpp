@@ -467,14 +467,14 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest500, TestSize
     EXPECT_NE(keyPair->base.destroy, nullptr);
 
     HcfPubKey *pubkey = keyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = keyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -499,14 +499,14 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest510, TestSize
     EXPECT_NE(keyPair->base.destroy, nullptr);
 
     HcfPubKey *pubkey = keyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = keyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -528,9 +528,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest511, TestSize
     HcfPubKey *pubKey = keyPair->pubKey;
     HcfPriKey *priKey = keyPair->priKey;
 
-    res = pubKey->base.getEncoded((HcfKey *)priKey, &pubKeyBlob);
+    res = pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(priKey), &pubKeyBlob);
     EXPECT_NE(res, HCF_SUCCESS);
-    res = priKey->base.getEncoded((HcfKey *)pubKey, &priKeyBlob);
+    res = priKey->base.getEncoded(reinterpret_cast<HcfKey *>(pubKey), &priKeyBlob);
     EXPECT_NE(res, HCF_SUCCESS);
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
@@ -547,9 +547,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest512, TestSize
     HcfPubKey *pubKey = keyPair->pubKey;
     HcfPriKey *priKey = keyPair->priKey;
 
-    res = pubKey->base.getEncoded((HcfKey *)priKey, nullptr);
+    res = pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(priKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
-    res = priKey->base.getEncoded((HcfKey *)pubKey, nullptr);
+    res = priKey->base.getEncoded(reinterpret_cast<HcfKey *>(pubKey), nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
@@ -568,23 +568,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest520, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -609,9 +609,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest521, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob1 = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob1 = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob1);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob1);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob1);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob1);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair1 = nullptr;
@@ -621,9 +621,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest521, TestSize
     HcfKeyPair *dupKeyPair2 = nullptr;
     HcfBlob pubKeyBlob2 = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob2 = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob2);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob2);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob2);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob2);
     EXPECT_EQ(res, HCF_SUCCESS);
     res = generator->convertKey(generator, nullptr, &pubKeyBlob2, &priKeyBlob2, &dupKeyPair2);
     EXPECT_EQ(res, HCF_SUCCESS);
@@ -650,15 +650,15 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest530, TestSize
     res = generator->generateKeyPair(generator, nullptr, &keyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, nullptr, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
@@ -680,7 +680,7 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest540, TestSize
     res = generator->generateKeyPair(generator, nullptr, &keyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
@@ -688,8 +688,8 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest540, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -712,23 +712,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest550, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -752,23 +752,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest560, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -792,23 +792,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest570, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -832,23 +832,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest580, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -930,23 +930,23 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest700, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
     res = generator->convertKey(generator, nullptr, &pubKeyBlob, &priKeyBlob, &dupKeyPair);
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfPubKey *pubkey = dupKeyPair->pubKey;
-    EXPECT_NE(pubkey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
-    EXPECT_NE(pubkey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_NE(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
+    EXPECT_NE(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
     EXPECT_NE(pubkey->base.base.getClass(), nullptr);
     EXPECT_NE(pubkey->base.base.destroy, nullptr);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -994,9 +994,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest720, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
@@ -1023,9 +1023,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest730, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     res = rsaGenerator->convertKey(rsaGenerator, nullptr, &pubKeyBlob, &priKeyBlob, nullptr);
@@ -1164,7 +1164,7 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest840, TestSize
     HcfKeyPair *keyPair = nullptr;
     res = generator->generateKeyPair(generator, nullptr, &keyPair);
 
-    keyPair->priKey->clearMem((HcfPriKey *)keyPair->pubKey);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(keyPair->pubKey));
 
     HcfObjDestroy(generator);
     HcfObjDestroy(keyPair);
@@ -1200,14 +1200,14 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest900, TestSize
     HcfPubKey *pubkey = keyPair->pubKey;
     HcfPriKey *prikey = keyPair->priKey;
 
-    EXPECT_EQ(pubkey->base.getFormat((HcfKey *)prikey), nullptr);
-    EXPECT_EQ(prikey->base.getFormat((HcfKey *)pubkey), nullptr);
+    EXPECT_EQ(pubkey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_EQ(prikey->base.getFormat(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
 
     EXPECT_EQ(pubkey->base.getFormat(nullptr), nullptr);
     EXPECT_EQ(prikey->base.getFormat(nullptr), nullptr);
 
-    EXPECT_EQ(pubkey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_EQ(prikey->base.getAlgorithm((HcfKey *)pubkey), nullptr);
+    EXPECT_EQ(pubkey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_EQ(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(pubkey)), nullptr);
 
     EXPECT_EQ(pubkey->base.getAlgorithm(nullptr), nullptr);
     EXPECT_EQ(prikey->base.getAlgorithm(nullptr), nullptr);
@@ -1216,9 +1216,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest900, TestSize
     pubkey->base.base.destroy(nullptr);
     keyPair->base.destroy(nullptr);
 
-    prikey->base.base.destroy((HcfObjectBase *)pubkey);
-    pubkey->base.base.destroy((HcfObjectBase *)prikey);
-    keyPair->base.destroy((HcfObjectBase *)prikey);
+    prikey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(pubkey));
+    pubkey->base.base.destroy(reinterpret_cast<HcfObjectBase *>(prikey));
+    keyPair->base.destroy(reinterpret_cast<HcfObjectBase *>(prikey));
 
     HcfObjDestroy(keyPair);
     HcfObjDestroy(generator);
@@ -1245,9 +1245,9 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest902, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
     HcfBlob pubKeyBlob = {.data = nullptr, .len = 0};
     HcfBlob priKeyBlob = {.data = nullptr, .len = 0};
-    res = keyPair->pubKey->base.getEncoded((HcfKey *)keyPair->pubKey, &pubKeyBlob);
+    res = keyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->pubKey), &pubKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
-    res = keyPair->priKey->base.getEncoded((HcfKey *)keyPair->priKey, &priKeyBlob);
+    res = keyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(keyPair->priKey), &priKeyBlob);
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfKeyPair *dupKeyPair = nullptr;
@@ -1255,8 +1255,8 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaAsyKeyGeneratorTest902, TestSize
     EXPECT_EQ(res, HCF_SUCCESS);
 
     HcfPriKey *prikey = dupKeyPair->priKey;
-    EXPECT_NE(prikey->base.getAlgorithm((HcfKey *)prikey), nullptr);
-    EXPECT_NE(prikey->base.getFormat((HcfKey *)prikey), nullptr);
+    EXPECT_NE(prikey->base.getAlgorithm(reinterpret_cast<HcfKey *>(prikey)), nullptr);
+    EXPECT_NE(prikey->base.getFormat(reinterpret_cast<HcfKey *>(prikey)), nullptr);
     EXPECT_NE(prikey->base.base.getClass(), nullptr);
     EXPECT_NE(prikey->base.base.destroy, nullptr);
     EXPECT_NE(prikey->clearMem, nullptr);
@@ -1665,7 +1665,7 @@ HWTEST_F(CryptoRsaAsyKeyGeneratorTest, CryptoRsaGetPubKeyFromPriKeyErrTest, Test
     res = keyPair->priKey->getPubKey(keyPair->priKey, nullptr);
     EXPECT_NE(res, HCF_SUCCESS);
 
-    res = keyPair->priKey->getPubKey((HcfPriKey *)&g_obj, &pubKey);
+    res = keyPair->priKey->getPubKey(reinterpret_cast<HcfPriKey *>(&g_obj), &pubKey);
     EXPECT_NE(res, HCF_SUCCESS);
     EXPECT_EQ(pubKey, nullptr);
 

@@ -51,7 +51,7 @@ static uint8_t g_sig[] = {
 
 static const char *g_message = "hello world";
 static HcfBlob input = {
-    .data = (uint8_t *)g_message,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_message)),
     .len = 11
 };
 
@@ -76,7 +76,7 @@ HcfKeyPair *CryptoEccVerifyTest::ecc521KeyPair_ = nullptr;
 
 static const char *g_mockMessage = "hello world";
 static HcfBlob g_mockInput = {
-    .data = (uint8_t *)g_mockMessage,
+    .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
     .len = 12
 };
 
@@ -491,7 +491,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest102, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    verify->base.destroy((HcfObjectBase *)verify);
+    verify->base.destroy(reinterpret_cast<HcfObjectBase *>(verify));
 }
 
 HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest103, TestSize.Level0)
@@ -558,7 +558,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest107, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    const char *algName = verify->getAlgoName((HcfVerify *)(&obj));
+    const char *algName = verify->getAlgoName(reinterpret_cast<HcfVerify *>(&obj));
 
     ASSERT_EQ(algName, nullptr);
 
@@ -956,7 +956,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest222, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    res = verify->init((HcfVerify *)(&obj), nullptr, ecc256KeyPair_->pubKey);
+    res = verify->init(reinterpret_cast<HcfVerify *>(&obj), nullptr, ecc256KeyPair_->pubKey);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1005,7 +1005,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest225, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(verify, nullptr);
 
-    res = verify->init(verify, nullptr, (HcfPubKey *)(&obj));
+    res = verify->init(verify, nullptr, reinterpret_cast<HcfPubKey *>(&obj));
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1423,7 +1423,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest322, TestSize.Level0)
 
     ASSERT_EQ(res, HCF_SUCCESS);
 
-    res = verify->update((HcfVerify *)(&obj), &g_mockInput);
+    res = verify->update(reinterpret_cast<HcfVerify *>(&obj), &g_mockInput);
 
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
@@ -1500,7 +1500,7 @@ HWTEST_F(CryptoEccVerifyTest, CryptoEccVerifyTest326, TestSize.Level0)
     ASSERT_EQ(res, HCF_SUCCESS);
 
     HcfBlob input = {
-        .data = (uint8_t *)g_mockMessage,
+        .data = const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>(g_mockMessage)),
         .len = 0
     };
     res = verify->update(verify, &input);

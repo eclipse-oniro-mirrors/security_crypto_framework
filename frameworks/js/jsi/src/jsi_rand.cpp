@@ -38,7 +38,7 @@ JSIValue CryptoFrameworkLiteModule::CreateRandom(const JSIValue thisVal, const J
         return ThrowErrorCodeResult(res);
     }
 
-    res = ListAddObjNode(JSI_ALG_RAND, (uint32_t)randObj);
+    res = ListAddObjNode(JSI_ALG_RAND, reinterpret_cast<uint32_t>(randObj));
     if (res != HCF_SUCCESS) {
         LOGE("rand add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(randObj));
@@ -55,7 +55,7 @@ JSIValue CryptoFrameworkLiteModule::CreateRandom(const JSIValue thisVal, const J
     JSI::SetNamedProperty(serviceObj, "generateRandomSync", generateRandomSync);
     JSI::SetNamedProperty(serviceObj, "setSeed", setSeed);
     JSI::SetNamedProperty(serviceObj, "enableHardwareEntropy", enableHardwareEntropy);
-    JSI::SetNumberProperty(serviceObj, "randObj", (double)(uint32_t)randObj);
+    JSI::SetNumberProperty(serviceObj, "randObj", static_cast<double>(reinterpret_cast<uint32_t>(randObj)));
     JSI::ReleaseValueList(generateRandom, generateRandomSync, setSeed, enableHardwareEntropy, ARGS_END);
 
     return serviceObj;
@@ -67,13 +67,13 @@ JSIValue CryptoFrameworkLiteModule::GenerateRandom(const JSIValue thisVal, const
         return JSI::CreateUndefined();
     }
 
-    HcfRand *randObj = reinterpret_cast<HcfRand *>((uint32_t)JSI::GetNumberProperty(thisVal, "randObj"));
+    HcfRand *randObj = GetValidObjFromJSI<HcfRand *>(thisVal, "randObj", JSI_ALG_RAND);
     if (randObj == nullptr) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateUndefined());
         return JSI::CreateUndefined();
     }
 
-    int32_t numBytes = (int32_t)JSI::ValueToNumber(args[0]);
+    int32_t numBytes = static_cast<int32_t>(JSI::ValueToNumber(args[0]));
     if (numBytes <= 0) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateUndefined());
         return JSI::CreateUndefined();
@@ -98,12 +98,12 @@ JSIValue CryptoFrameworkLiteModule::GenerateRandomSync(const JSIValue thisVal, c
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
 
-    HcfRand *randObj = reinterpret_cast<HcfRand *>((uint32_t)JSI::GetNumberProperty(thisVal, "randObj"));
+    HcfRand *randObj = GetValidObjFromJSI<HcfRand *>(thisVal, "randObj", JSI_ALG_RAND);
     if (randObj == nullptr) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
 
-    int32_t numBytes = (int32_t)JSI::ValueToNumber(args[0]);
+    int32_t numBytes = static_cast<int32_t>(JSI::ValueToNumber(args[0]));
     if (numBytes <= 0) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }
@@ -121,7 +121,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateRandomSync(const JSIValue thisVal, c
 
 JSIValue CryptoFrameworkLiteModule::SetSeed(const JSIValue thisVal, const JSIValue *args, uint8_t argsNum)
 {
-    HcfRand *randObj = reinterpret_cast<HcfRand *>((uint32_t)JSI::GetNumberProperty(thisVal, "randObj"));
+    HcfRand *randObj = GetValidObjFromJSI<HcfRand *>(thisVal, "randObj", JSI_ALG_RAND);
     if (randObj == nullptr) {
         return ThrowErrorCodeResult(HCF_INVALID_PARAMS);
     }

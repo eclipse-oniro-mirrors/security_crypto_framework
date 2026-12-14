@@ -70,17 +70,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest001, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest002, TestSize.Level0)
@@ -109,17 +109,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest002, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest003, TestSize.Level0)
@@ -148,17 +148,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest003, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest004, TestSize.Level0)
@@ -187,17 +187,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest004, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4NoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4NoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4NoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4NoUpdateDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest005, TestSize.Level0)
@@ -226,17 +226,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest005, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4NoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4NoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4NoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4NoUpdateDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest006, TestSize.Level0)
@@ -265,17 +265,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest006, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4NoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4NoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4NoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4NoUpdateDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest009, TestSize.Level0)
@@ -457,17 +457,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest015, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, GCM_TAG_LEN, cipherText + cipherTextLen - GCM_TAG_LEN, GCM_TAG_LEN);
     cipherTextLen -= GCM_TAG_LEN;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest016, TestSize.Level0)
@@ -496,17 +496,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest016, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, GCM_TAG_LEN, cipherText + cipherTextLen - GCM_TAG_LEN, GCM_TAG_LEN);
     cipherTextLen -= GCM_TAG_LEN;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest017, TestSize.Level0)
@@ -535,17 +535,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest017, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, GCM_TAG_LEN, cipherText + cipherTextLen - GCM_TAG_LEN, GCM_TAG_LEN);
     cipherTextLen -= GCM_TAG_LEN;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest018, TestSize.Level0)
@@ -575,17 +575,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest018, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, GCM_TAG_LEN, cipherText + cipherTextLen - GCM_TAG_LEN, GCM_TAG_LEN);
     cipherTextLen -= GCM_TAG_LEN;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest019, TestSize.Level0)
@@ -613,17 +613,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest019, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, GCM_TAG_LEN, cipherText + cipherTextLen - GCM_TAG_LEN, GCM_TAG_LEN);
     cipherTextLen -= GCM_TAG_LEN;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest020, TestSize.Level0)
@@ -652,17 +652,17 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest020, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest021, TestSize.Level0)
@@ -691,16 +691,16 @@ HWTEST_F(CryptoSM4GcmCipherTest, CryptoSM4GcmCipherTest021, TestSize.Level0)
     ret = HcfCipherCreate("SM4_128|GCM|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = Sm4Encrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, &cipherTextLen);
+    ret = Sm4Encrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, &cipherTextLen);
     ASSERT_NE(ret, 0);
 
     (void)memcpy_s(spec.tag.data, 16, cipherText + cipherTextLen - 16, 16);
     cipherTextLen -= 16;
 
-    ret = Sm4Decrypt(cipher, key, (HcfParamsSpec *)&spec, cipherText, cipherTextLen);
+    ret = Sm4Decrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&spec), cipherText, cipherTextLen);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 }

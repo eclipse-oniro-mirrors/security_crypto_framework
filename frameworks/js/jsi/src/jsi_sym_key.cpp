@@ -34,15 +34,16 @@ JSIValue CryptoFrameworkLiteModule::BuildSymKeyObject(HcfSymKey *keyObj)
     JSI::SetNamedProperty(serviceObj, "getEncoded", getEncodedFn);
     JSI::SetNamedProperty(serviceObj, "getKeySize", getKeySizeFn);
     JSI::SetNamedProperty(serviceObj, "clearMem", clearMemFn);
-    const char *algo = keyObj->key.getAlgorithm((HcfKey *)keyObj);
+    const char *algo = keyObj->key.getAlgorithm(reinterpret_cast<HcfKey *>(keyObj));
     if (algo != nullptr) {
         JSI::SetStringProperty(serviceObj, "algName", algo);
     }
-    const char *format = keyObj->key.getFormat((HcfKey *)keyObj);
+    const char *format = keyObj->key.getFormat(reinterpret_cast<HcfKey *>(keyObj));
     if (format != nullptr) {
         JSI::SetStringProperty(serviceObj, "format", format);
     }
-    JSI::SetNumberProperty(serviceObj, "keyObj", (double)(uint32_t)(uintptr_t)keyObj);
+    uint32_t keyAddr = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(keyObj));
+    JSI::SetNumberProperty(serviceObj, "keyObj", static_cast<double>(keyAddr));
     JSI::ReleaseValueList(getEncodedFn, getKeySizeFn, clearMemFn, ARGS_END);
     return serviceObj;
 }
@@ -67,7 +68,7 @@ JSIValue CryptoFrameworkLiteModule::ClearSymKeyMem(const JSIValue thisVal, const
 {
     (void)args;
     (void)argsNum;
-    HcfSymKey *key = reinterpret_cast<HcfSymKey *>((uint32_t)JSI::GetNumberProperty(thisVal, "keyObj"));
+    HcfSymKey *key = GetValidObjFromJSI<HcfSymKey *>(thisVal, "keyObj", JSI_ALG_SYM_KEY);
     if (key == nullptr) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(HCF_INVALID_PARAMS), "ClearSymKeyMem key is null!");
     }

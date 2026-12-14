@@ -215,21 +215,21 @@ HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest002, TestSize.Level0)
     DestroyDsaPriKey(&g_obj);
 
     GetDsaPriKeyAlgorithm(nullptr);
-    GetDsaPriKeyAlgorithm((HcfKey *)&g_obj);
+    GetDsaPriKeyAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
 
     HcfResult ret = GetDsaPriKeyEncoded(nullptr, nullptr);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, nullptr);
+    ret = GetDsaPriKeyEncoded(reinterpret_cast<HcfKey *>(&g_obj), nullptr);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     HcfBlob blob = { .data = nullptr, .len = 0 };
-    ret = GetDsaPriKeyEncoded((HcfKey *)&g_obj, &blob);
+    ret = GetDsaPriKeyEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    (void)GetDsaPubKeyFormat((HcfKey *)&g_obj);
+    (void)GetDsaPubKeyFormat(reinterpret_cast<HcfKey *>(&g_obj));
     (void)GetDsaPriKeyFormat(nullptr);
-    (void)GetDsaPriKeyFormat((HcfKey *)&g_obj);
+    (void)GetDsaPriKeyFormat(reinterpret_cast<HcfKey *>(&g_obj));
 }
 
 HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest003, TestSize.Level0)
@@ -250,18 +250,18 @@ HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest004, TestSize.Level0)
     HcfResult ret = GetBigIntegerSpecFromDsaPriKey(nullptr, DSA_P_BN, nullptr);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
-    ret = GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN, nullptr);
+    ret = GetBigIntegerSpecFromDsaPriKey(reinterpret_cast<const HcfPriKey *>(&g_obj), DSA_P_BN, nullptr);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 
     HcfBigInteger p = { .data = nullptr, .len = 0 };
-    GetBigIntegerSpecFromDsaPriKey((const HcfPriKey *)&g_obj, DSA_P_BN, &p);
+    GetBigIntegerSpecFromDsaPriKey(reinterpret_cast<const HcfPriKey *>(&g_obj), DSA_P_BN, &p);
     ASSERT_EQ(ret, HCF_INVALID_PARAMS);
 }
 
 HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest005, TestSize.Level0)
 {
     ClearDsaPriKeyMem(nullptr);
-    ClearDsaPriKeyMem((HcfPriKey *)&g_obj);
+    ClearDsaPriKeyMem(reinterpret_cast<HcfPriKey *>(&g_obj));
 
     HcfOpensslDsaPubKey *pubKey = nullptr;
     HcfOpensslDsaPriKey *priKey = nullptr;
@@ -437,10 +437,10 @@ HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest103, TestSize.Level0)
     ASSERT_EQ(ret, false);
 
     DestroyDsaSign(nullptr);
-    DestroyDsaSign((HcfObjectBase *)&g_obj);
+    DestroyDsaSign(reinterpret_cast<HcfObjectBase *>(&g_obj));
 
     DestroyDsaVerify(nullptr);
-    DestroyDsaVerify((HcfObjectBase *)&g_obj);
+    DestroyDsaVerify(reinterpret_cast<HcfObjectBase *>(&g_obj));
 }
 
 HWTEST_F(CryptoDsaExceptionTest, CryptoDsaExceptionTest104, TestSize.Level0)

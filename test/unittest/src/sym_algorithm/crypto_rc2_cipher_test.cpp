@@ -87,11 +87,11 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest001, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest002, TestSize.Level0)
@@ -114,14 +114,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest002, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest003, TestSize.Level0)
@@ -144,14 +144,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest003, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest004, TestSize.Level0)
@@ -174,11 +174,11 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest004, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgNoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgNoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest005, TestSize.Level0)
@@ -201,14 +201,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest005, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgNoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgNoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgNoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgNoUpdateDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest006, TestSize.Level0)
@@ -231,14 +231,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest006, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgNoUpdateEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgNoUpdateEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgNoUpdateDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgNoUpdateDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest007, TestSize.Level0)
@@ -262,8 +262,8 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest007, TestSize.Level0)
     ret = SymAlgDecrypt(cipher, key, nullptr, cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest008, TestSize.Level0)
@@ -287,14 +287,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest008, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest009, TestSize.Level0)
@@ -317,14 +317,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest009, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CBC|PKCS7", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest010, TestSize.Level0)
@@ -344,7 +344,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest010, TestSize.Level0)
     HcfResult ret = HcfCipherCreate("RC2|ECB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
     // Encrypt
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
 
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
@@ -380,7 +380,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest011, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC2|CBC|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -411,7 +413,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest012, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC2|OFB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, (HcfParamsSpec *)&ivSpec);
+    ret = cipher->init(cipher, ENCRYPT_MODE,
+        reinterpret_cast<HcfKey *>(key),
+        reinterpret_cast<HcfParamsSpec *>(&ivSpec));
     if (ret == HCF_SUCCESS) {
         ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
         if (cipherTextBlob.data != nullptr) {
@@ -438,7 +442,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest013, TestSize.Level0)
     ASSERT_EQ(res, 0);
     HcfResult ret = HcfCipherCreate("RC2|ECB|NoPadding", &cipher);
     ASSERT_EQ(ret, HCF_SUCCESS);
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_EQ(ret, HCF_SUCCESS);
     ret = cipher->doFinal(cipher, &plainTextBlob, &cipherTextBlob);
     ASSERT_EQ(ret, HCF_SUCCESS);
@@ -539,14 +543,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest018, TestSize.Level0)
     ret = HcfCipherCreate("RC2|OFB|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest019, TestSize.Level0)
@@ -569,14 +573,14 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest019, TestSize.Level0)
     ret = HcfCipherCreate("RC2|CFB|PKCS5", &cipher);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgEncrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, &cipherTextLen);
+    ret = SymAlgEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, &cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    ret = SymAlgDecrypt(cipher, key, (HcfParamsSpec *)&ivSpec, cipherText, cipherTextLen);
+    ret = SymAlgDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText, cipherTextLen);
     ASSERT_EQ(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherErrTest001, TestSize.Level0)
@@ -585,7 +589,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherErrTest001, TestSize.Level0)
     int ret = SymAlgGenerateSymKey("RC2", &key);
     ASSERT_NE(ret, 0);
 
-    HcfObjDestroy((HcfObjectBase *)key);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest020, TestSize.Level0)
@@ -600,8 +604,8 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest020, TestSize.Level0)
     ret = HcfCipherCreate("RC2|ABC|PKCS5", &cipher);
     ASSERT_EQ(ret, HCF_NOT_SUPPORT);
 
-    HcfObjDestroy((HcfObjectBase *)key);
-    HcfObjDestroy((HcfObjectBase *)cipher);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest021, TestSize.Level0)
@@ -628,7 +632,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest022, TestSize.Level0)
     EXPECT_CALL(*mock_, OpensslEvpCipherInit(_, _, _, _, _))
  	              .WillOnce(Return(-1))
  	              .WillRepeatedly(Invoke(__real_OpensslEvpCipherInit));
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(cipher);
@@ -638,7 +642,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest022, TestSize.Level0)
     EXPECT_CALL(*mock_, OpensslEvpCipherCtxSetKeyLength(_, _))
  	              .WillOnce(Return(-1))
  	              .WillRepeatedly(Invoke(__real_OpensslEvpCipherCtxSetKeyLength));
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(cipher);
@@ -648,7 +652,7 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest022, TestSize.Level0)
     EXPECT_CALL(*mock_, OpensslEvpCipherCtxSetPadding(_, _))
         .WillOnce(Return(-1))
         .WillRepeatedly(Invoke(__real_OpensslEvpCipherCtxSetPadding));
-    ret = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     ASSERT_NE(ret, HCF_SUCCESS);
 
     HcfObjDestroy(cipher);
@@ -669,9 +673,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest023, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     EXPECT_CALL(*mock_, HcfMalloc(_, _)).WillOnce(Return(nullptr)).WillRepeatedly(Invoke(__real_HcfMalloc));
     EXPECT_EQ(cipher->update(cipher, &plainBlob, &outBlob), HCF_ERR_MALLOC);
 
@@ -693,9 +697,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest024, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     EXPECT_CALL(*mock_, OpensslEvpCipherUpdate(_, _, _, _, _))
         .WillOnce(Return(0))
         .WillRepeatedly(Invoke(__real_OpensslEvpCipherUpdate));
@@ -719,9 +723,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest025, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     EXPECT_CALL(*mock_, HcfMalloc(_, _)).WillOnce(Return(nullptr)).WillRepeatedly(Invoke(__real_HcfMalloc));
     EXPECT_EQ(cipher->doFinal(cipher, &plainBlob, &outBlob), HCF_ERR_MALLOC);
 
@@ -743,9 +747,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest026, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     EXPECT_CALL(*mock_, OpensslEvpCipherFinalEx(_, _, _))
         .WillOnce(Return(0))
         .WillRepeatedly(Invoke(__real_OpensslEvpCipherFinalEx));
@@ -769,9 +773,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest027, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     ASSERT_EQ(cipher->update(cipher, &plainBlob, &outBlob), HCF_SUCCESS);
     if (outBlob.data != nullptr) {
         HcfBlobDataFree(&outBlob);
@@ -802,9 +806,9 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest028, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     ASSERT_EQ(cipher->update(cipher, &plainBlob, &outBlob), HCF_SUCCESS);
     if (outBlob.data != nullptr) {
         HcfBlobDataFree(&outBlob);
@@ -832,19 +836,20 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest029, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
     EXPECT_CALL(*mock_, OpensslEvpCipherCtxNew())
         .WillOnce(Return(nullptr))
         .WillRepeatedly(Invoke(__real_OpensslEvpCipherCtxNew));
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_ERR_MALLOC);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_ERR_MALLOC);
 
     EXPECT_CALL(*mock_, OpensslEvpCipherCtxCtrl(_, _, _, _))
         .WillOnce(Return(-1))
         .WillRepeatedly(Invoke(__real_OpensslEvpCipherCtxCtrl));
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_ERR_CRYPTO_OPERATION);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_ERR_CRYPTO_OPERATION);
 
-    ASSERT_EQ(cipher->init(cipher, (enum HcfCryptoMode)123, (HcfKey *)key, params), HCF_ERR_PARAMETER_CHECK_FAILED);
+    HcfKey *tmpKey = reinterpret_cast<HcfKey *>(key);
+    ASSERT_EQ(cipher->init(cipher, (enum HcfCryptoMode)123, tmpKey, params), HCF_ERR_PARAMETER_CHECK_FAILED);
 
     HcfObjDestroy(cipher);
     HcfObjDestroy(key);
@@ -861,16 +866,16 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest030, TestSize.Level0)
     HcfBlob plainBlob = {};
     uint8_t dummy = 0;
     plainBlob.data = &dummy;
-    plainBlob.len = (size_t)UINT32_MAX;
+    plainBlob.len = static_cast<size_t>(UINT32_MAX);
     HcfBlob outBlob = {};
 
     HcfSymKey *key = nullptr;
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
 
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
     EXPECT_EQ(cipher->doFinal(cipher, &plainBlob, &outBlob), HCF_ERR_PARAMETER_CHECK_FAILED);
 
     if (outBlob.data != nullptr) {
@@ -894,11 +899,11 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest031, TestSize.Level0)
         .WillOnce(Return(true))
         .WillOnce(Return(false))
         .WillRepeatedly(Invoke(__real_HcfIsClassMatch));
-    HcfResult res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    HcfResult res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     EXPECT_EQ(res, HCF_ERR_PARAMETER_CHECK_FAILED);
 
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)key);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest032, TestSize.Level0)
@@ -915,8 +920,8 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest032, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
 
     EXPECT_CALL(*mock_, HcfIsClassMatch(_, _))
         .WillOnce(Return(true))
@@ -945,8 +950,8 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest033, TestSize.Level0)
     HcfCipher *cipher = nullptr;
     ASSERT_EQ(SymAlgConvertSymKey("RC2", keyMaterial, sizeof(keyMaterial), &key), 0);
     ASSERT_EQ(HcfCipherCreate("RC2|CBC|PKCS7", &cipher), HCF_SUCCESS);
-    HcfParamsSpec *params = (HcfParamsSpec *)&ivSpec;
-    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, params), HCF_SUCCESS);
+    HcfParamsSpec *params = reinterpret_cast<HcfParamsSpec *>(&ivSpec);
+    ASSERT_EQ(cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params), HCF_SUCCESS);
 
     EXPECT_CALL(*mock_, HcfIsClassMatch(_, _))
         .WillOnce(Return(true))
@@ -975,11 +980,11 @@ HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest034, TestSize.Level0)
         .WillOnce(Invoke(__real_HcfIsClassMatch))
         .WillOnce(Return(false))
         .WillRepeatedly(Invoke(__real_HcfIsClassMatch));
-    HcfResult res = cipher->init(cipher, ENCRYPT_MODE, (HcfKey *)key, nullptr);
+    HcfResult res = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), nullptr);
     EXPECT_EQ(res, HCF_ERR_PARAMETER_CHECK_FAILED);
 
-    HcfObjDestroy((HcfObjectBase *)cipher);
-    HcfObjDestroy((HcfObjectBase *)key);
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(cipher));
+    HcfObjDestroy(reinterpret_cast<HcfObjectBase *>(key));
 }
 
 HWTEST_F(CryptoRc2CipherTest, CryptoRc2CipherTest035, TestSize.Level0)

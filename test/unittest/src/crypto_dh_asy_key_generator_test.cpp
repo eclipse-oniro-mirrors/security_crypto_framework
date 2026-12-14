@@ -458,7 +458,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest003, TestSize.L
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(generator, nullptr);
 
-    generator->base.destroy((HcfObjectBase *)generator);
+    generator->base.destroy(reinterpret_cast<HcfObjectBase *>(generator));
 }
 
 HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest004, TestSize.Level0)
@@ -953,7 +953,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest031, TestSize.L
     const char *algorithmName = g_dh1536KeyPair->pubKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = g_dh1536KeyPair->pubKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = g_dh1536KeyPair->pubKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 }
 
@@ -968,7 +968,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest032, TestSize.L
     res = g_dh1536KeyPair->pubKey->base.getEncoded(&(g_dh1536KeyPair->pubKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = g_dh1536KeyPair->pubKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = g_dh1536KeyPair->pubKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -980,7 +980,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest033, TestSize.L
     const char *formatName = g_dh1536KeyPair->pubKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = g_dh1536KeyPair->pubKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = g_dh1536KeyPair->pubKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 }
 
@@ -989,7 +989,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest034, TestSize.L
     const char *algorithmName = g_dh1536KeyPair->priKey->base.getAlgorithm(nullptr);
     ASSERT_EQ(algorithmName, nullptr);
 
-    const char *algorithmName1 = g_dh1536KeyPair->priKey->base.getAlgorithm((HcfKey *)&g_obj);
+    const char *algorithmName1 = g_dh1536KeyPair->priKey->base.getAlgorithm(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(algorithmName1, nullptr);
 }
 
@@ -1004,7 +1004,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest035, TestSize.L
     res = g_dh1536KeyPair->priKey->base.getEncoded(&(g_dh1536KeyPair->priKey->base), nullptr);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
 
-    res = g_dh1536KeyPair->priKey->base.getEncoded((HcfKey *)&g_obj, &blob);
+    res = g_dh1536KeyPair->priKey->base.getEncoded(reinterpret_cast<HcfKey *>(&g_obj), &blob);
     ASSERT_EQ(res, HCF_INVALID_PARAMS);
     ASSERT_EQ(blob.data, nullptr);
     ASSERT_EQ(blob.len, 0);
@@ -1024,7 +1024,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest036, TestSize.L
     const char *formatName = formatName = keyPair->priKey->base.getFormat(nullptr);
     ASSERT_EQ(formatName, nullptr);
 
-    const char *formatName1 = keyPair->priKey->base.getFormat((HcfKey *)&g_obj);
+    const char *formatName1 = keyPair->priKey->base.getFormat(reinterpret_cast<HcfKey *>(&g_obj));
     ASSERT_EQ(formatName1, nullptr);
 
     HcfObjDestroy(keyPair);
@@ -1058,7 +1058,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHAsyKeyGeneratorTest038, TestSize.L
     ASSERT_EQ(res, HCF_SUCCESS);
     ASSERT_NE(keyPair, nullptr);
 
-    keyPair->priKey->clearMem((HcfPriKey *)&g_obj);
+    keyPair->priKey->clearMem(reinterpret_cast<HcfPriKey *>(&g_obj));
     HcfBlob blob = { .data = nullptr, .len = 0 };
     res = keyPair->priKey->base.getEncoded(&(keyPair->priKey->base), &blob);
     ASSERT_EQ(res, HCF_SUCCESS);
@@ -1522,7 +1522,7 @@ HWTEST_F(CryptoDHAsyKeyGeneratorTest, CryptoDHGetPubKeyFromOrikeyErrTest, TestSi
     res = keyPair->priKey->getPubKey(keyPair->priKey, nullptr);
     ASSERT_NE(res, HCF_SUCCESS);
 
-    res = keyPair->priKey->getPubKey((HcfPriKey *)&g_obj, &pubKey);
+    res = keyPair->priKey->getPubKey(reinterpret_cast<HcfPriKey *>(&g_obj), &pubKey);
     ASSERT_NE(res, HCF_SUCCESS);
     ASSERT_EQ(pubKey, nullptr);
 
