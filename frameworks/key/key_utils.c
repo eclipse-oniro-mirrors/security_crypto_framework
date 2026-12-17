@@ -23,7 +23,7 @@
 
 HcfResult CopyAsyKeyParamsSpec(const HcfAsyKeyParamsSpec *srcSpec, HcfAsyKeyParamsSpec *destSpec)
 {
-    if (srcSpec == NULL || srcSpec->algName == NULL || destSpec == NULL) {
+    if (srcSpec == NULL || destSpec == NULL || !HcfIsStrValid(srcSpec->algName, HCF_MAX_ALGO_NAME_LEN)) {
         LOGE("Invalid input parameter.");
         return HCF_INVALID_PARAMS;
     }
@@ -70,7 +70,7 @@ HcfResult CopyPoint(const HcfPoint *src, HcfPoint *dest)
 
 static HcfResult CopyEcField(const HcfECField *src, HcfECField **dest)
 {
-    if (src == NULL || src->fieldType == NULL || dest == NULL) {
+    if (src == NULL || dest == NULL || !HcfIsStrValid(src->fieldType, HCF_MAX_ALGO_NAME_LEN)) {
         LOGE("Invalid input parameter.");
         return HCF_INVALID_PARAMS;
     }

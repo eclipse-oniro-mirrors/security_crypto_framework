@@ -15,6 +15,7 @@
 
 #include "crypto_asym_cipher.h"
 #include <securec.h>
+#include <limits.h>
 #include "result.h"
 #include "memory.h"
 #include "cipher.h"
@@ -200,7 +201,7 @@ OH_Crypto_ErrCode OH_CryptoSm2CiphertextSpec_GetItem(OH_CryptoSm2CiphertextSpec 
 static OH_Crypto_ErrCode CryptoSm2CiphertextSpecSetItem(OH_CryptoSm2CiphertextSpec *spec,
     CryptoSm2CiphertextSpec_item item, Crypto_DataBlob *in)
 {
-    if ((spec == NULL) || (in == NULL) || (in->data == NULL) || (in->len == 0)) {
+    if ((spec == NULL) || (in == NULL) || (in->data == NULL) || (in->len == 0) || (in->len > INT_MAX)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     uint8_t *data = (uint8_t *)HcfMalloc(in->len, 0);

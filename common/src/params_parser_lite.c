@@ -63,6 +63,7 @@ HcfResult HcfParseAndSetParameter(const char *paramsStr, void *params, SetParame
         uint32_t tagLen = (sep != NULL) ? (uint32_t)(sep - start) : (uint32_t)strlen(start);
         if (tagLen == 0) {
             LOGE("Empty tag in parameter string");
+            ret = HCF_INVALID_PARAMS;
             break;
         }
         ret = (*setFunc)(FindConfigByStr(start, tagLen), params);

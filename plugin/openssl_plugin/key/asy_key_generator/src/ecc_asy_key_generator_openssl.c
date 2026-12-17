@@ -1146,6 +1146,10 @@ static HcfResult GetEccPubKeyEncodedDer(const HcfPubKey *self, const char *forma
         return HCF_INVALID_PARAMS;
     }
     HcfOpensslEccPubKey *impl = (HcfOpensslEccPubKey *)self;
+    if (impl->ecKey == NULL) {
+        LOGE("EC_KEY is NULL.");
+        return HCF_ERR_PARAMETER_CHECK_FAILED;
+    }
     SetEccKeyAsn1Flag(impl);
 
     char *groupName = NULL;
@@ -1183,6 +1187,10 @@ static HcfResult GetEccPubKeyEncoded(HcfKey *self, HcfBlob *returnBlob)
     }
 
     HcfOpensslEccPubKey *impl = (HcfOpensslEccPubKey *)self;
+    if (impl->ecKey == NULL) {
+        LOGE("EC_KEY is NULL.");
+        return HCF_ERR_PARAMETER_CHECK_FAILED;
+    }
     SetEccKeyAsn1Flag(impl);
 
     unsigned char *returnData = NULL;
@@ -1224,6 +1232,10 @@ static HcfResult GetEccPriKeyEncoded(HcfKey *self, HcfBlob *returnBlob)
     }
 
     HcfOpensslEccPriKey *impl = (HcfOpensslEccPriKey *)self;
+    if (impl->ecKey == NULL) {
+        LOGE("EC_KEY is NULL.");
+        return HCF_ERR_PARAMETER_CHECK_FAILED;
+    }
     if (impl->curveId != 0) {
         LOGD("have a curveId");
         OpensslEcKeySetAsn1Flag(impl->ecKey, OPENSSL_EC_NAMED_CURVE);
@@ -1309,13 +1321,8 @@ static HcfResult CopyMemFromBIO(BIO *bio, HcfBlob *returnBlob)
     return HCF_SUCCESS;
 }
 
-static HcfResult GetECPriKeyEncodedDer(const HcfPriKey *self, const char *format, HcfBlob *returnBlob)
+static void SetEccPriKeyAsn1Flag(HcfOpensslEccPriKey *impl)
 {
-    HcfResult ret = ParamCheck(self, format, returnBlob);
-    if (ret != HCF_SUCCESS) {
-        return ret;
-    }
-    HcfOpensslEccPriKey *impl = (HcfOpensslEccPriKey *)self;
     if (impl->curveId != 0) {
         OpensslEcKeySetAsn1Flag(impl->ecKey, OPENSSL_EC_NAMED_CURVE);
     } else {
@@ -1323,6 +1330,20 @@ static HcfResult GetECPriKeyEncodedDer(const HcfPriKey *self, const char *format
     }
     // keep consistence of 3.2
     OpensslEcKeySetEncFlags(impl->ecKey, EC_PKEY_NO_PUBKEY);
+}
+
+static HcfResult GetECPriKeyEncodedDer(const HcfPriKey *self, const char *format, HcfBlob *returnBlob)
+{
+    HcfResult ret = ParamCheck(self, format, returnBlob);
+    if (ret != HCF_SUCCESS) {
+        return ret;
+    }
+    HcfOpensslEccPriKey *impl = (HcfOpensslEccPriKey *)self;
+    if (impl->ecKey == NULL) {
+        LOGE("EC_KEY is NULL.");
+        return HCF_ERR_PARAMETER_CHECK_FAILED;
+    }
+    SetEccPriKeyAsn1Flag(impl);
     EVP_PKEY *pkey = OpensslEvpPkeyNew();
     if (pkey == NULL) {
         HcfPrintOpensslError();

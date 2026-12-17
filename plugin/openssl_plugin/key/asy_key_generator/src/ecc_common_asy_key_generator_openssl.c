@@ -185,6 +185,10 @@ static HcfResult EncodePriKeyEcPem(EC_KEY *ecKey, char **returnString)
 
 HcfResult GetEccPriKeyEncodedPemInCommon(const HcfPriKey *self, const char *format, char **returnString)
 {
+    if (self == NULL || format == NULL || returnString == NULL) {
+        LOGE("Invalid input parameter.");
+        return HCF_INVALID_PARAMS;
+    }
     HcfOpensslEccPriKey *impl = (HcfOpensslEccPriKey *)self;
     if (impl->ecKey == NULL) {
         LOGE("Invalid ecc pri key.");
