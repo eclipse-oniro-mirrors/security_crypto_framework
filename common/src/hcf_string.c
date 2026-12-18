@@ -21,7 +21,6 @@ const uint32_t HCF_STRING_ALLOC_SIZE = 10;
 const uint32_t HCF_STRING_END_CHAR_LENGTH = 1;
 const char HCF_STRING_END_CHAR = '\0';
 #define MAX_INT 0x7FFFFFFF
-#define MAX_UINT 0xFFFFFFFF
 
 /*
 * Append string pointer
@@ -170,11 +169,18 @@ bool HcfStringSubString(const HcfString *self, uint32_t begin, uint32_t len, Hcf
         LOGE("Self or dst is null");
         return false;
     }
-    if (MAX_UINT - len <= begin) {
-        LOGE("Overflow detected in substring operation");
+    const char *src = HcfStringGet(self);
+    if (src == NULL) {
+        LOGE("Failed to get string data for substring");
         return false;
     }
-    const char* beingPointer = HcfStringGet(self) + begin;
+    uint32_t strLen = HcfStringLength(self);
+    // Ensure begin is within the string and begin + len does not exceed strLen; this also prevents uint32 overflow.
+    if (begin > strLen || len > strLen - begin) {
+        LOGE("Invalid substring range");
+        return false;
+    }
+    const char* beingPointer = src + begin;
     return HcfStringSetPointerWithLength(dst, beingPointer, len);
 }
 

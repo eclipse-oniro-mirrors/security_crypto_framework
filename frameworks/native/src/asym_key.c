@@ -24,6 +24,8 @@
 #include "detailed_dsa_key_params.h"
 #include "detailed_alg_25519_key_params.h"
 #include "params_parser.h"
+#include "config.h"
+#include "utils.h"
 #include "ecc_key_util.h"
 #include "dh_key_util.h"
 #include "key_utils.h"
@@ -146,6 +148,21 @@ OH_Crypto_ErrCode OH_CryptoAsymKeyGenerator_Generate(OH_CryptoAsymKeyGenerator *
     return CryptoAsymKeyGeneratorGenerate(ctx, keyCtx);
 }
 
+static void ZeroTailAfterNul(char *buf, size_t len)
+{
+    if ((buf == NULL) || (len == 0)) {
+        return;
+    }
+    char *nulPos = (char *)memchr(buf, '\0', len);
+    if (nulPos == NULL) {
+        return;
+    }
+    size_t pos = (size_t)(nulPos - buf);
+    if (pos < len) {
+        (void)memset_s(buf + pos, len - pos, 0, len - pos);
+    }
+}
+
 static void FreeDecParamsSpec(HcfKeyDecodingParamsSpec *decSpec)
 {
     if (decSpec == NULL) {
@@ -180,6 +197,7 @@ static OH_Crypto_ErrCode CryptoAsymKeyGeneratorSetPassword(OH_CryptoAsymKeyGener
         return CRYPTO_MEMORY_ERROR;
     }
     (void)memcpy_s(decSpec->password, passwordLen, password, passwordLen);
+    ZeroTailAfterNul(decSpec->password, passwordLen);
     FreeDecParamsSpec(ctx->decSpec);
     ctx->decSpec = decSpec;
     return CRYPTO_SUCCESS;
@@ -549,6 +567,7 @@ static OH_Crypto_ErrCode CryptoPrivKeyEncodingParamsSetParam(OH_CryptoPrivKeyEnc
     (void)memcpy_s(data, value->len + 1, value->data, value->len);
     switch (type) {
         case CRYPTO_PRIVATE_KEY_ENCODING_PASSWORD_STR:
+            ZeroTailAfterNul(data, value->len);
             if (ctx->password != NULL) {
                 (void)memset_s(ctx->password, strlen(ctx->password), 0, strlen(ctx->password));
                 HcfFree(ctx->password);
@@ -814,7 +833,7 @@ static const OH_CryptoAsymKeySpecInfoMap *FindAsymKeySpecInfoMapByAlgoName(const
 static OH_Crypto_ErrCode CryptoAsymKeySpecCreate(const char *algoName, CryptoAsymKeySpec_Type type,
     OH_CryptoAsymKeySpec **spec)
 {
-    if ((algoName == NULL) || (spec == NULL)) {
+    if ((algoName == NULL) || (spec == NULL) || !HcfIsStrValid(algoName, HCF_MAX_ALGO_NAME_LEN)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     const OH_CryptoAsymKeySpecInfoMap *infoMap = FindAsymKeySpecInfoMapByAlgoName(algoName);
@@ -837,7 +856,7 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_Create(const char *algoName, CryptoAsymKe
 
 static OH_Crypto_ErrCode SetDataBlob(uint8_t **dest, uint32_t *destLen, Crypto_DataBlob *value)
 {
-    if (value == NULL || value->data == NULL || value->len == 0) {
+    if (value == NULL || value->data == NULL || value->len == 0 || value->len > UINT32_MAX) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     uint8_t *tmp = (uint8_t *)HcfMalloc(value->len, 0);
@@ -972,8 +991,43 @@ static OH_Crypto_ErrCode SetRsaSpec(OH_CryptoAsymKeySpec *spec, CryptoAsymKey_Pa
     }
 }
 
+static void FreeEccFieldMem(HcfECField **field)
+{
+    if (field == NULL || *field == NULL) {
+        return;
+    }
+    HcfFree((*field)->fieldType);
+    (*field)->fieldType = NULL;
+    HcfFree(((HcfECFieldFp *)(*field))->p.data);
+    ((HcfECFieldFp *)(*field))->p.data = NULL;
+    ((HcfECFieldFp *)(*field))->p.len = 0;
+    HcfFree(*field);
+    *field = NULL;
+}
+
+static void FreeEccCommParamsSpecData(HcfEccCommParamsSpec *spec)
+{
+    if (spec == NULL) {
+        return;
+    }
+    FreeEccFieldMem(&(spec->field));
+    HcfFree(spec->a.data);
+    spec->a.data = NULL;
+    spec->a.len = 0;
+    HcfFree(spec->b.data);
+    spec->b.data = NULL;
+    spec->b.len = 0;
+    FreeEcPointMem(&(spec->g));
+    HcfFree(spec->n.data);
+    spec->n.data = NULL;
+    spec->n.len = 0;
+}
+
 static OH_Crypto_ErrCode SetEccField(HcfEccCommParamsSpec *spec, Crypto_DataBlob *value)
 {
+    if (value == NULL || value->data == NULL || value->len == 0 || value->len > UINT32_MAX) {
+        return CRYPTO_PARAMETER_CHECK_FAILED;
+    }
     HcfECFieldFp *field = (HcfECFieldFp *)HcfMalloc(sizeof(HcfECFieldFp), 0);
     if (field == NULL) {
         return CRYPTO_MEMORY_ERROR;
@@ -998,6 +1052,7 @@ static OH_Crypto_ErrCode SetEccField(HcfEccCommParamsSpec *spec, Crypto_DataBlob
     (void)memcpy_s(field->p.data, value->len, value->data, value->len);
     field->p.len = value->len;
     ReverseUint8Arr(field->p.data, field->p.len);
+    FreeEccFieldMem(&(spec->field));
     spec->field = (HcfECField *)field;
     return CRYPTO_SUCCESS;
 }
@@ -1255,28 +1310,64 @@ OH_Crypto_ErrCode OH_CryptoAsymKeySpec_SetParam(OH_CryptoAsymKeySpec *spec, Cryp
     return CryptoAsymKeySpecSetParam(spec, type, value);
 }
 
+static void FreeDsaCommParamsSpecData(HcfDsaCommParamsSpec *spec)
+{
+    if (spec == NULL) {
+        return;
+    }
+    HcfFree(spec->p.data);
+    spec->p.data = NULL;
+    spec->p.len = 0;
+    HcfFree(spec->q.data);
+    spec->q.data = NULL;
+    spec->q.len = 0;
+    HcfFree(spec->g.data);
+    spec->g.data = NULL;
+    spec->g.len = 0;
+}
+
+static void FreeDhCommParamsSpecData(HcfDhCommParamsSpec *spec)
+{
+    if (spec == NULL) {
+        return;
+    }
+    HcfFree(spec->p.data);
+    spec->p.data = NULL;
+    spec->p.len = 0;
+    HcfFree(spec->g.data);
+    spec->g.data = NULL;
+    spec->g.len = 0;
+}
+
 static OH_Crypto_ErrCode SetDsaCommonSpec(HcfDsaCommParamsSpec *commonParamsSpec, HcfDsaCommParamsSpec *spec)
 {
-    spec->p.data = (unsigned char *)HcfMalloc(commonParamsSpec->p.len, 0);
-    if (spec->p.data == NULL) {
-        FreeDsaCommParamsSpec(spec);
+    uint8_t *pData = (uint8_t *)HcfMalloc(commonParamsSpec->p.len, 0);
+    if (pData == NULL) {
         return CRYPTO_MEMORY_ERROR;
     }
-    spec->q.data = (unsigned char *)HcfMalloc(commonParamsSpec->q.len, 0);
-    if (spec->q.data == NULL) {
-        FreeDsaCommParamsSpec(spec);
+    uint8_t *qData = (uint8_t *)HcfMalloc(commonParamsSpec->q.len, 0);
+    if (qData == NULL) {
+        HcfFree(pData);
+        pData = NULL;
         return CRYPTO_MEMORY_ERROR;
     }
-    spec->g.data = (unsigned char *)HcfMalloc(commonParamsSpec->g.len, 0);
-    if (spec->g.data == NULL) {
-        FreeDsaCommParamsSpec(spec);
+    uint8_t *gData = (uint8_t *)HcfMalloc(commonParamsSpec->g.len, 0);
+    if (gData == NULL) {
+        HcfFree(pData);
+        pData = NULL;
+        HcfFree(qData);
+        qData = NULL;
         return CRYPTO_MEMORY_ERROR;
     }
-    (void)memcpy_s(spec->p.data, commonParamsSpec->p.len, commonParamsSpec->p.data, commonParamsSpec->p.len);
-    (void)memcpy_s(spec->q.data, commonParamsSpec->q.len, commonParamsSpec->q.data, commonParamsSpec->q.len);
-    (void)memcpy_s(spec->g.data, commonParamsSpec->g.len, commonParamsSpec->g.data, commonParamsSpec->g.len);
+    (void)memcpy_s(pData, commonParamsSpec->p.len, commonParamsSpec->p.data, commonParamsSpec->p.len);
+    (void)memcpy_s(qData, commonParamsSpec->q.len, commonParamsSpec->q.data, commonParamsSpec->q.len);
+    (void)memcpy_s(gData, commonParamsSpec->g.len, commonParamsSpec->g.data, commonParamsSpec->g.len);
+    FreeDsaCommParamsSpecData(spec);
+    spec->p.data = pData;
     spec->p.len = commonParamsSpec->p.len;
+    spec->q.data = qData;
     spec->q.len = commonParamsSpec->q.len;
+    spec->g.data = gData;
     spec->g.len = commonParamsSpec->g.len;
     return CRYPTO_SUCCESS;
 }
@@ -1288,6 +1379,7 @@ static OH_Crypto_ErrCode SetEccCommonSpec(HcfEccCommParamsSpec *commonParamsSpec
     if (ret != HCF_SUCCESS) {
         return GetOhCryptoErrCodeNew(ret);
     }
+    FreeEccCommParamsSpecData(spec);
     spec->field = eccCommParamsSpec.field;
     spec->field->fieldType = eccCommParamsSpec.field->fieldType;
     ((HcfECFieldFp *)(spec->field))->p.data = ((HcfECFieldFp *)(eccCommParamsSpec.field))->p.data;
@@ -1315,6 +1407,7 @@ static OH_Crypto_ErrCode SetDhCommonSpec(HcfDhCommParamsSpec *commonParamsSpec, 
     if (ret != HCF_SUCCESS) {
         return GetOhCryptoErrCodeNew(ret);
     }
+    FreeDhCommParamsSpecData(spec);
     spec->p.data = dhCommParamsSpec.p.data;
     spec->p.len = dhCommParamsSpec.p.len;
     spec->g.data = dhCommParamsSpec.g.data;
@@ -1805,7 +1898,7 @@ static OH_Crypto_ErrCode GenPubKeyPair(HcfAsyKeyGeneratorBySpec *generator, OH_C
     }
     *keyPair = (OH_CryptoKeyPair *)HcfMalloc(sizeof(OH_CryptoKeyPair), 0);
     if (*keyPair == NULL) {
-        HcfFree(pubKey);
+        HcfObjDestroy(pubKey);
         pubKey = NULL;
         return CRYPTO_MEMORY_ERROR;
     }
@@ -1866,7 +1959,7 @@ void OH_CryptoAsymKeyGeneratorWithSpec_Destroy(OH_CryptoAsymKeyGeneratorWithSpec
 static OH_Crypto_ErrCode CryptoEcPointCreate(const char *curveName, Crypto_DataBlob *ecKeyData,
     OH_CryptoEcPoint **point)
 {
-    if ((curveName == NULL) || (point == NULL)) {
+    if ((curveName == NULL) || (point == NULL) || !HcfIsStrValid(curveName, HCF_MAX_ALGO_NAME_LEN)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     *point = (OH_CryptoEcPoint*)HcfMalloc(sizeof(OH_CryptoEcPoint), 0);
@@ -1898,7 +1991,7 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_Create(const char *curveName, Crypto_DataBlob
 
 static OH_Crypto_ErrCode CryptoEcPointGetCoordinate(OH_CryptoEcPoint *point, Crypto_DataBlob *x, Crypto_DataBlob *y)
 {
-    if ((point == NULL) || (x == NULL) || (y == NULL)) {
+    if ((point == NULL) || (x == NULL) || (y == NULL) || (x == y)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     HcfPoint dPoint = {};
@@ -1922,7 +2015,7 @@ OH_Crypto_ErrCode OH_CryptoEcPoint_GetCoordinate(OH_CryptoEcPoint *point, Crypto
 
 static OH_Crypto_ErrCode CryptoEcPointSetCoordinate(OH_CryptoEcPoint *point, Crypto_DataBlob *x, Crypto_DataBlob *y)
 {
-    if ((point == NULL) || (x == NULL) || (y == NULL)) {
+    if ((point == NULL) || (x == NULL) || (y == NULL) || (x->len > UINT32_MAX) || (y->len > UINT32_MAX)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     HcfPoint sPoint = {};

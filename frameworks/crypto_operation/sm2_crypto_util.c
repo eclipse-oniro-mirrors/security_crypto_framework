@@ -131,7 +131,7 @@ HcfResult HcfGetCipherTextSpec(HcfBlob *input, const char *mode, Sm2CipherTextSp
         LOGE("Invalid param mode!");
         return HCF_INVALID_PARAMS;
     }
-    if (input == NULL) {
+    if (!HcfIsBlobValid(input) || input->len > INT_MAX) {
         LOGE("Invalid param input!");
         return HCF_INVALID_PARAMS;
     }

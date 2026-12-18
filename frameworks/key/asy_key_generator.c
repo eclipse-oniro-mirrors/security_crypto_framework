@@ -327,8 +327,12 @@ static bool IsEccCommParamsSpecValid(HcfEccCommParamsSpec *paramsSpec)
         LOGE("Point g is invalid");
         return false;
     }
-    if (paramsSpec->field == NULL) {
+    if (paramsSpec->field == NULL || paramsSpec->field->fieldType == NULL) {
         LOGE("Field is null.");
+        return false;
+    }
+    if (!HcfIsStrValid(paramsSpec->field->fieldType, HCF_MAX_ALGO_NAME_LEN)) {
+        LOGE("Field type is invalid.");
         return false;
     }
     if (strcmp(paramsSpec->field->fieldType, "Fp") != 0) {
@@ -523,8 +527,8 @@ static bool IsRsaParamsSpecValid(const HcfAsyKeyParamsSpec *paramsSpec)
 
 static bool IsParamsSpecValid(const HcfAsyKeyParamsSpec *paramsSpec)
 {
-    if ((paramsSpec == NULL) || (paramsSpec->algName == NULL)) {
-        LOGE("Params spec is null");
+    if ((paramsSpec == NULL) || !HcfIsStrValid(paramsSpec->algName, HCF_MAX_ALGO_NAME_LEN)) {
+        LOGE("Params spec is null or algName is invalid");
         return false;
     }
     if (strcmp(paramsSpec->algName, ALG_NAME_DSA) == 0) {

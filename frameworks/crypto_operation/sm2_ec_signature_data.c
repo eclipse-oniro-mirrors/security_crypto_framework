@@ -15,6 +15,7 @@
 
 #include "sm2_ec_signature_data.h"
 #include <securec.h>
+#include <limits.h>
 #include "cipher_sm2_ecdsa_signature_openssl.h"
 #include "log.h"
 #include "memory.h"
@@ -56,7 +57,7 @@ HcfResult HcfGenEcSignatureDataBySpec(Sm2EcSignatureDataSpec *spec, HcfBlob *out
 
 HcfResult HcfGenEcSignatureSpecByData(HcfBlob *input, Sm2EcSignatureDataSpec **returnSpc)
 {
-    if (input == NULL) {
+    if (!HcfIsBlobValid(input) || input->len > INT_MAX) {
         LOGE("Invalid param input!");
         return HCF_INVALID_PARAMS;
     }
