@@ -132,17 +132,18 @@ static HcfResult OpensslEngineInitHmac(HcfMacSpi *self, const HcfSymKey *key)
 
 static HcfResult OpensslEngineUpdateHmac(HcfMacSpi *self, HcfBlob *input)
 {
+    HMAC_CTX *ctx = OpensslGetHmacCtx(self);
+    if (ctx == NULL) {
+        LOGE("The CTX of HMAC instance is NULL, "
+            "please check if init interface of HMAC instance is executed completely!");
+        return HCF_ERR_CRYPTO_OPERATION;
+    }
     HcfHmacSpiImpl *hmacImpl = (HcfHmacSpiImpl *)self;
     if (hmacImpl->initFlag != INITIALIZED) {
         LOGW("HMAC instance may not have been initialized, "
             "ensure init interface of HMAC instance is executed completely!");
     }
-    if (OpensslGetHmacCtx(self) == NULL) {
-        LOGE("The CTX of HMAC instance is NULL, "
-            "please check if init interface of HMAC instance is executed completely!");
-        return HCF_ERR_CRYPTO_OPERATION;
-    }
-    if (HMAC_Update(OpensslGetHmacCtx(self), input->data, input->len) != HCF_OPENSSL_SUCCESS) {
+    if (HMAC_Update(ctx, input->data, input->len) != HCF_OPENSSL_SUCCESS) {
         LOGE("HMAC_Update return error!");
         HcfPrintOpensslError();
         return HCF_ERR_CRYPTO_OPERATION;
@@ -152,19 +153,20 @@ static HcfResult OpensslEngineUpdateHmac(HcfMacSpi *self, HcfBlob *input)
 
 static HcfResult OpensslEngineDoFinalHmac(HcfMacSpi *self, HcfBlob *output)
 {
+    HMAC_CTX *ctx = OpensslGetHmacCtx(self);
+    if (ctx == NULL) {
+        LOGE("The CTX of HMAC instance is NULL, "
+            "please check if init interface of HMAC instance is executed completely!");
+        return HCF_ERR_CRYPTO_OPERATION;
+    }
     HcfHmacSpiImpl *hmacImpl = (HcfHmacSpiImpl *)self;
     if (hmacImpl->initFlag != INITIALIZED) {
         LOGW("HMAC instance may not have been initialized, "
             "ensure init interface of HMAC instance is executed completely!");
     }
-    if (OpensslGetHmacCtx(self) == NULL) {
-        LOGE("The CTX of HMAC instance is NULL, "
-            "please check if init interface of HMAC instance is executed completely!");
-        return HCF_ERR_CRYPTO_OPERATION;
-    }
     unsigned char outputBuf[EVP_MAX_MD_SIZE];
     uint32_t outputLen;
-    int32_t ret = OpensslHmacFinal(OpensslGetHmacCtx(self), outputBuf, &outputLen);
+    int32_t ret = OpensslHmacFinal(ctx, outputBuf, &outputLen);
     if (ret != HCF_OPENSSL_SUCCESS) {
         LOGE("HMAC_Final return error!");
         HcfPrintOpensslError();
@@ -275,17 +277,18 @@ static HcfResult OpensslEngineInitCmac(HcfMacSpi *self, const HcfSymKey *key)
 
 static HcfResult OpensslEngineUpdateCmac(HcfMacSpi *self, HcfBlob *input)
 {
+    EVP_MAC_CTX *ctx = OpensslGetCmacCtx(self);
+    if (ctx == NULL) {
+        LOGE("The CTX of CMAC instance is NULL, "
+            "please check if init interface of CMAC instance is executed completely!");
+        return HCF_ERR_CRYPTO_OPERATION;
+    }
     HcfCmacSpiImpl *cmacImpl = (HcfCmacSpiImpl *)self;
     if (cmacImpl->initFlag != INITIALIZED) {
         LOGW("CMAC instance may not have been initialized, "
             "ensure init interface of CMAC instance is executed completely!");
     }
-    if (OpensslGetCmacCtx(self) == NULL) {
-        LOGE("The CTX of CMAC instance is NULL, "
-            "please check if init interface of CMAC instance is executed completely!");
-        return HCF_ERR_CRYPTO_OPERATION;
-    }
-    if (OpensslCmacUpdate(OpensslGetCmacCtx(self), input->data, input->len) != HCF_OPENSSL_SUCCESS) {
+    if (OpensslCmacUpdate(ctx, input->data, input->len) != HCF_OPENSSL_SUCCESS) {
         LOGE("CMAC_Update return error!");
         HcfPrintOpensslError();
         return HCF_ERR_CRYPTO_OPERATION;
@@ -295,25 +298,26 @@ static HcfResult OpensslEngineUpdateCmac(HcfMacSpi *self, HcfBlob *input)
 
 static HcfResult OpensslEngineDoFinalCmac(HcfMacSpi *self, HcfBlob *output)
 {
+    EVP_MAC_CTX *ctx = OpensslGetCmacCtx(self);
+    if (ctx == NULL) {
+        LOGE("The CTX of CMAC instance is NULL, "
+            "please check if init interface of CMAC instance is executed completely!");
+        return HCF_ERR_CRYPTO_OPERATION;
+    }
     HcfCmacSpiImpl *cmacImpl = (HcfCmacSpiImpl *)self;
     if (cmacImpl->initFlag != INITIALIZED) {
         LOGW("CMAC instance may not have been initialized, "
             "ensure init interface of CMAC instance is executed completely!");
     }
-    if (OpensslGetCmacCtx(self) == NULL) {
-        LOGE("The CTX of CMAC instance is NULL, "
-            "please check if init interface of CMAC instance is executed completely!");
-        return HCF_ERR_CRYPTO_OPERATION;
-    }
     size_t outputLen = 0;
     unsigned char outputBuf[EVP_MAX_MD_SIZE];
-    int32_t ret = OpensslCmacFinal(OpensslGetCmacCtx(self), NULL, &outputLen, 0);
+    int32_t ret = OpensslCmacFinal(ctx, NULL, &outputLen, 0);
     if (ret != HCF_OPENSSL_SUCCESS) {
         LOGE("CMAC_Final return error!");
         HcfPrintOpensslError();
         return HCF_ERR_CRYPTO_OPERATION;
     }
-    ret = OpensslCmacFinal(OpensslGetCmacCtx(self), outputBuf, &outputLen, outputLen);
+    ret = OpensslCmacFinal(ctx, outputBuf, &outputLen, outputLen);
     if (ret != HCF_OPENSSL_SUCCESS) {
         LOGE("CMAC_Final return error!");
         HcfPrintOpensslError();

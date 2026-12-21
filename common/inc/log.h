@@ -70,7 +70,7 @@ static void HcfPrintLog(const char *level, const char *file, int line, const cha
     char buf[HCF_LOG_BUF_SIZE + 1] = {};
     char *dst = buf;
     const char *src = fmt;
-    while (*src && (size_t)(dst - buf) < sizeof(buf)) {
+    while (*src && (size_t)(dst - buf) < sizeof(buf) - 1) {
         if (strncmp(src, HCF_PUBLIC_TAG, publicTagLen) == 0) {
             src += publicTagLen;
         } else {
