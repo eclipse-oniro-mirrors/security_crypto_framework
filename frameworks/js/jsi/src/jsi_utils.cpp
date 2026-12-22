@@ -78,11 +78,18 @@ HcfResult ParseUint8ArrayToDatablob(JSIValue value, HcfBlob *blob)
             ret = HCF_ERR_CRYPTO_OPERATION;
             break;
         }
-        if ((arrayType != TypedArrayType::JSI_UINT8_ARRAY) || (arraySize == 0)) {
+        if (arrayType != TypedArrayType::JSI_UINT8_ARRAY) {
             LOGE("value is not a uint8 array");
             ret = HCF_INVALID_PARAMS;
             break;
         }
+        if (arraySize == 0) {
+            LOGW("value is empty array");
+            blob->data = nullptr;
+            blob->len = 0;
+            break;
+        }
+        
         blob->data = reinterpret_cast<uint8_t *>(HcfMalloc(arraySize, 0));
         if (blob->data == nullptr) {
             ret = HCF_ERR_MALLOC;

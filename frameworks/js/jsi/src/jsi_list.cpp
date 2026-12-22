@@ -45,6 +45,7 @@ static ListNode  g_macObjListHeader = { .prev = nullptr, .next = nullptr };
 static ListNode g_asyKeyGeneratorObjListHeader = { .prev = nullptr, .next = nullptr };
 static ListNode g_asyKeyPairObjListHeader = { .prev = nullptr, .next = nullptr };
 static ListNode g_keyAgreementObjListHeader = { .prev = nullptr, .next = nullptr };
+static ListNode g_symKeyGeneratorObjListHeader = { .prev = nullptr, .next = nullptr };
 
 static inline void ListInit(ListNode *node)
 {
@@ -76,7 +77,8 @@ ListInfo g_listMap[] = {
     { JSI_ALG_MAC, &g_macObjListHeader },
     { JSI_ALG_ASY_KEY_GENERATOR, &g_asyKeyGeneratorObjListHeader },
     { JSI_ALG_ASY_KEY_PAIR, &g_asyKeyPairObjListHeader },
-    { JSI_ALG_KEY_AGREEMENT, &g_keyAgreementObjListHeader }
+    { JSI_ALG_KEY_AGREEMENT, &g_keyAgreementObjListHeader },
+    { JSI_ALG_SYM_KEY_GENERATOR, &g_symKeyGeneratorObjListHeader }
 };
 
 ListNode *GetListHeader(LiteAlgType type)

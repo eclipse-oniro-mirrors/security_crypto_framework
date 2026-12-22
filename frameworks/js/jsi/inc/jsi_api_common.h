@@ -40,6 +40,7 @@ typedef enum {
     JSI_ALG_ASY_KEY_GENERATOR = 6,
     JSI_ALG_ASY_KEY_PAIR = 7,
     JSI_ALG_KEY_AGREEMENT = 8,
+    JSI_ALG_SYM_KEY_GENERATOR = 9,
     JSI_ALG_MAX
 } LiteAlgType;
 
