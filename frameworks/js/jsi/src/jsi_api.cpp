@@ -63,6 +63,7 @@ void InitCryptoFrameworkModule(JSIValue exports)
     ListObjInit(JSI_ALG_ASY_KEY_GENERATOR);
     ListObjInit(JSI_ALG_ASY_KEY_PAIR);
     ListObjInit(JSI_ALG_KEY_AGREEMENT);
+    ListObjInit(JSI_ALG_SYM_KEY_GENERATOR);
 }
 
 void CryptoFrameworkLiteModule::OnDestroy(void)
@@ -72,6 +73,7 @@ void CryptoFrameworkLiteModule::OnDestroy(void)
     KeyAgreementDestroy();
     AsyKeyPairDestroy();
     AsyKeyGeneratorDestroy();
+    SymKeyGeneratorDestroy();
     RandomDestroy();
     MacDestroy();
     MdDestroy();

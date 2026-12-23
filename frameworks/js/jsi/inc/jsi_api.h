@@ -120,6 +120,7 @@ private:
     static void MacDestroy(void);
     static void RandomDestroy(void);
     static void SymKeyDestroy(void);
+    static void SymKeyGeneratorDestroy(void);
     static void CipherDestroy(void);
     static void AsyKeyGeneratorDestroy(void);
     static void AsyKeyPairDestroy(void);

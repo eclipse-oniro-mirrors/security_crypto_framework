@@ -56,8 +56,9 @@ static HcfResult ParseNamedPropertyToBlob(JSIValue obj, const char *name, HcfBlo
     blob->len = 0;
     JSIValue value = JSI::GetNamedProperty(obj, name);
     JSIValue dataValue = value;
-    bool isWrapped = JSI::ValueIsObject(value);
-    if (isWrapped) {
+    bool isWrapped = false;
+    if (!JSI::ValueIsTypedArray(value) && JSI::ValueIsObject(value)) {
+        isWrapped = true;
         dataValue = JSI::GetNamedProperty(value, "data");
     }
     bool isTypedArr = JSI::ValueIsTypedArray(dataValue);
@@ -118,7 +119,7 @@ static HcfResult BuildAeadParamsSpec(JSIValue paramsObj, HcfParamsSpec **paramsS
         HcfFree(aeadSpec);
         return ret;
     }
-    ret = ParseNamedPropertyToBlob(paramsObj, "aad", &aeadSpec->aad, true);
+    ret = ParseNamedPropertyToBlob(paramsObj, "authenticatedData", &aeadSpec->aad, true);
     if (ret != HCF_SUCCESS) {
         LOGE("BuildAeadParamsSpec parse aad failed, ret %d!", ret);
         HcfBlobDataFree(&aeadSpec->nonce);

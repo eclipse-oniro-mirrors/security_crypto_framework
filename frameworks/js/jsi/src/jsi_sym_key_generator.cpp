@@ -78,7 +78,8 @@ JSIValue CryptoFrameworkLiteModule::CreateSymKeyGenerator(const JSIValue thisVal
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(res),
             "CreateSymKeyGenerator HcfSymKeyGeneratorCreate err!");
     }
-    res = ListAddObjNode(JSI_ALG_SYM_KEY, static_cast<uint32_t>(reinterpret_cast<uintptr_t>(generator)));
+    res = ListAddObjNode(JSI_ALG_SYM_KEY_GENERATOR,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(generator)));
     if (res != HCF_SUCCESS) {
         LOGE("sym key generator add node is %d err!", res);
         HcfObjDestroy(static_cast<void *>(generator));
@@ -126,7 +127,7 @@ JSIValue CryptoFrameworkLiteModule::GenerateSymKeySync(const JSIValue thisVal, c
 static HcfResult DoConvertSymKeyCore(JSIValue thisVal, JSIValue keyDataVal, HcfSymKey **outKey)
 {
     HcfSymKeyGenerator *generator =
-        GetValidObjFromJSI<HcfSymKeyGenerator *>(thisVal, "genObj", JSI_ALG_SYM_KEY);
+        GetValidObjFromJSI<HcfSymKeyGenerator *>(thisVal, "genObj", JSI_ALG_SYM_KEY_GENERATOR);
     if (generator == nullptr) {
         return HCF_INVALID_PARAMS;
     }
@@ -186,6 +187,11 @@ JSIValue CryptoFrameworkLiteModule::ConvertSymKeySync(const JSIValue thisVal, co
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(ret), "ConvertSymKeySync err!");
     }
     return BuildSymKeyObject(key);
+}
+
+void CryptoFrameworkLiteModule::SymKeyGeneratorDestroy(void)
+{
+    ListDestroy(JSI_ALG_SYM_KEY_GENERATOR);
 }
 
 } // namespace ACELite
