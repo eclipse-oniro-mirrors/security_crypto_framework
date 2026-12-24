@@ -58,6 +58,9 @@ HcfResult VerifyImpl::Recover(HcfBlob input, HcfBlob *output)
     if (this->verify_ == nullptr)  {
         return HCF_INVALID_PARAMS;
     }
+    if (this->verify_->recover == nullptr) {
+        return HCF_NOT_SUPPORT;
+    }
     return this->verify_->recover(verify_, &input, output);
 }
 
@@ -65,6 +68,9 @@ HcfResult VerifyImpl::SetVerifySpecByNum(int32_t itemValue)
 {
     if (this->verify_ == nullptr)  {
         return HCF_INVALID_PARAMS;
+    }
+    if (this->verify_->setVerifySpecInt == nullptr) {
+        return HCF_NOT_SUPPORT;
     }
     return this->verify_->setVerifySpecInt(verify_, PSS_SALT_LEN_INT, itemValue);
 }
@@ -74,6 +80,9 @@ HcfResult VerifyImpl::SetVerifySpecByArr(HcfBlob itemValue)
     if (this->verify_ == nullptr)  {
         return HCF_INVALID_PARAMS;
     }
+    if (this->verify_->setVerifySpecUint8Array == nullptr) {
+        return HCF_NOT_SUPPORT;
+    }
     return this->verify_->setVerifySpecUint8Array(verify_, SM2_USER_ID_UINT8ARR, itemValue);
 }
 
@@ -82,6 +91,9 @@ HcfResult VerifyImpl::GetVerifySpecString(SignSpecItem item, char **itemValue)
     if (this->verify_ == nullptr)  {
         return HCF_INVALID_PARAMS;
     }
+    if (this->verify_->getVerifySpecString == nullptr) {
+        return HCF_NOT_SUPPORT;
+    }
     return this->verify_->getVerifySpecString(verify_, item, itemValue);
 }
 
@@ -89,6 +101,9 @@ HcfResult VerifyImpl::GetVerifySpecNum(SignSpecItem item, int32_t *itemValue)
 {
     if (this->verify_ == nullptr)  {
         return HCF_INVALID_PARAMS;
+    }
+    if (this->verify_->getVerifySpecInt == nullptr) {
+        return HCF_NOT_SUPPORT;
     }
     return this->verify_->getVerifySpecInt(verify_, item, itemValue);
 }
