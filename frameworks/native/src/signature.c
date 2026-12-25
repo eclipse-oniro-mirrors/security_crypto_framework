@@ -528,39 +528,40 @@ static OH_Crypto_ErrCode CryptoEccSignatureSpecSetRAndS(OH_CryptoEccSignatureSpe
     if ((spec == NULL) || (r == NULL) || (s == NULL)) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
-    if (r->data == NULL || s->data == NULL) {
+    if (r->data == NULL || s->data == NULL || r->len == 0 || s->len == 0) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
     if (r->len > UINT32_MAX || s->len > UINT32_MAX) {
         return CRYPTO_PARAMETER_CHECK_FAILED;
     }
 
-    // Allocate memory for r->data
-    spec->r.data = (unsigned char *)HcfMalloc(r->len, 0);
-    if (spec->r.data == NULL) {
+    // Copy to temp buffers first and commit to the spec only after both succeed,
+    // so a halfway failure neither overwrites nor leaks the old spec buffers.
+    unsigned char *rData = (unsigned char *)HcfMalloc(r->len, 0);
+    if (rData == NULL) {
         return CRYPTO_MEMORY_ERROR;
     }
-    if (memcpy_s(spec->r.data, r->len, r->data, r->len) != 0) {
-        HcfFree(spec->r.data);
-        spec->r.data = NULL;
+    unsigned char *sData = (unsigned char *)HcfMalloc(s->len, 0);
+    if (sData == NULL) {
+        HcfFree(rData);
+        rData = NULL;
         return CRYPTO_MEMORY_ERROR;
     }
-    spec->r.len = (uint32_t)r->len;
+    if ((memcpy_s(rData, r->len, r->data, r->len) != 0) ||
+        (memcpy_s(sData, s->len, s->data, s->len) != 0)) {
+        HcfFree(rData);
+        rData = NULL;
+        HcfFree(sData);
+        sData = NULL;
+        return CRYPTO_MEMORY_ERROR;
+    }
 
-    // Allocate memory for s->data
-    spec->s.data = (unsigned char *)HcfMalloc(s->len, 0);
-    if (spec->s.data == NULL) {
-        HcfFree(spec->r.data);
-        spec->r.data = NULL;
-        return CRYPTO_MEMORY_ERROR;
-    }
-    if (memcpy_s(spec->s.data, s->len, s->data, s->len) != 0) {
-        HcfFree(spec->r.data);
-        HcfFree(spec->s.data);
-        spec->r.data = NULL;
-        spec->s.data = NULL;
-        return CRYPTO_MEMORY_ERROR;
-    }
+    // Both temp buffers are ready: commit them and free the old buffers.
+    HcfFree(spec->r.data);
+    HcfFree(spec->s.data);
+    spec->r.data = rData;
+    spec->r.len = (uint32_t)r->len;
+    spec->s.data = sData;
     spec->s.len = (uint32_t)s->len;
 
     return GetOhCryptoErrCodeNew(HCF_SUCCESS);

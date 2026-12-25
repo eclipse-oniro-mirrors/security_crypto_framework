@@ -169,13 +169,31 @@ napi_value NapiPubKey::PubKeyConstructor(napi_env env, napi_callback_info info)
 
 napi_value NapiPubKey::ConvertToJsPubKey(napi_env env)
 {
-    napi_value instance;
+    HcfPubKey *pubKey = this->GetPubKey();
+    if (pubKey == nullptr || pubKey->base.getAlgorithm == nullptr || pubKey->base.getFormat == nullptr) {
+        LOGE("pubKey or getAlgorithm/getFormat function ptr is null!");
+        return nullptr;
+    }
+    napi_value instance = nullptr;
     napi_value constructor = nullptr;
-    napi_get_reference_value(env, classRef_, &constructor);
-    napi_new_instance(env, constructor, 0, nullptr, &instance);
+    napi_status status = napi_get_reference_value(env, classRef_, &constructor);
+    if (status != napi_ok || constructor == nullptr) {
+        LOGE("failed to get PubKey class constructor!");
+        return nullptr;
+    }
 
-    const char *algName = this->GetPubKey()->base.getAlgorithm(&(this->GetPubKey()->base));
-    const char *format = this->GetPubKey()->base.getFormat(&(this->GetPubKey()->base));
+    const char *algName = pubKey->base.getAlgorithm(&(pubKey->base));
+    const char *format = pubKey->base.getFormat(&(pubKey->base));
+    if (algName == nullptr || format == nullptr) {
+        LOGE("algName or format is null!");
+        return nullptr;
+    }
+
+    status = napi_new_instance(env, constructor, 0, nullptr, &instance);
+    if (status != napi_ok || instance == nullptr) {
+        LOGE("failed to new instance of PubKey!");
+        return nullptr;
+    }
 
     napi_value napiAlgName = nullptr;
     napi_create_string_utf8(env, algName, NAPI_AUTO_LENGTH, &napiAlgName);

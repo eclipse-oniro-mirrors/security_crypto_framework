@@ -176,17 +176,23 @@ static void GenKeyPairAsyncWorkReturn(napi_env env, napi_status status, void *da
             return;
         }
         instance = napiKeyPair->ConvertToJsKeyPair(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiKeyPair,
-            [](napi_env env, void *data, void *hint) {
-                delete(static_cast<NapiKeyPair *>(data));
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiKeyPair obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiKeyPair obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js key pair failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js key pair failed!";
             delete napiKeyPair;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiKeyPair,
+                [](napi_env env, void *data, void *hint) {
+                    delete(static_cast<NapiKeyPair *>(data));
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiKeyPair obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiKeyPair obj!";
+                delete napiKeyPair;
+            }
         }
     }
 
@@ -224,20 +230,27 @@ static void PubKeyAsyncWorkReturn(napi_env env, napi_status status, void *data)
             return;
         }
         instance = napiPubKey->ConvertToJsPubKey(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiPubKey,
-            [](napi_env env, void *data, void *hint) {
-                NapiPubKey *napiPubKey = static_cast<NapiPubKey *>(data);
-                HcfObjDestroy(napiPubKey->GetPubKey());
-                delete napiPubKey;
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiPubKey obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiPubKey obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js pub key failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js pub key failed!";
             HcfObjDestroy(napiPubKey->GetPubKey());
             delete napiPubKey;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiPubKey,
+                [](napi_env env, void *data, void *hint) {
+                    NapiPubKey *napiPubKey = static_cast<NapiPubKey *>(data);
+                    HcfObjDestroy(napiPubKey->GetPubKey());
+                    delete napiPubKey;
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiPubKey obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiPubKey obj!";
+                HcfObjDestroy(napiPubKey->GetPubKey());
+                delete napiPubKey;
+            }
         }
     }
 
@@ -275,20 +288,27 @@ static void PriKeyAsyncWorkReturn(napi_env env, napi_status status, void *data)
             return;
         }
         instance = napiPriKey->ConvertToJsPriKey(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiPriKey,
-            [](napi_env env, void *data, void *hint) {
-                NapiPriKey *napiPriKey = static_cast<NapiPriKey *>(data);
-                HcfObjDestroy(napiPriKey->GetPriKey());
-                delete napiPriKey;
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiPriKey obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiPriKey obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js pri key failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js pri key failed!";
             HcfObjDestroy(napiPriKey->GetPriKey());
             delete napiPriKey;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiPriKey,
+                [](napi_env env, void *data, void *hint) {
+                    NapiPriKey *napiPriKey = static_cast<NapiPriKey *>(data);
+                    HcfObjDestroy(napiPriKey->GetPriKey());
+                    delete napiPriKey;
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiPriKey obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiPriKey obj!";
+                HcfObjDestroy(napiPriKey->GetPriKey());
+                delete napiPriKey;
+            }
         }
     }
 
@@ -436,6 +456,11 @@ napi_value NapiAsyKeyGeneratorBySpec::JsGenerateKeyPairSync(napi_env env, napi_c
     }
 
     instance = napiKeyPair->ConvertToJsKeyPair(env);
+    if (instance == nullptr) {
+        delete napiKeyPair;
+        NAPI_LOG_THROW(env, HCF_ERR_NAPI, "convert to napi key pair failed!");
+        return nullptr;
+    }
     napi_status ret = napi_wrap(
         env, instance, napiKeyPair,
         [](napi_env env, void *data, void *hint) {
@@ -491,6 +516,12 @@ napi_value NapiAsyKeyGeneratorBySpec::JsGeneratePubKeySync(napi_env env, napi_ca
     }
 
     instance = napiPubKey->ConvertToJsPubKey(env);
+    if (instance == nullptr) {
+        HcfObjDestroy(napiPubKey->GetPubKey());
+        delete napiPubKey;
+        NAPI_LOG_THROW(env, HCF_ERR_NAPI, "convert to napi pub key failed!");
+        return nullptr;
+    }
     napi_status ret = napi_wrap(
         env, instance, napiPubKey,
         [](napi_env env, void *data, void *hint) {
@@ -551,6 +582,12 @@ napi_value NapiAsyKeyGeneratorBySpec::JsGeneratePriKeySync(napi_env env, napi_ca
     }
 
     instance = napiPriKey->ConvertToJsPriKey(env);
+    if (instance == nullptr) {
+        HcfObjDestroy(napiPriKey->GetPriKey());
+        delete napiPriKey;
+        NAPI_LOG_THROW(env, HCF_ERR_NAPI, "convert to napi pri key failed!");
+        return nullptr;
+    }
     napi_status ret = napi_wrap(
         env, instance, napiPriKey,
         [](napi_env env, void *data, void *hint) {

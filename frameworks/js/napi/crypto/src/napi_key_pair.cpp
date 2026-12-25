@@ -52,6 +52,11 @@ static bool WrapPubKey(napi_env env, napi_value instance, HcfPubKey *key)
         return false;
     }
     napi_value pubKey = napiPubKey->ConvertToJsPubKey(env);
+    if (pubKey == nullptr) {
+        LOGE("convert to js pub key failed");
+        delete napiPubKey;
+        return false;
+    }
     napi_status status =  napi_wrap(
         env, pubKey, napiPubKey,
         [](napi_env env, void *data, void *hint) {
@@ -76,6 +81,11 @@ static bool WrapPriKey(napi_env env, napi_value instance, HcfPriKey *key)
         return false;
     }
     napi_value priKey = napiPriKey->ConvertToJsPriKey(env);
+    if (priKey == nullptr) {
+        LOGE("convert to js pri key failed");
+        delete napiPriKey;
+        return false;
+    }
     napi_status status =  napi_wrap(
         env, priKey, napiPriKey,
         [](napi_env env, void *data, void *hint) {
@@ -94,10 +104,18 @@ static bool WrapPriKey(napi_env env, napi_value instance, HcfPriKey *key)
 
 napi_value NapiKeyPair::ConvertToJsKeyPair(napi_env env)
 {
-    napi_value instance;
+    napi_value instance = nullptr;
     napi_value constructor = nullptr;
-    napi_get_reference_value(env, classRef_, &constructor);
-    napi_new_instance(env, constructor, 0, nullptr, &instance);
+    napi_status status = napi_get_reference_value(env, classRef_, &constructor);
+    if (status != napi_ok || constructor == nullptr) {
+        LOGE("failed to get KeyPair class constructor!");
+        return nullptr;
+    }
+    status = napi_new_instance(env, constructor, 0, nullptr, &instance);
+    if (status != napi_ok || instance == nullptr) {
+        LOGE("failed to new instance of KeyPair!");
+        return nullptr;
+    }
 
     if (this->keyPair_->pubKey != nullptr) {
         if (WrapPubKey(env, instance, this->keyPair_->pubKey) == false) {

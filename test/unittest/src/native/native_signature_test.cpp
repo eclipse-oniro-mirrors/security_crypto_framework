@@ -679,30 +679,37 @@ HWTEST_F(NativeSignatureTest, CryptoEccSignatureSpecCreateNullTest002, TestSize.
 }
 
 #if !defined(CRYPTO_FRAMEWORK_DISABLE_SM2_SIGN) && !defined(CRYPTO_FRAMEWORK_DISABLE_SM3)
-HWTEST_F(NativeSignatureTest, CryptoEccSignatureSpecEncodeTest001, TestSize.Level0)
+static OH_Crypto_ErrCode GenerateSm2SignBlob(Crypto_DataBlob *signBlob, OH_CryptoSign **sign,
+    OH_CryptoKeyPair **keyPair)
 {
     OH_CryptoAsymKeyGenerator *generator = nullptr;
     OH_Crypto_ErrCode res = OH_CryptoAsymKeyGenerator_Create("SM2_256", &generator);
-    ASSERT_EQ(res, CRYPTO_SUCCESS);
+    if (res != CRYPTO_SUCCESS) {
+        return res;
+    }
+    res = OH_CryptoAsymKeyGenerator_Generate(generator, keyPair);
+    if (res == CRYPTO_SUCCESS) {
+        res = OH_CryptoSign_Create("SM2|SM3", sign);
+    }
+    if (res == CRYPTO_SUCCESS) {
+        res = OH_CryptoSign_Init(*sign, OH_CryptoKeyPair_GetPrivKey(*keyPair));
+    }
+    if (res == CRYPTO_SUCCESS) {
+        uint8_t plainText[] = {0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88,
+            0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0x00};
+        Crypto_DataBlob msgBlob = {.data = plainText, .len = sizeof(plainText)};
+        res = OH_CryptoSign_Final(*sign, &msgBlob, signBlob);
+    }
+    OH_CryptoAsymKeyGenerator_Destroy(generator);
+    return res;
+}
 
+HWTEST_F(NativeSignatureTest, CryptoEccSignatureSpecEncodeTest001, TestSize.Level0)
+{
     OH_CryptoKeyPair *keyPair = nullptr;
-    res = OH_CryptoAsymKeyGenerator_Generate(generator, &keyPair);
-    ASSERT_EQ(res, CRYPTO_SUCCESS);
-
-    OH_CryptoPrivKey *privKey = OH_CryptoKeyPair_GetPrivKey(keyPair);
     OH_CryptoSign *sign = nullptr;
-    res = OH_CryptoSign_Create("SM2|SM3", &sign);
-    ASSERT_EQ(res, CRYPTO_SUCCESS);
-
-    res = OH_CryptoSign_Init(sign, privKey);
-    ASSERT_EQ(res, CRYPTO_SUCCESS);
-
-    uint8_t plainText[] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
-        0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10};
-    Crypto_DataBlob msgBlob = {.data = plainText, .len = sizeof(plainText)};
-
     Crypto_DataBlob signBlob = {.data = nullptr, .len = 0};
-    res = OH_CryptoSign_Final(sign, &msgBlob, &signBlob);
+    OH_Crypto_ErrCode res = GenerateSm2SignBlob(&signBlob, &sign, &keyPair);
     ASSERT_EQ(res, CRYPTO_SUCCESS);
 
     OH_CryptoEccSignatureSpec *spec = nullptr;
@@ -735,7 +742,62 @@ HWTEST_F(NativeSignatureTest, CryptoEccSignatureSpecEncodeTest001, TestSize.Leve
     OH_CryptoEccSignatureSpec_Destroy(spec2);
     OH_CryptoSign_Destroy(sign);
     OH_CryptoKeyPair_Destroy(keyPair);
-    OH_CryptoAsymKeyGenerator_Destroy(generator);
+}
+
+HWTEST_F(NativeSignatureTest, CryptoEccSignatureSpecSetRAndSReplaceTest001, TestSize.Level0)
+{
+    OH_CryptoKeyPair *keyPair = nullptr;
+    OH_CryptoSign *sign = nullptr;
+    Crypto_DataBlob signBlob = {.data = nullptr, .len = 0};
+    OH_Crypto_ErrCode res = GenerateSm2SignBlob(&signBlob, &sign, &keyPair);
+    ASSERT_EQ(res, CRYPTO_SUCCESS);
+
+    // Scenario 1: set r/s on a spec which already holds r/s parsed from DER data.
+    // The old buffers of the spec must be released instead of being overwritten and leaked.
+    OH_CryptoEccSignatureSpec *spec = nullptr;
+    res = OH_CryptoEccSignatureSpec_Create(&signBlob, &spec);
+    ASSERT_EQ(res, CRYPTO_SUCCESS);
+
+    Crypto_DataBlob r = {.data = nullptr, .len = 0};
+    Crypto_DataBlob s = {.data = nullptr, .len = 0};
+    res = OH_CryptoEccSignatureSpec_GetRAndS(spec, &r, &s);
+    ASSERT_EQ(res, CRYPTO_SUCCESS);
+
+    res = OH_CryptoEccSignatureSpec_SetRAndS(spec, &r, &s);
+    EXPECT_EQ(res, CRYPTO_SUCCESS);
+
+    // The newly set values must take effect.
+    Crypto_DataBlob r2 = {.data = nullptr, .len = 0};
+    Crypto_DataBlob s2 = {.data = nullptr, .len = 0};
+    res = OH_CryptoEccSignatureSpec_GetRAndS(spec, &r2, &s2);
+    ASSERT_EQ(res, CRYPTO_SUCCESS);
+    EXPECT_EQ(r2.len, r.len);
+    EXPECT_EQ(s2.len, s.len);
+    EXPECT_EQ(memcmp(r2.data, r.data, r.len), 0);
+    EXPECT_EQ(memcmp(s2.data, s.data, s.len), 0);
+
+    // Scenario 2: set r/s repeatedly on the same spec, each round must release the previous buffers.
+    res = OH_CryptoEccSignatureSpec_SetRAndS(spec, &r2, &s2);
+    EXPECT_EQ(res, CRYPTO_SUCCESS);
+    res = OH_CryptoEccSignatureSpec_SetRAndS(spec, &r, &s);
+    EXPECT_EQ(res, CRYPTO_SUCCESS);
+
+    // The spec is still usable after repeated replacement.
+    Crypto_DataBlob encodedBlob = {.data = nullptr, .len = 0};
+    res = OH_CryptoEccSignatureSpec_Encode(spec, &encodedBlob);
+    EXPECT_EQ(res, CRYPTO_SUCCESS);
+    EXPECT_NE(encodedBlob.data, nullptr);
+    EXPECT_GT(encodedBlob.len, 0);
+
+    HcfBlobDataClearAndFree((HcfBlob *)&signBlob);
+    HcfBlobDataClearAndFree((HcfBlob *)&r);
+    HcfBlobDataClearAndFree((HcfBlob *)&s);
+    HcfBlobDataClearAndFree((HcfBlob *)&r2);
+    HcfBlobDataClearAndFree((HcfBlob *)&s2);
+    HcfBlobDataClearAndFree((HcfBlob *)&encodedBlob);
+    OH_CryptoEccSignatureSpec_Destroy(spec);
+    OH_CryptoSign_Destroy(sign);
+    OH_CryptoKeyPair_Destroy(keyPair);
 }
 #endif
 
