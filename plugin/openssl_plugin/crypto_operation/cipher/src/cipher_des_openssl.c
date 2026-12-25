@@ -253,7 +253,10 @@ clearup:
 
 static HcfResult AllocateOutput(HcfBlob *input, HcfBlob *output)
 {
-    uint32_t outLen = DES_BLOCK_SIZE;
+    /* Two blocks of slack: the doFinal path flushes the residual bytes buffered
+     * by a previous update (up to DES_BLOCK_SIZE - 1) and then appends one full
+     * padding block, so input->len + 2 * DES_BLOCK_SIZE is required in the worst case. */
+    uint32_t outLen = DES_BLOCK_SIZE + DES_BLOCK_SIZE;
     if (HcfIsBlobValid(input)) {
         if (outLen > UINT32_MAX - input->len) {
             LOGE("Input length overflow.");

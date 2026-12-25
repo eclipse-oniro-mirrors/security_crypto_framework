@@ -1422,4 +1422,183 @@ HWTEST_F(Crypto3DesCipherTest, CryptoDesCipherTestVecderDec, TestSize.Level0)
         HcfBlobDataFree(&output);
     }
 }
+
+/* Regression tests for the doFinal output buffer under-allocation defect:
+ * a previous update() leaves up to (DES_BLOCK_SIZE - 1) residual bytes buffered
+ * inside the OpenSSL cipher ctx. When doFinal() is then called with data, the
+ * output buffer must reserve room for both the residual flush and the final
+ * padding block, i.e. input->len + 2 * DES_BLOCK_SIZE. The old allocation of
+ * input->len + 1 * DES_BLOCK_SIZE caused a heap out-of-bounds write of up to
+ * 7 bytes on the encrypt path with padding. */
+static int32_t DesSplitEncrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
+    const uint8_t *plainText, int32_t plainTextLen, int32_t updateLen,
+    uint8_t *cipherText, int32_t *cipherTextLen)
+{
+    HcfBlob updateInput = {.data = const_cast<uint8_t *>(plainText),
+        .len = static_cast<size_t>(updateLen)};
+    HcfBlob finalInput = {.data = const_cast<uint8_t *>(plainText + updateLen),
+        .len = static_cast<size_t>(plainTextLen - updateLen)};
+    HcfBlob output = {};
+    int32_t maxLen = *cipherTextLen;
+    int32_t ret = cipher->init(cipher, ENCRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
+    if (ret != HCF_SUCCESS) {
+        LOGE("init failed! %{public}d", ret);
+        return ret;
+    }
+
+    ret = cipher->update(cipher, &updateInput, &output);
+    if (ret != HCF_SUCCESS) {
+        LOGE("update failed!");
+        return ret;
+    }
+    *cipherTextLen = output.len;
+    if (output.data != nullptr) {
+        if (memcpy_s(cipherText, maxLen, output.data, output.len) != EOK) {
+            HcfBlobDataFree(&output);
+            return -1;
+        }
+        HcfBlobDataFree(&output);
+    }
+
+    ret = cipher->doFinal(cipher, &finalInput, &output);
+    if (ret != HCF_SUCCESS) {
+        LOGE("doFinal failed!");
+        return ret;
+    }
+    if (output.data != nullptr) {
+        if (memcpy_s(cipherText + *cipherTextLen, maxLen - *cipherTextLen, output.data,
+            output.len) != EOK) {
+            HcfBlobDataFree(&output);
+            return -1;
+        }
+        *cipherTextLen += output.len;
+        HcfBlobDataFree(&output);
+    }
+    return HCF_SUCCESS;
+}
+
+static int32_t DesDoFinalDecrypt(HcfCipher *cipher, HcfSymKey *key, HcfParamsSpec *params,
+    uint8_t *cipherText, int32_t cipherTextLen, const uint8_t *expectPlainText, int32_t expectLen)
+{
+    HcfBlob input = {.data = cipherText, .len = static_cast<size_t>(cipherTextLen)};
+    HcfBlob output = {};
+    int32_t ret = cipher->init(cipher, DECRYPT_MODE, reinterpret_cast<HcfKey *>(key), params);
+    if (ret != HCF_SUCCESS) {
+        LOGE("init failed! %{public}d", ret);
+        return ret;
+    }
+
+    ret = cipher->doFinal(cipher, &input, &output);
+    if (ret != HCF_SUCCESS) {
+        LOGE("doFinal failed!");
+        return ret;
+    }
+    if (output.len != static_cast<size_t>(expectLen)) {
+        HcfBlobDataFree(&output);
+        return -1;
+    }
+    ret = memcmp(output.data, expectPlainText, expectLen);
+    HcfBlobDataFree(&output);
+    return ret;
+}
+
+HWTEST_F(Crypto3DesCipherTest, Crypto3DesCipherTestUpdateResidual001, TestSize.Level0)
+{
+    /* update(7) leaves residual 7 in the cipher ctx; doFinal(1) then flushes
+     * the residual as a full block plus one padding block: 16 bytes written
+     * while only 1 + 1 block was allocated before the fix. */
+    uint8_t plainText[] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
+    uint8_t cipherText[CIPHER_TEXT_LEN] = {0};
+    int cipherTextLen = CIPHER_TEXT_LEN;
+    uint8_t iv[DES_IV_LEN] = {0};
+    HcfIvParamsSpec ivSpec = {};
+    ivSpec.iv.data = iv;
+    ivSpec.iv.len = DES_IV_LEN;
+
+    HcfSymKey *key = nullptr;
+    HcfCipher *cipher = nullptr;
+
+    int ret = Generate3DesSymKey(&key);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = HcfCipherCreate("3DES192|CBC|PKCS7", &cipher);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = DesSplitEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), plainText,
+        sizeof(plainText), sizeof(plainText) - 1, cipherText, &cipherTextLen);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+    EXPECT_EQ(cipherTextLen, 16); /* 8-byte plaintext + 8-byte padding block */
+
+    ret = DesDoFinalDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText,
+        cipherTextLen, plainText, sizeof(plainText));
+    EXPECT_EQ(ret, 0);
+
+    HcfObjDestroy(key);
+    HcfObjDestroy(cipher);
+}
+
+HWTEST_F(Crypto3DesCipherTest, Crypto3DesCipherTestUpdateResidual002, TestSize.Level0)
+{
+    /* update(10) leaves residual 2; doFinal(6) flushes residual + data as one
+     * full block plus one padding block: 16 bytes written into 6 + 1 block. */
+    uint8_t plainText[] = {0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
+                           0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f};
+    uint8_t cipherText[CIPHER_TEXT_LEN] = {0};
+    int cipherTextLen = CIPHER_TEXT_LEN;
+
+    HcfSymKey *key = nullptr;
+    HcfCipher *cipher = nullptr;
+
+    int ret = Generate3DesSymKey(&key);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = HcfCipherCreate("3DES192|ECB|PKCS7", &cipher);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = DesSplitEncrypt(cipher, key, nullptr, plainText, sizeof(plainText),
+        sizeof(plainText) - 6, cipherText, &cipherTextLen);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+    EXPECT_EQ(cipherTextLen, 24); /* 16-byte plaintext + 8-byte padding block */
+
+    ret = DesDoFinalDecrypt(cipher, key, nullptr, cipherText, cipherTextLen, plainText,
+        sizeof(plainText));
+    EXPECT_EQ(ret, 0);
+
+    HcfObjDestroy(key);
+    HcfObjDestroy(cipher);
+}
+
+HWTEST_F(Crypto3DesCipherTest, CryptoDesCipherTestUpdateResidual001, TestSize.Level0)
+{
+    /* DES64: update(6) leaves residual 6; doFinal(7) crosses the block
+     * boundary: 16 bytes written into 7 + 1 block before the fix. */
+    uint8_t plainText[] = "this is test!";
+    uint8_t cipherText[CIPHER_TEXT_LEN] = {0};
+    int cipherTextLen = CIPHER_TEXT_LEN;
+    uint8_t iv[DES_IV_LEN] = {0};
+    HcfIvParamsSpec ivSpec = {};
+    ivSpec.iv.data = iv;
+    ivSpec.iv.len = DES_IV_LEN;
+
+    HcfSymKey *key = nullptr;
+    HcfCipher *cipher = nullptr;
+
+    int ret = GenerateDesSymKey(&key);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = HcfCipherCreate("DES64|CBC|PKCS5", &cipher);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+
+    ret = DesSplitEncrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), plainText,
+        PLAINTEXT_LEN, PLAINTEXT_LEN - 7, cipherText, &cipherTextLen);
+    EXPECT_EQ(ret, HCF_SUCCESS);
+    EXPECT_EQ(cipherTextLen, 16); /* 13-byte plaintext + 3-byte padding */
+
+    ret = DesDoFinalDecrypt(cipher, key, reinterpret_cast<HcfParamsSpec *>(&ivSpec), cipherText,
+        cipherTextLen, plainText, PLAINTEXT_LEN);
+    EXPECT_EQ(ret, 0);
+
+    HcfObjDestroy(key);
+    HcfObjDestroy(cipher);
+}
 }

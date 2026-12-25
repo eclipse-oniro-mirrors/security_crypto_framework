@@ -577,17 +577,23 @@ static void GenKeyPairAsyncWorkReturn(napi_env env, napi_status status, void *da
             return;
         }
         instance = napiKeyPair->ConvertToJsKeyPair(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiKeyPair,
-            [](napi_env env, void *data, void *hint) {
-                delete(static_cast<NapiKeyPair *>(data));
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiKeyPair obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiKeyPair obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js key pair failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js key pair failed!";
             delete napiKeyPair;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiKeyPair,
+                [](napi_env env, void *data, void *hint) {
+                    delete(static_cast<NapiKeyPair *>(data));
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiKeyPair obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiKeyPair obj!";
+                delete napiKeyPair;
+            }
         }
     }
 
@@ -645,17 +651,23 @@ static void ConvertKeyAsyncWorkReturn(napi_env env, napi_status status, void *da
             return;
         }
         instance = napiKeyPair->ConvertToJsKeyPair(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiKeyPair,
-            [](napi_env env, void *data, void *hint) {
-                delete(static_cast<NapiKeyPair *>(data));
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiKeyPair obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiKeyPair obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js key pair failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js key pair failed!";
             delete napiKeyPair;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiKeyPair,
+                [](napi_env env, void *data, void *hint) {
+                    delete(static_cast<NapiKeyPair *>(data));
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiKeyPair obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiKeyPair obj!";
+                delete napiKeyPair;
+            }
         }
     }
 
@@ -682,18 +694,25 @@ static void ConvertPemKeyAsyncWorkReturn(napi_env env, napi_status status, void 
             return;
         }
         instance = napiKeyPair->ConvertToJsKeyPair(env);
-
-        napi_status ret = napi_wrap(
-            env, instance, napiKeyPair,
-            [](napi_env env, void *data, void *hint) {
-                delete(static_cast<NapiKeyPair *>(data));
-            }, nullptr, nullptr);
-        if (ret != napi_ok) {
-            LOGE("failed to wrap napiKeyPair obj!");
-            ctx->errCode = HCF_INVALID_PARAMS;
-            ctx->errMsg = "failed to wrap napiKeyPair obj!";
+        if (instance == nullptr) {
+            LOGE("convert to js key pair failed!");
+            ctx->errCode = HCF_ERR_NAPI;
+            ctx->errMsg = "convert to js key pair failed!";
             ctx->returnKeyPair = nullptr;
             delete napiKeyPair;
+        } else {
+            napi_status ret = napi_wrap(
+                env, instance, napiKeyPair,
+                [](napi_env env, void *data, void *hint) {
+                    delete(static_cast<NapiKeyPair *>(data));
+                }, nullptr, nullptr);
+            if (ret != napi_ok) {
+                LOGE("failed to wrap napiKeyPair obj!");
+                ctx->errCode = HCF_INVALID_PARAMS;
+                ctx->errMsg = "failed to wrap napiKeyPair obj!";
+                ctx->returnKeyPair = nullptr;
+                delete napiKeyPair;
+            }
         }
     }
 
@@ -818,6 +837,11 @@ static bool GetHcfKeyPairInstance(napi_env env, HcfKeyPair *returnKeyPair, napi_
     }
 
     *instance = napiKeyPair->ConvertToJsKeyPair(env);
+    if (*instance == nullptr) {
+        LOGE("convert to js key pair failed");
+        delete napiKeyPair;
+        return false;
+    }
     napi_status ret = napi_wrap(
         env, *instance, napiKeyPair,
         [](napi_env env, void *data, void *hint) {

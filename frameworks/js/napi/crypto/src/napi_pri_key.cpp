@@ -96,13 +96,31 @@ static void FreeEncodeParamsSpec(HcfParamsSpec *paramsSpec)
 
 napi_value NapiPriKey::ConvertToJsPriKey(napi_env env)
 {
-    napi_value instance;
+    HcfPriKey *priKey = this->GetPriKey();
+    if (priKey == nullptr || priKey->base.getAlgorithm == nullptr || priKey->base.getFormat == nullptr) {
+        LOGE("priKey or getAlgorithm/getFormat function ptr is null!");
+        return nullptr;
+    }
+    napi_value instance = nullptr;
     napi_value constructor = nullptr;
-    napi_get_reference_value(env, classRef_, &constructor);
-    napi_new_instance(env, constructor, 0, nullptr, &instance);
+    napi_status status = napi_get_reference_value(env, classRef_, &constructor);
+    if (status != napi_ok || constructor == nullptr) {
+        LOGE("failed to get PriKey class constructor!");
+        return nullptr;
+    }
 
-    const char *algName = this->GetPriKey()->base.getAlgorithm(&(this->GetPriKey()->base));
-    const char *format = this->GetPriKey()->base.getFormat(&(this->GetPriKey()->base));
+    const char *algName = priKey->base.getAlgorithm(&(priKey->base));
+    const char *format = priKey->base.getFormat(&(priKey->base));
+    if (algName == nullptr || format == nullptr) {
+        LOGE("algName or format is null!");
+        return nullptr;
+    }
+
+    status = napi_new_instance(env, constructor, 0, nullptr, &instance);
+    if (status != napi_ok || instance == nullptr) {
+        LOGE("failed to new instance of PriKey!");
+        return nullptr;
+    }
 
     napi_value napiAlgName = nullptr;
     napi_create_string_utf8(env, algName, NAPI_AUTO_LENGTH, &napiAlgName);
@@ -618,6 +636,12 @@ napi_value NapiPriKey::JsGetPubKeySync(napi_env env, napi_callback_info info)
     }
 
     instance = napiPubKey->ConvertToJsPubKey(env);
+    if (instance == nullptr) {
+        HcfObjDestroy(napiPubKey->GetPubKey());
+        delete napiPubKey;
+        NAPI_LOG_THROW(env, HCF_ERR_NAPI, "convert to napi pub key failed!");
+        return nullptr;
+    }
     napi_status ret = napi_wrap(
         env, instance, napiPubKey,
         [](napi_env env, void *data, void *hint) {
