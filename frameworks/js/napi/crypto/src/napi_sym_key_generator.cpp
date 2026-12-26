@@ -109,7 +109,10 @@ static bool BuildContextForGenerateKey(napi_env env, napi_callback_info info, Sy
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[0], &context->callback);
@@ -158,7 +161,10 @@ static bool BuildContextForConvertKey(napi_env env, napi_callback_info info, Sym
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[index], &context->callback);
@@ -264,7 +270,7 @@ static napi_value NewConvertKeyAsyncWork(napi_env env, SymKeyGeneratorFwkCtx con
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "convertSymKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env,
         nullptr,
         resourceName,
@@ -278,8 +284,14 @@ static napi_value NewConvertKeyAsyncWork(napi_env env, SymKeyGeneratorFwkCtx con
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeSymKeyGeneratorFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeSymKeyGeneratorFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -292,7 +304,7 @@ static napi_value NewGenKeyAsyncWork(napi_env env, SymKeyGeneratorFwkCtx context
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generatorSymKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env,
         nullptr,
         resourceName,
@@ -306,8 +318,14 @@ static napi_value NewGenKeyAsyncWork(napi_env env, SymKeyGeneratorFwkCtx context
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeSymKeyGeneratorFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeSymKeyGeneratorFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -369,13 +387,7 @@ napi_value NapiSymKeyGenerator::JsGenerateSymKey(napi_env env, napi_callback_inf
         return nullptr;
     }
 
-    napi_value result = NewGenKeyAsyncWork(env, context);
-    if (result == nullptr) {
-        LOGE("NewGenKeyAsyncWork failed!");
-        FreeSymKeyGeneratorFwkCtx(env, context);
-        return nullptr;
-    }
-    return result;
+    return NewGenKeyAsyncWork(env, context);
 }
 
 napi_value NapiSymKeyGenerator::JsGenerateSymKeySync(napi_env env, napi_callback_info info)
@@ -425,13 +437,7 @@ napi_value NapiSymKeyGenerator::JsConvertKey(napi_env env, napi_callback_info in
         return nullptr;
     }
 
-    napi_value result = NewConvertKeyAsyncWork(env, context);
-    if (result == nullptr) {
-        LOGE("Get deviceauth async work failed!");
-        FreeSymKeyGeneratorFwkCtx(env, context);
-        return nullptr;
-    }
-    return result;
+    return NewConvertKeyAsyncWork(env, context);
 }
 
 napi_value NapiSymKeyGenerator::JsConvertKeySync(napi_env env, napi_callback_info info)

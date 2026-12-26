@@ -101,6 +101,28 @@ HcfResult GetBlobFromNapiValue(napi_env env, napi_value arg, HcfBlob *blob);
 
 HcfResult GetNapiUint8ArrayDataNoCopy(napi_env env, napi_value arg, HcfBlob *blob);
 
+template <typename T, typename FreeCtxFunc>
+napi_value HandleAsyncWorkFailure(napi_env env, T *ctx, FreeCtxFunc freeCtx, const char *errMsg)
+{
+    if (ctx->asyncType == ASYNC_PROMISE) {
+        napi_value promise = ctx->promise;
+        napi_deferred deferred = ctx->deferred;
+        napi_value businessError = GenerateBusinessError(env, HCF_ERR_NAPI, errMsg);
+        napi_status status = napi_reject_deferred(env, deferred, businessError);
+        if (status != napi_ok) {
+            LOGE("reject deferred failed! status: %{public}d", static_cast<int32_t>(status));
+        }
+        freeCtx(env, ctx);
+        return promise;
+    } else {
+        freeCtx(env, ctx);
+        // errMsg is a runtime variable, so NAPI_LOG_THROW cannot be used here.
+        LOGE("%{public}s", errMsg);
+        napi_throw(env, GenerateBusinessError(env, HCF_ERR_NAPI, errMsg));
+        return nullptr;
+    }
+}
+
 }  // namespace CryptoFramework
 }  // namespace OHOS
 #endif

@@ -100,7 +100,10 @@ static bool BuildAsyKeyCtx(napi_env env, napi_callback_info info, AsyKeyCtx *ctx
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -325,7 +328,7 @@ static napi_value NewGenKeyPairAsyncWork(napi_env env, AsyKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generateKeyPair", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             GenKeyPairAsyncWorkProcess(env, data);
@@ -337,8 +340,14 @@ static napi_value NewGenKeyPairAsyncWork(napi_env env, AsyKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -351,7 +360,7 @@ static napi_value NewPubKeyAsyncWork(napi_env env, AsyKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generatePubKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             PubKeyAsyncWorkProcess(env, data);
@@ -363,8 +372,14 @@ static napi_value NewPubKeyAsyncWork(napi_env env, AsyKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -377,7 +392,7 @@ static napi_value NewPriKeyAsyncWork(napi_env env, AsyKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generatePriKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             PriKeyAsyncWorkProcess(env, data);
@@ -389,8 +404,14 @@ static napi_value NewPriKeyAsyncWork(napi_env env, AsyKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeAsyKeyCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {

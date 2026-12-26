@@ -259,7 +259,10 @@ static bool BuildMacJsInitCtx(napi_env env, napi_callback_info info, MacCtx *con
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[PARAM1], &context->callback);
@@ -303,7 +306,10 @@ static bool BuildMacJsUpdateCtx(napi_env env, napi_callback_info info, MacCtx *c
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[PARAM1], &context->callback);
@@ -342,7 +348,10 @@ static bool BuildMacJsDoFinalCtx(napi_env env, napi_callback_info info, MacCtx *
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[PARAM0], &context->callback);
@@ -351,7 +360,7 @@ static bool BuildMacJsDoFinalCtx(napi_env env, napi_callback_info info, MacCtx *
 
 static napi_value NewMacJsInitAsyncWork(napi_env env, MacCtx *context)
 {
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, GetResourceName(env, "MacInit"),
         [](napi_env env, void *data) {
             MacInitExecute(env, data);
@@ -363,8 +372,14 @@ static napi_value NewMacJsInitAsyncWork(napi_env env, MacCtx *context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -374,7 +389,7 @@ static napi_value NewMacJsInitAsyncWork(napi_env env, MacCtx *context)
 
 static napi_value NewMacJsUpdateAsyncWork(napi_env env, MacCtx *context)
 {
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, GetResourceName(env, "MacUpdate"),
         [](napi_env env, void *data) {
             MacUpdateExecute(env, data);
@@ -386,8 +401,14 @@ static napi_value NewMacJsUpdateAsyncWork(napi_env env, MacCtx *context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -397,7 +418,7 @@ static napi_value NewMacJsUpdateAsyncWork(napi_env env, MacCtx *context)
 
 static napi_value NewMacJsDoFinalAsyncWork(napi_env env, MacCtx *context)
 {
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, GetResourceName(env, "MacDoFinal"),
         [](napi_env env, void *data) {
             MacDoFinalExecute(env, data);
@@ -409,8 +430,14 @@ static napi_value NewMacJsDoFinalAsyncWork(napi_env env, MacCtx *context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -810,7 +837,7 @@ static bool GetStringMacParams(napi_env env, napi_value argv, HcfMacParamsSpec *
 
 static bool SetparamsSpec(napi_env env, napi_value argv, HcfMacParamsSpec **paramsSpec)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv, &valueType);
     if (valueType == napi_string) {
         if (!GetStringMacParams(env, argv, paramsSpec)) {

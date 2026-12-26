@@ -178,7 +178,10 @@ static bool BuildGenerateRandomCtx(napi_env env, napi_callback_info info, RandCt
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[PARAM1], &context->callback);
@@ -187,7 +190,7 @@ static bool BuildGenerateRandomCtx(napi_env env, napi_callback_info info, RandCt
 
 static napi_value NewRandJsGenerateAsyncWork(napi_env env, RandCtx *context)
 {
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, GetResourceName(env, "GenerateRandom"),
         [](napi_env env, void *data) {
             GenerateRandomExecute(env, data);
@@ -199,8 +202,14 @@ static napi_value NewRandJsGenerateAsyncWork(napi_env env, RandCtx *context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCryptoFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {

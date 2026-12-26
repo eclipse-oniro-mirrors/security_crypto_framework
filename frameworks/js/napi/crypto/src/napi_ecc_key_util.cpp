@@ -127,7 +127,7 @@ static napi_value ConvertEccCommonParamFieldFpToNapiValue(napi_env env, HcfEccCo
 
 static bool IsNapiNull(napi_env env, napi_value value)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, value, &valueType);
     return (valueType == napi_null);
 }

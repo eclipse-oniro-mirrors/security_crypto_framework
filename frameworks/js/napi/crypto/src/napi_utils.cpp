@@ -1987,7 +1987,7 @@ napi_value ConvertBigIntToNapiValue(napi_env env, HcfBigInteger *blob)
 
 bool GetStringFromJSParams(napi_env env, napi_value arg, string &returnStr)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType != napi_string) {
         LOGE("wrong argument type. expect string type.");
@@ -2010,7 +2010,7 @@ bool GetStringFromJSParams(napi_env env, napi_value arg, string &returnStr)
 
 bool GetInt32FromJSParams(napi_env env, napi_value arg, int32_t &returnInt)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType != napi_number) {
         LOGE("wrong argument type. expect int type. [Type]: %{public}d", valueType);
@@ -2026,7 +2026,7 @@ bool GetInt32FromJSParams(napi_env env, napi_value arg, int32_t &returnInt)
 
 bool GetUint32FromJSParams(napi_env env, napi_value arg, uint32_t &returnInt)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType != napi_number) {
         LOGE("wrong argument type. expect int type. [Type]: %{public}d", valueType);
@@ -2042,7 +2042,7 @@ bool GetUint32FromJSParams(napi_env env, napi_value arg, uint32_t &returnInt)
 
 bool GetUint64FromJSParams(napi_env env, napi_value arg, uint64_t &returnInt)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType != napi_number) {
         LOGE("wrong argument type. expect int type. [Type]: %{public}d", valueType);

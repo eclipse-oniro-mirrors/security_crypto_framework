@@ -88,6 +88,7 @@ struct VerifyDoFinalCtx {
 struct VerifyRecoverCtx {
     napi_env env = nullptr;
 
+    AsyncType asyncType = ASYNC_PROMISE;
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
     napi_async_work asyncWork = nullptr;
@@ -279,7 +280,10 @@ static bool BuildVerifyJsInitCtx(napi_env env, napi_callback_info info, VerifyIn
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -323,7 +327,10 @@ static bool BuildVerifyJsUpdateCtx(napi_env env, napi_callback_info info, Verify
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -333,7 +340,7 @@ static bool BuildVerifyJsUpdateCtx(napi_env env, napi_callback_info info, Verify
 static bool GetDataBlobAndSignatureFromInput(napi_env env, napi_value dataValue, napi_value signatureDataValue,
     HcfBlob **returnData, HcfBlob **returnSignatureData)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, dataValue, &valueType);
     HcfBlob *data = nullptr;
     if (valueType != napi_null) {
@@ -367,7 +374,7 @@ static HcfResult GetDataAndSignatureFromInput(napi_env env, napi_value dataValue
         return ret;
     }
 
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, dataValue, &valueType);
     if (valueType == napi_null) {  // allow dataValue is empty
         returnData->data = nullptr;
@@ -423,7 +430,10 @@ static bool BuildVerifyJsDoFinalCtx(napi_env env, napi_callback_info info, Verif
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -631,7 +641,7 @@ static napi_value NewVerifyJsInitAsyncWork(napi_env env, VerifyInitCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "init", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             VerifyJsInitAsyncWorkProcess(env, data);
@@ -643,8 +653,14 @@ static napi_value NewVerifyJsInitAsyncWork(napi_env env, VerifyInitCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyInitCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyInitCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -657,7 +673,7 @@ static napi_value NewVerifyJsUpdateAsyncWork(napi_env env, VerifyUpdateCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "update", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             VerifyJsUpdateAsyncWorkProcess(env, data);
@@ -669,8 +685,14 @@ static napi_value NewVerifyJsUpdateAsyncWork(napi_env env, VerifyUpdateCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyUpdateCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyUpdateCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -683,7 +705,7 @@ static napi_value NewVerifyJsDoFinalAsyncWork(napi_env env, VerifyDoFinalCtx *ct
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "verify", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             VerifyJsDoFinalAsyncWorkProcess(env, data);
@@ -695,8 +717,14 @@ static napi_value NewVerifyJsDoFinalAsyncWork(napi_env env, VerifyDoFinalCtx *ct
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyDoFinalCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyDoFinalCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -709,7 +737,7 @@ static napi_value NewVerifyJsRecoverAsyncWork(napi_env env, VerifyRecoverCtx *ct
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "verify", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             VerifyJsRecoverAsyncWorkProcess(env, data);
@@ -721,8 +749,14 @@ static napi_value NewVerifyJsRecoverAsyncWork(napi_env env, VerifyRecoverCtx *ct
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyRecoverCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeVerifyRecoverCtx, "queue async work failed!");
+    }
     return ctx->promise;
 }
 
@@ -915,6 +949,7 @@ HcfResult BuildVerifyJsRecoverCtx(napi_env env, napi_callback_info info, VerifyR
     size_t argc = PARAMS_NUM_ONE;
     napi_value argv[PARAMS_NUM_ONE] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
+    ctx->asyncType = ASYNC_PROMISE;
     if (argc != expectedArgc) {
         LOGE("wrong argument num. require %{public}zu arguments. [Argc]: %{public}zu!", expectedArgc, argc);
         return HCF_INVALID_PARAMS;
@@ -949,7 +984,10 @@ HcfResult BuildVerifyJsRecoverCtx(napi_env env, napi_callback_info info, VerifyR
         return HCF_ERR_NAPI;
     }
 
-    napi_create_promise(env, &ctx->deferred, &ctx->promise);
+    if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+        LOGE("create promise failed!");
+        return HCF_ERR_NAPI;
+    }
     return HCF_SUCCESS;
 }
 
@@ -1148,7 +1186,7 @@ static HcfResult SetVerifyMlDsaContext(napi_env env, napi_value *argv, HcfVerify
 
 static HcfResult SetVerifyMlDsaBool(napi_env env, napi_value *argv, SignSpecItem item, HcfVerify *verify)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[1], &valueType);
     if (valueType != napi_boolean) {
         LOGE("valueType is not boolean.");

@@ -231,7 +231,10 @@ static bool BuildSignJsInitCtx(napi_env env, napi_callback_info info, SignInitCt
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -275,7 +278,10 @@ static bool BuildSignJsUpdateCtx(napi_env env, napi_callback_info info, SignUpda
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -304,7 +310,7 @@ static bool BuildSignJsDoFinalCtx(napi_env env, napi_callback_info info, SignDoF
     }
 
     size_t index = 0;
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[index], &valueType);
     HcfBlob *data = nullptr;
     if (valueType != napi_null) {
@@ -324,7 +330,10 @@ static bool BuildSignJsDoFinalCtx(napi_env env, napi_callback_info info, SignDoF
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -494,7 +503,7 @@ static napi_value NewSignJsInitAsyncWork(napi_env env, SignInitCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "init", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             SignJsInitAsyncWorkProcess(env, data);
@@ -506,8 +515,14 @@ static napi_value NewSignJsInitAsyncWork(napi_env env, SignInitCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignInitCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignInitCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -520,7 +535,7 @@ static napi_value NewSignJsUpdateAsyncWork(napi_env env, SignUpdateCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "update", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             SignJsUpdateAsyncWorkProcess(env, data);
@@ -532,8 +547,14 @@ static napi_value NewSignJsUpdateAsyncWork(napi_env env, SignUpdateCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignUpdateCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignUpdateCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -546,7 +567,7 @@ static napi_value NewSignJsDoFinalAsyncWork(napi_env env, SignDoFinalCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "sign", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             SignJsDoFinalAsyncWorkProcess(env, data);
@@ -558,8 +579,14 @@ static napi_value NewSignJsDoFinalAsyncWork(napi_env env, SignDoFinalCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignDoFinalCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeSignDoFinalCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -725,7 +752,7 @@ napi_value NapiSign::JsSignSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[PARAM0], &valueType);
     HcfBlob *data = nullptr;
     HcfBlob blob = { 0 };
@@ -885,7 +912,7 @@ static HcfResult SetSignMlDsaContext(napi_env env, napi_value *argv, HcfSign *si
 
 static HcfResult SetSignMlDsaBool(napi_env env, napi_value *argv, SignSpecItem item, HcfSign *sign)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[1], &valueType);
     if (valueType != napi_boolean) {
         LOGE("valueType is not boolean.");
