@@ -96,6 +96,7 @@ static void FreeCipherInner(MbedtlsAesCipherSpiImpl *impl)
     }
     impl->dataLen = 0;
     impl->dataCap = 0;
+    impl->initFlag = CIPHER_UNINIT;
 }
 
 #define MAX_CIPHER_DATA_LEN (1024 * 1024)
