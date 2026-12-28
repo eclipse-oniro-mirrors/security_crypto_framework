@@ -315,11 +315,23 @@ static HcfResult PackEccPriKey(mbedtls_ecp_keypair *ecKey, int32_t keyBits, HcfP
     return HCF_SUCCESS;
 }
 
+static void FreeMbedtlsEccKey(mbedtls_ecp_keypair *ecKey)
+{
+    if (ecKey == NULL) {
+        return;
+    }
+    mbedtls_ecp_keypair_free(ecKey);
+    HcfFree(ecKey);
+}
+
 static HcfResult PackEccKeyPair(mbedtls_ecp_keypair *pubEcKey, mbedtls_ecp_keypair *priEcKey, int32_t keyBits,
     HcfKeyPair **returnObj)
 {
     MbedtlsEccKeyPair *returnKeyPair = (MbedtlsEccKeyPair *)HcfMalloc(sizeof(MbedtlsEccKeyPair), 0);
     if (returnKeyPair == NULL) {
+        LOGE("Failed to allocate returnKeyPair memory!");
+        FreeMbedtlsEccKey(pubEcKey);
+        FreeMbedtlsEccKey(priEcKey);
         return HCF_ERR_MALLOC;
     }
     returnKeyPair->base.base.getClass = GetEccKeyPairClass;
@@ -328,12 +340,8 @@ static HcfResult PackEccKeyPair(mbedtls_ecp_keypair *pubEcKey, mbedtls_ecp_keypa
     if (ret != HCF_SUCCESS) {
         LOGE("PackEccPubKey failed.");
         HcfFree(returnKeyPair);
-        mbedtls_ecp_keypair_free(pubEcKey);
-        HcfFree(pubEcKey);
-        if (priEcKey != NULL) {
-            mbedtls_ecp_keypair_free(priEcKey);
-            HcfFree(priEcKey);
-        }
+        FreeMbedtlsEccKey(pubEcKey);
+        FreeMbedtlsEccKey(priEcKey);
         return ret;
     }
     if (priEcKey != NULL) {
@@ -341,8 +349,7 @@ static HcfResult PackEccKeyPair(mbedtls_ecp_keypair *pubEcKey, mbedtls_ecp_keypa
         if (ret != HCF_SUCCESS) {
             LOGE("PackEccPriKey failed.");
             DestroyEccKeyPair((HcfObjectBase *)returnKeyPair);
-            mbedtls_ecp_keypair_free(priEcKey);
-            HcfFree(priEcKey);
+            FreeMbedtlsEccKey(priEcKey);
             return ret;
         }
     }
