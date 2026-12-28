@@ -887,7 +887,7 @@ namespace OHOS {
                 LOGD("[Verify] FFiOHOSVerifyRecover start");
                 auto verify = FFIData::GetData<VerifyImpl>(id);
                 if (verify == nullptr) {
-                    LOGE("[Verify] FFiOHOSVerifyVerify failed to get verify obj.");
+                    LOGE("[Verify] FFiOHOSVerifyRecover failed to get verify obj.");
                     return HCF_INVALID_PARAMS;
                 }
                 LOGD("[Verify] FFiOHOSVerifyRecover success");
@@ -1365,6 +1365,11 @@ namespace OHOS {
                     *errCode = HCF_INVALID_PARAMS;
                     return ret;
                 }
+                if (priKey->getEncodedDer == nullptr) {
+                    LOGE("[PriKey] getEncodedDer is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = priKey->getEncodedDer(priKey, format, &ret);
                 LOGD("[PriKey] FFiOHOSPriKeyGetEncodedDer end");
                 return ret;
@@ -1387,6 +1392,11 @@ namespace OHOS {
                     return ret;
                 }
                 HcfParamsSpec *paramsSpec = nullptr;
+                if (priKey->getEncodedPem == nullptr) {
+                    LOGE("[PriKey] getEncodedPem is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = priKey->getEncodedPem(priKey, paramsSpec, format, &ret);
                 LOGD("[PriKey] FFiOHOSPriKeyGetEncodedPem end");
                 return ret;
@@ -1404,6 +1414,10 @@ namespace OHOS {
                 if (priKey == nullptr) {
                     LOGE("[PriKey] FFiOHOSPriKeyClearMem failed to get private key obj!");
                     return HCF_INVALID_PARAMS;
+                }
+                if (priKey->clearMem == nullptr) {
+                    LOGE("[PriKey] clearMem is not supported.");
+                    return HCF_NOT_SUPPORT;
                 }
                 priKey->clearMem(priKey);
                 LOGD("[PriKey] FFiOHOSPriKeyClearMem end");
@@ -1427,6 +1441,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (priKey->getAsyKeySpecInt == nullptr) {
+                    LOGE("[PriKey] getAsyKeySpecInt is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = priKey->getAsyKeySpecInt(priKey, item, &ret);
                 LOGD("[PriKey] FFiOHOSPriKeyGetAsyKeySpec end");
                 return ret;
@@ -1449,6 +1468,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (priKey->getAsyKeySpecString == nullptr) {
+                    LOGE("[PriKey] getAsyKeySpecString is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = priKey->getAsyKeySpecString(priKey, item, &ret);
                 LOGD("[PriKey] FFiOHOSPriKeyGetAsyKeySpec end");
                 return ret;
@@ -1471,6 +1495,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (priKey->getAsyKeySpecBigInteger == nullptr) {
+                    LOGE("[PriKey] getAsyKeySpecBigInteger is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = priKey->getAsyKeySpecBigInteger(priKey, item, &ret);
                 LOGD("[PriKey] FFiOHOSPriKeyGetAsyKeySpec end");
                 return ret;
@@ -1528,6 +1557,11 @@ namespace OHOS {
                     *errCode = HCF_INVALID_PARAMS;
                     return ret;
                 }
+                if (pubKey->getEncodedDer == nullptr) {
+                    LOGE("[PubKey] getEncodedDer is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = pubKey->getEncodedDer(pubKey, format, &ret);
                 LOGD("[PubKey] FFiOHOSPubKeyGetEncodedDer end");
                 return ret;
@@ -1547,6 +1581,11 @@ namespace OHOS {
                 if (pubKey == nullptr) {
                     LOGE("[PubKey] FFiOHOSPubKeyGetEncodedPem failed to get public key obj!");
                     *errCode = HCF_INVALID_PARAMS;
+                    return ret;
+                }
+                if (pubKey->base.getEncodedPem == nullptr) {
+                    LOGE("[PubKey] getEncodedPem is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
                     return ret;
                 }
                 *errCode = pubKey->base.getEncodedPem(&pubKey->base, format, &ret);
@@ -1571,6 +1610,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (pubKey->getAsyKeySpecInt == nullptr) {
+                    LOGE("[PubKey] getAsyKeySpecInt is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = pubKey->getAsyKeySpecInt(pubKey, item, &ret);
                 LOGD("[PubKey] FFiOHOSPubKeyGetAsyKeySpec end");
                 return ret;
@@ -1593,6 +1637,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (pubKey->getAsyKeySpecString == nullptr) {
+                    LOGE("[PubKey] getAsyKeySpecString is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = pubKey->getAsyKeySpecString(pubKey, item, &ret);
                 LOGD("[PubKey] FFiOHOSPubKeyGetAsyKeySpec end");
                 return ret;
@@ -1615,6 +1664,11 @@ namespace OHOS {
                     return ret;
                 }
                 AsyKeySpecItem item = AsyKeySpecItem(itemType);
+                if (pubKey->getAsyKeySpecBigInteger == nullptr) {
+                    LOGE("[PubKey] getAsyKeySpecBigInteger is not supported.");
+                    *errCode = HCF_NOT_SUPPORT;
+                    return ret;
+                }
                 *errCode = pubKey->getAsyKeySpecBigInteger(pubKey, item, &ret);
                 LOGD("[PubKey] FFiOHOSPubKeyGetAsyKeySpec end");
                 return ret;
@@ -1644,6 +1698,19 @@ namespace OHOS {
                 }
                 HcfPubKey *key = instance->GetPubKey();
                 LOGD("[PubKey] FfiOHOSPubKeyGetRawPointer success");
+                return key;
+            }
+
+            void *FfiOHOSPriKeyGetRawPointer(int64_t id)
+            {
+                LOGD("[PriKey] FfiOHOSPriKeyGetRawPointer start");
+                auto instance = FFIData::GetData<PriKeyImpl>(id);
+                if (!instance) {
+                    LOGE("[PriKey] instance not exist.");
+                    return nullptr;
+                }
+                HcfPriKey *key = instance->GetPriKey();
+                LOGD("[PriKey] FfiOHOSPriKeyGetRawPointer success");
                 return key;
             }
 
