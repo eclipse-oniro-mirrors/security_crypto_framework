@@ -243,7 +243,7 @@ static HcfResult BuildCipherParamsSpec(JSIValue paramsVal, HcfParamsSpec **param
     if (!JSI::ValueIsObject(paramsVal)) {
         return HCF_SUCCESS;
     }
-    char *algName = JSI::ValueToString(JSI::GetNamedProperty(paramsVal, "algName"));
+    char *algName = JSI::GetStringProperty(paramsVal, "algName");
     if (algName == nullptr) {
         LOGE("BuildCipherParamsSpec algName is null!");
         return HCF_INVALID_PARAMS;
@@ -335,6 +335,7 @@ static HcfResult DoCipherUpdateCore(JSIValue thisVal, JSIValue dataArg, HcfBlob 
     JSIValue inValue = JSI::GetNamedProperty(dataArg, "data");
     HcfBlob inBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToDatablob(inValue, &inBlob);
+    JSI::ReleaseValue(inValue);
     if (errCode != HCF_SUCCESS) {
         LOGE("DoCipherUpdateCore parse input blob failed, ret %d!", errCode);
         return errCode;

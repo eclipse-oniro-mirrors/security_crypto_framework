@@ -86,6 +86,7 @@ JSIValue CryptoFrameworkLiteModule::Update(const JSIValue thisVal, const JSIValu
     JSIValue inVlaue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob inBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToBlob(inVlaue, &inBlob);
+    JSI::ReleaseValue(inVlaue);
     if (errCode != HCF_SUCCESS) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
@@ -114,6 +115,7 @@ JSIValue CryptoFrameworkLiteModule::UpdateSync(const JSIValue thisVal, const JSI
     JSIValue inVlaue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob inBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToBlob(inVlaue, &inBlob);
+    JSI::ReleaseValue(inVlaue);
     if (errCode != HCF_SUCCESS) {
         return ThrowErrorCodeResult(errCode);
     }

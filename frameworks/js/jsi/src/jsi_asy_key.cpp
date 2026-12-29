@@ -205,6 +205,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertKeySync(const JSIValue thisVal, const
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob pubKeyBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToDatablob(inValue, &pubKeyBlob);
+    JSI::ReleaseValue(inValue);
     if (errCode != HCF_SUCCESS) {
         LOGE("ConvertKeySync pubKeyBlob is null!");
         return ThrowErrorCodeResult(errCode);
@@ -248,6 +249,7 @@ static bool ConvertKeyParseParams(const JSIValue thisVal, const JSIValue *args,
     }
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfResult errCode = ParseUint8ArrayToDatablob(inValue, pubKeyBlob);
+    JSI::ReleaseValue(inValue);
     if (errCode != HCF_SUCCESS) {
         LOGE("ConvertKey pubKeyBlob is null!");
         CallbackErrorCodeOrDataResult(thisVal, callback, errCode, JSI::CreateNull());

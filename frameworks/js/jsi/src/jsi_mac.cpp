@@ -29,7 +29,7 @@ namespace ACELite {
 
 static HcfResult BuildHmacParamsSpecFromObject(JSIValue specObj, HcfMacParamsSpec **paramsSpec)
 {
-    char *algName = JSI::ValueToString(JSI::GetNamedProperty(specObj, "algName"));
+    char *algName = JSI::GetStringProperty(specObj, "algName");
     if (algName == nullptr) {
         LOGE("BuildHmacParamsSpecFromObject algName is null!");
         return HCF_INVALID_PARAMS;
@@ -39,7 +39,7 @@ static HcfResult BuildHmacParamsSpecFromObject(JSIValue specObj, HcfMacParamsSpe
         JSI::ReleaseString(algName);
         return HCF_NOT_SUPPORT;
     }
-    char *mdName = JSI::ValueToString(JSI::GetNamedProperty(specObj, "mdName"));
+    char *mdName = JSI::GetStringProperty(specObj, "mdName");
     if (mdName == nullptr) {
         LOGE("BuildHmacParamsSpecFromObject mdName is null!");
         JSI::ReleaseString(algName);
@@ -235,6 +235,7 @@ JSIValue CryptoFrameworkLiteModule::MacUpdate(const JSIValue thisVal, const JSIV
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob inBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToDatablob(inValue, &inBlob);
+    JSI::ReleaseValue(inValue);
     if (errCode != HCF_SUCCESS) {
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], HCF_INVALID_PARAMS, JSI::CreateNull());
         return JSI::CreateUndefined();
@@ -263,6 +264,7 @@ JSIValue CryptoFrameworkLiteModule::MacUpdateSync(const JSIValue thisVal, const 
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob inBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToDatablob(inValue, &inBlob);
+    JSI::ReleaseValue(inValue);
     if (errCode != HCF_SUCCESS) {
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(errCode), "MacUpdateSync inBlob is null!");
     }

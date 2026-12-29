@@ -164,6 +164,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertSymKey(const JSIValue thisVal, const 
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfSymKey *key = nullptr;
     HcfResult ret = DoConvertSymKeyCore(thisVal, inValue, &key);
+    JSI::ReleaseValue(inValue);
     if (ret != HCF_SUCCESS) {
         LOGE("ConvertSymKey err %d!", ret);
         CallbackErrorCodeOrDataResult(thisVal, args[ARRAY_INDEX_ONE], ret, JSI::CreateNull());
@@ -182,6 +183,7 @@ JSIValue CryptoFrameworkLiteModule::ConvertSymKeySync(const JSIValue thisVal, co
     JSIValue inValue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfSymKey *key = nullptr;
     HcfResult ret = DoConvertSymKeyCore(thisVal, inValue, &key);
+    JSI::ReleaseValue(inValue);
     if (ret != HCF_SUCCESS) {
         LOGE("ConvertSymKeySync err %d!", ret);
         return JSI::CreateErrorWithCode(GetJsiErrValueByErrCode(ret), "ConvertSymKeySync err!");
