@@ -95,7 +95,7 @@ static bool GetSm2CipherTextSpecFromNapiValue(napi_env env, napi_value arg, Sm2C
 
 static bool DealMode(napi_env env, napi_value arg, std::string &returnStr)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType == napi_null || valueType == napi_undefined) {
         return true;

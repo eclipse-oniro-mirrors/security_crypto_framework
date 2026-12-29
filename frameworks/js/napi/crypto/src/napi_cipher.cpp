@@ -153,6 +153,20 @@ static bool CreateCipherRef(napi_env env, napi_value thisVar, napi_value key, Ci
     return true;
 }
 
+static bool GetParamsSpecFromArg(napi_env env, napi_value arg, CipherFwkCtx context)
+{
+    napi_valuetype valueType = napi_undefined;
+    napi_typeof(env, arg, &valueType);
+    if (valueType == napi_null) {
+        return true;
+    }
+    if (!GetParamsSpecFromNapiValue(env, arg, context->opMode, &context->paramsSpec)) {
+        LOGE("Failed to parse cipher parameters spec from napi value.");
+        return false;
+    }
+    return true;
+}
+
 static bool BuildContextForInit(napi_env env, napi_callback_info info, CipherFwkCtx context)
 {
     napi_value thisVar = nullptr;
@@ -191,13 +205,8 @@ static bool BuildContextForInit(napi_env env, napi_callback_info info, CipherFwk
     context->key = napiKey->GetHcfKey();
 
     // get paramsSpec, unwrap from JS
-    napi_valuetype valueType;
-    napi_typeof(env, argv[index], &valueType);
-    if (valueType != napi_null) {
-        if (!GetParamsSpecFromNapiValue(env, argv[index], context->opMode, &context->paramsSpec)) {
-            LOGE("Failed to parse cipher parameters spec from napi value.");
-            return false;
-        }
+    if (!GetParamsSpecFromArg(env, argv[index], context)) {
+        return false;
     }
     index++;
 
@@ -206,7 +215,10 @@ static bool BuildContextForInit(napi_env env, napi_callback_info info, CipherFwk
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[index], &context->callback);
@@ -250,7 +262,10 @@ static bool BuildContextForUpdate(napi_env env, napi_callback_info info, CipherF
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[1], &context->callback);
@@ -279,7 +294,7 @@ static bool BuildContextForFinal(napi_env env, napi_callback_info info, CipherFw
     context->cipher = napiCipher->GetCipher();
 
     // get input, type is blob
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[0], &valueType);
     if (valueType != napi_null) {
         if (GetNapiUint8ArrayDataNoCopy(env, argv[0], &context->input) != HCF_SUCCESS) {
@@ -298,7 +313,10 @@ static bool BuildContextForFinal(napi_env env, napi_callback_info info, CipherFw
     }
 
     if (context->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &context->deferred, &context->promise);
+        if (napi_create_promise(env, &context->deferred, &context->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[1], &context->callback);
@@ -452,7 +470,7 @@ static napi_value NewAsyncInit(napi_env env, CipherFwkCtx context)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "init", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             AsyncInitProcess(env, data);
@@ -464,8 +482,14 @@ static napi_value NewAsyncInit(napi_env env, CipherFwkCtx context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -478,7 +502,7 @@ static napi_value NewAsyncUpdate(napi_env env, CipherFwkCtx context)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "update", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             AsyncUpdateProcess(env, data);
@@ -490,8 +514,14 @@ static napi_value NewAsyncUpdate(napi_env env, CipherFwkCtx context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -504,7 +534,7 @@ static napi_value NewAsyncDoFinal(napi_env env, CipherFwkCtx context)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "doFinal", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             AsyncDoFinalProcess(env, data);
@@ -516,8 +546,14 @@ static napi_value NewAsyncDoFinal(napi_env env, CipherFwkCtx context)
         },
         static_cast<void *>(context),
         &context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, context->asyncWork);
+    ret = napi_queue_async_work(env, context->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, context, FreeCipherFwkCtx, "queue async work failed!");
+    }
     if (context->asyncType == ASYNC_PROMISE) {
         return context->promise;
     } else {
@@ -584,7 +620,7 @@ static napi_value SyncInit(napi_env env, napi_value thisVar, napi_value argv[])
     HcfKey *key = napiKey->GetHcfKey();
     // get paramsSpec, unwrap from JS
     HcfParamsSpec *paramsSpec = nullptr;
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, argv[index], &valueType);
     if (valueType != napi_null) {
         if (!GetParamsSpecFromNapiValue(env, argv[index], opMode, &paramsSpec)) {
@@ -710,7 +746,7 @@ napi_value NapiCipher::JsCipherDoFinalSync(napi_env env, napi_callback_info info
     }
     cipher = napiCipher->GetCipher();
     // get input, type is blob
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     HcfBlob *input = nullptr;
     HcfBlob blob = { 0 };
     napi_typeof(env, argv[PARAM0], &valueType);

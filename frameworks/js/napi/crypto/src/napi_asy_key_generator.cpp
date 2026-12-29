@@ -69,6 +69,7 @@ struct ConvertKeyCtx {
 struct ConvertPemKeyCtx {
     napi_env env = nullptr;
 
+    AsyncType asyncType = ASYNC_PROMISE;
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
     napi_async_work asyncWork = nullptr;
@@ -226,7 +227,10 @@ static bool BuildGenKeyPairCtx(napi_env env, napi_callback_info info, GenKeyPair
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -236,7 +240,7 @@ static bool BuildGenKeyPairCtx(napi_env env, napi_callback_info info, GenKeyPair
 static bool GetPkAndSkBlobFromNapiValueIfInput(napi_env env, napi_value pkValue, napi_value skValue,
     HcfBlob **returnPubKey, HcfBlob **returnPriKey)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, pkValue, &valueType);
     HcfBlob *pubKey = nullptr;
     if (valueType != napi_null) {
@@ -268,7 +272,7 @@ static bool GetPkAndSkBlobFromNapiValueIfInput(napi_env env, napi_value pkValue,
 
 static HcfBlob *GetBlobFromStringJSParams(napi_env env, napi_value arg, bool allowEmpty)
 {
-    napi_valuetype valueType;
+    napi_valuetype valueType = napi_undefined;
     napi_typeof(env, arg, &valueType);
     if (valueType != napi_string) {
         LOGE("wrong argument type. expect string type. [Type]: %{public}d", valueType);
@@ -353,8 +357,8 @@ static bool GetDecodingParamsSpec(napi_env env, napi_value arg, HcfParamsSpec **
 static bool GetPkAndSkStringFromNapiValueIfInput(napi_env env, napi_value pkValue, napi_value skValue,
     HcfBlob **returnPubKey, HcfBlob **returnPriKey)
 {
-    napi_valuetype valueTypePk;
-    napi_valuetype valueTypeSk;
+    napi_valuetype valueTypePk = napi_undefined;
+    napi_valuetype valueTypeSk = napi_undefined;
     napi_typeof(env, pkValue, &valueTypePk);
     napi_typeof(env, skValue, &valueTypeSk);
     if (valueTypePk == napi_null && valueTypeSk == napi_null) {
@@ -423,7 +427,10 @@ static bool BuildConvertKeyCtx(napi_env env, napi_callback_info info, ConvertKey
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -462,6 +469,7 @@ static bool BuildConvertPemKeyCtx(napi_env env, napi_callback_info info, Convert
 {
     napi_value thisVar = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
+    ctx->asyncType = ASYNC_PROMISE;
     NapiAsyKeyGenerator *napiGenerator = nullptr;
     napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&napiGenerator));
     if (status != napi_ok || napiGenerator == nullptr) {
@@ -483,7 +491,10 @@ static bool BuildConvertPemKeyCtx(napi_env env, napi_callback_info info, Convert
         LOGE("create generator ref failed when convert pem asym key!");
         return false;
     }
-    napi_create_promise(env, &ctx->deferred, &ctx->promise);
+    if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+        LOGE("create promise failed!");
+        return false;
+    }
     return true;
 }
 
@@ -725,7 +736,7 @@ static napi_value NewGenKeyPairAsyncWork(napi_env env, GenKeyPairCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generatorKeyPair", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             GenKeyPairAsyncWorkProcess(env, data);
@@ -737,8 +748,14 @@ static napi_value NewGenKeyPairAsyncWork(napi_env env, GenKeyPairCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeGenKeyPairCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeGenKeyPairCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -751,7 +768,7 @@ static napi_value NewConvertKeyAsyncWork(napi_env env, ConvertKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "convertKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             ConvertKeyAsyncWorkProcess(env, data);
@@ -763,8 +780,14 @@ static napi_value NewConvertKeyAsyncWork(napi_env env, ConvertKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeConvertKeyCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeConvertKeyCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {
@@ -776,7 +799,7 @@ static napi_value NewConvertPemKeyAsyncWork(napi_env env, ConvertPemKeyCtx *ctx)
 {
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "convertPemKey", NAPI_AUTO_LENGTH, &resourceName);
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             ConvertPemKeyAsyncWorkProcess(env, data);
@@ -788,8 +811,14 @@ static napi_value NewConvertPemKeyAsyncWork(napi_env env, ConvertPemKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeConvertPemKeyCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeConvertPemKeyCtx, "queue async work failed!");
+    }
     return ctx->promise;
 }
 

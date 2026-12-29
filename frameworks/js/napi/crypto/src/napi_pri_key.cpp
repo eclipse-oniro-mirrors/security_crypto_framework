@@ -45,6 +45,7 @@ napi_value NapiPriKey::PriKeyConstructor(napi_env env, napi_callback_info info)
 
 struct PriKeyCtx {
     napi_env env = nullptr;
+    AsyncType asyncType = ASYNC_PROMISE;
     napi_ref priKeyRef = nullptr;
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
@@ -404,6 +405,7 @@ static HcfResult BuildPriKeyJsGetPubKeyCtx(napi_env env, napi_callback_info info
     napi_value thisVar = nullptr;
     NapiPriKey *napiPriKey = nullptr;
     napi_get_cb_info(env, info, nullptr, nullptr, &thisVar, nullptr);
+    context->asyncType = ASYNC_PROMISE;
 
     napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&napiPriKey));
     if (status != napi_ok || napiPriKey == nullptr) {
@@ -485,6 +487,7 @@ static HcfResult BuildPriKeyJsGetKeyDataCtx(napi_env env, napi_callback_info inf
     napi_value thisVar = nullptr;
     NapiPriKey *napiPriKey = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
+    context->asyncType = ASYNC_PROMISE;
     if (argc != expectedArgc) {
         LOGE("wrong argument num.");
         return HCF_INVALID_PARAMS;
@@ -548,7 +551,7 @@ static napi_value NewPriKeyJsGetKeyDataAsyncWork(napi_env env, PriKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "getKeyData", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             PriKeyJsGetKeyDataAsyncWorkProcess(env, data);
@@ -559,7 +562,13 @@ static napi_value NewPriKeyJsGetKeyDataAsyncWork(napi_env env, PriKeyCtx *ctx)
             return;
         },
         static_cast<void *>(ctx), &ctx->asyncWork);
-    napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePriKeyCtx, "create async work failed!");
+    }
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePriKeyCtx, "queue async work failed!");
+    }
     return ctx->promise;
 }
 
@@ -568,7 +577,7 @@ static napi_value NewPriKeyJsGetPubKeyAsyncWork(napi_env env, PriKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "getPubKey", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             PriKeyJsGetPubKeyAsyncWorkProcess(env, data);
@@ -580,7 +589,13 @@ static napi_value NewPriKeyJsGetPubKeyAsyncWork(napi_env env, PriKeyCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
-    napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePriKeyCtx, "create async work failed!");
+    }
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePriKeyCtx, "queue async work failed!");
+    }
     return ctx->promise;
 }
 

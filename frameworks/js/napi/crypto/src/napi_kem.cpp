@@ -155,7 +155,10 @@ static HcfResult SetupKemAsyncCtx(napi_env env, napi_value thisVar, napi_value k
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return HCF_ERR_NAPI;
+        }
         return HCF_SUCCESS;
     }
     if (!GetCallbackFromJSParams(env, callbackArg, &ctx->callback)) {
@@ -291,11 +294,17 @@ static void KemAsyncWorkReturn(napi_env env, napi_status status, void *data)
 
 static napi_value NewKemAsyncWork(napi_env env, KemCtx *ctx, const char *name)
 {
-    napi_create_async_work(env, nullptr, GetResourceName(env, name),
+    napi_status ret = napi_create_async_work(env, nullptr, GetResourceName(env, name),
         [](napi_env env, void *data) { KemAsyncWorkProcess(env, data); },
         [](napi_env env, napi_status status, void *data) { KemAsyncWorkReturn(env, status, data); },
         static_cast<void *>(ctx), &ctx->asyncWork);
-    napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeKemCtx, "create async work failed!");
+    }
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeKemCtx, "queue async work failed!");
+    }
     return (ctx->asyncType == ASYNC_PROMISE) ? ctx->promise : NapiGetNull(env);
 }
 
@@ -427,7 +436,6 @@ napi_value NapiKem::JsDecapsulateSync(napi_env env, napi_callback_info info)
         return nullptr;
     }
     if (IsNapiValueNullOrUndefined(env, argv[PARAM1])) {
-        LOGE("WrappedKey is null or undefined.");
         guard.SetErrorCode(HCF_ERR_PARAMETER_CHECK_FAILED);
         NAPI_LOG_THROW(env, HCF_ERR_PARAMETER_CHECK_FAILED, "wrappedKey is null or undefined.");
         return nullptr;

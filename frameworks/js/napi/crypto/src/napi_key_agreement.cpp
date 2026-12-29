@@ -154,7 +154,10 @@ static bool BuildKeyAgreementJsCtx(napi_env env, napi_callback_info info, KeyAgr
     }
 
     if (ctx->asyncType == ASYNC_PROMISE) {
-        napi_create_promise(env, &ctx->deferred, &ctx->promise);
+        if (napi_create_promise(env, &ctx->deferred, &ctx->promise) != napi_ok) {
+            LOGE("create promise failed!");
+            return false;
+        }
         return true;
     } else {
         return GetCallbackFromJSParams(env, argv[expectedArgc - 1], &ctx->callback);
@@ -223,7 +226,7 @@ static napi_value NewKeyAgreementAsyncWork(napi_env env, KeyAgreementCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "generateSecret", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             KeyAgreementAsyncWorkProcess(env, data);
@@ -235,8 +238,14 @@ static napi_value NewKeyAgreementAsyncWork(napi_env env, KeyAgreementCtx *ctx)
         },
         static_cast<void *>(ctx),
         &ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeKeyAgreementCtx, "create async work failed!");
+    }
 
-    napi_queue_async_work(env, ctx->asyncWork);
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreeKeyAgreementCtx, "queue async work failed!");
+    }
     if (ctx->asyncType == ASYNC_PROMISE) {
         return ctx->promise;
     } else {

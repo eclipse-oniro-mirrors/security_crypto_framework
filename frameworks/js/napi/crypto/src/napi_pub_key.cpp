@@ -32,6 +32,7 @@ NapiPubKey::~NapiPubKey() {}
 
 struct PubKeyCtx {
     napi_env env = nullptr;
+    AsyncType asyncType = ASYNC_PROMISE;
     napi_ref pubKeyRef = nullptr;
     napi_deferred deferred = nullptr;
     napi_value promise = nullptr;
@@ -77,6 +78,7 @@ static HcfResult BuildPubKeyJsGetKeyDataCtx(napi_env env, napi_callback_info inf
     napi_value thisVar = nullptr;
     NapiPubKey *napiPubKey = nullptr;
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
+    context->asyncType = ASYNC_PROMISE;
     if (argc != expectedArgc) {
         LOGE("wrong argument num.");
         return HCF_INVALID_PARAMS;
@@ -140,7 +142,7 @@ static napi_value NewPubKeyJsGetKeyDataAsyncWork(napi_env env, PubKeyCtx *ctx)
     napi_value resourceName = nullptr;
     napi_create_string_utf8(env, "getKeyData", NAPI_AUTO_LENGTH, &resourceName);
 
-    napi_create_async_work(
+    napi_status ret = napi_create_async_work(
         env, nullptr, resourceName,
         [](napi_env env, void *data) {
             PubKeyJsGetKeyDataAsyncWorkProcess(env, data);
@@ -151,7 +153,13 @@ static napi_value NewPubKeyJsGetKeyDataAsyncWork(napi_env env, PubKeyCtx *ctx)
             return;
         },
         static_cast<void *>(ctx), &ctx->asyncWork);
-    napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePubKeyCtx, "create async work failed!");
+    }
+    ret = napi_queue_async_work(env, ctx->asyncWork);
+    if (ret != napi_ok) {
+        return HandleAsyncWorkFailure(env, ctx, FreePubKeyCtx, "queue async work failed!");
+    }
     return ctx->promise;
 }
 
