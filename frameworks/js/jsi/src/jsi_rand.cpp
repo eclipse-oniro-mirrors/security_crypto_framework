@@ -131,6 +131,7 @@ JSIValue CryptoFrameworkLiteModule::SetSeed(const JSIValue thisVal, const JSIVal
     JSIValue inVlaue = JSI::GetNamedProperty(args[ARRAY_INDEX_ZERO], "data");
     HcfBlob seedBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = ParseUint8ArrayToBlob(inVlaue, &seedBlob);
+    JSI::ReleaseValue(inVlaue);
     if (errCode != HCF_SUCCESS) {
         return ThrowErrorCodeResult(HCF_ERR_MALLOC);
     }

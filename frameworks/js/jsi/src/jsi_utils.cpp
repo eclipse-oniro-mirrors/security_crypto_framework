@@ -125,6 +125,7 @@ JSIValue ConstructJSIReturnResult(const HcfBlob *blob)
             JSIValue typedArray = JSI::CreateTypedArray(TypedArrayType::JSI_UINT8_ARRAY, blob->len, buffer, 0);
             JSI::ReleaseValue(buffer);
             JSI::SetNamedProperty(res, "data", typedArray);
+            JSI::ReleaseValue(typedArray);
         }
     } while (0);
     return res;
