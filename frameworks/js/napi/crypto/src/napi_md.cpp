@@ -153,7 +153,7 @@ static void MdSqueezeExecute(napi_env env, void *data)
     if (outBlob == nullptr) {
         LOGE("outBlob is null!");
         context->errCode = HCF_ERR_MALLOC;
-        context->errMsg = "malloc data blob failed";
+        context->errMsg = HcfGetErrMsgByErrCode(context->errCode);
         return;
     }
     context->errCode = mdObj->squeeze(mdObj, context->length, outBlob);
@@ -161,7 +161,7 @@ static void MdSqueezeExecute(napi_env env, void *data)
         HcfFree(outBlob);
         outBlob = nullptr;
         LOGE("squeeze failed!");
-        context->errMsg = "squeeze failed";
+        context->errMsg = HcfGetErrMsgByErrCode(context->errCode);
         return;
     }
     context->outBlob = outBlob;
@@ -523,13 +523,13 @@ napi_value NapiMd::JsMdSqueeze(napi_env env, napi_callback_info info)
 {
     MdCtx *context = static_cast<MdCtx *>(HcfMalloc(sizeof(MdCtx), 0));
     if (context == nullptr) {
-        NAPI_LOG_THROW(env, HCF_ERR_MALLOC, "malloc context failed");
+        HcfNapiLogThrowMappedMsg(env, HCF_ERR_MALLOC, "malloc context failed");
         return nullptr;
     }
 
     HcfResult res = BuildMdJsSqueezeCtx(env, info, context);
     if (res != HCF_SUCCESS) {
-        NAPI_LOG_THROW(env, res, "build context fail.");
+        HcfNapiLogThrowMappedMsg(env, res, "build context fail.");
         FreeCryptoFwkCtx(env, context);
         return nullptr;
     }
@@ -582,32 +582,32 @@ napi_value NapiMd::JsMdSqueezeSync(napi_env env, napi_callback_info info)
     napi_value argv[ARGS_SIZE_ONE] = { nullptr };
     napi_get_cb_info(env, info, &argc, argv, &thisVar, nullptr);
     if (argc != expectedArgsCount) {
-        NAPI_LOG_THROW(env, HCF_INVALID_PARAMS, "invalid parameters.");
+        HcfNapiLogThrowMappedMsg(env, HCF_INVALID_PARAMS, "invalid parameters.");
         return nullptr;
     }
 
     int32_t length = 0;
     if (!GetInt32FromJSParams(env, argv[PARAM0], length)) {
-        NAPI_LOG_THROW(env, HCF_INVALID_PARAMS, "invalid squeeze length parameter!");
+        HcfNapiLogThrowMappedMsg(env, HCF_INVALID_PARAMS, "invalid squeeze length parameter!");
         return nullptr;
     }
 
     napi_status status = napi_unwrap(env, thisVar, reinterpret_cast<void **>(&napiMd));
     if (status != napi_ok || napiMd == nullptr) {
-        NAPI_LOG_THROW(env, HCF_ERR_NAPI, "failed to unwrap NapiMd obj!");
+        HcfNapiLogThrowMappedMsg(env, HCF_ERR_NAPI, "failed to unwrap NapiMd obj!");
         return nullptr;
     }
 
     HcfMd *md = napiMd->GetMd();
     if (md == nullptr) {
-        NAPI_LOG_THROW(env, HCF_INVALID_PARAMS, "md is nullptr!");
+        HcfNapiLogThrowMappedMsg(env, HCF_INVALID_PARAMS, "md is nullptr!");
         return nullptr;
     }
 
     HcfBlob outBlob = { .data = nullptr, .len = 0 };
     HcfResult errCode = md->squeeze(md, length, &outBlob);
     if (errCode != HCF_SUCCESS) {
-        NAPI_LOG_THROW(env, errCode, "md squeezeSync failed!");
+        HcfNapiLogThrowMappedMsg(env, errCode, "md squeezeSync failed!");
         HcfBlobDataClearAndFree(&outBlob);
         return nullptr;
     }
@@ -616,7 +616,7 @@ napi_value NapiMd::JsMdSqueezeSync(napi_env env, napi_callback_info info)
     errCode = ConvertDataBlobToNapiValue(env, &outBlob, &instance);
     HcfBlobDataClearAndFree(&outBlob);
     if (errCode != HCF_SUCCESS) {
-        NAPI_LOG_THROW(env, errCode, "md convert dataBlob to napi_value failed!");
+        HcfNapiLogThrowMappedMsg(env, errCode, "md convert dataBlob to napi_value failed!");
         return nullptr;
     }
     return instance;

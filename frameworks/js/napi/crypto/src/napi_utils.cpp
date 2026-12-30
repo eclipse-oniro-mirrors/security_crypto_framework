@@ -2125,6 +2125,12 @@ napi_value GenerateBusinessErrorEx(napi_env env, HcfResult errCode, const char *
     return res;
 }
 
+void HcfNapiLogThrowMappedMsg(napi_env env, HcfResult code, const char *msg)
+{
+    LOGE("%{public}s", msg);
+    napi_throw(env, GenerateBusinessError(env, code, HcfGetErrMsgByErrCode(code)));
+}
+
 bool CheckArgsCount(napi_env env, size_t argc, size_t expectedCount, bool isSync)
 {
     if (isSync) {

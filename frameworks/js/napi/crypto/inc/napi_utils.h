@@ -32,6 +32,7 @@
 #include "signature.h"
 #include "js_api_metrics.h"
 #include "log.h"
+#include "crypto_error_msg.h"
 
 namespace OHOS {
 namespace CryptoFramework {
@@ -89,6 +90,8 @@ napi_value GetResourceName(napi_env env, const char *name);
 napi_value NapiGetNull(napi_env env);
 napi_value GenerateBusinessError(napi_env env, HcfResult errCode, const char *errMsg);
 napi_value GenerateBusinessErrorEx(napi_env env, HcfResult errCode, const char *errMsg);
+void HcfNapiLogThrowMappedMsg(napi_env env, HcfResult code, const char *msg);
+
 int32_t GetAsyKeySpecType(AsyKeySpecItem targetItemType);
 int32_t GetSignSpecType(SignSpecItem targetItemType);
 int32_t GetCipherSpecType(CipherSpecItem targetItemType);

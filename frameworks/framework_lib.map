@@ -24,6 +24,7 @@
     HcfObjDestroy;
     HcfBlobDataFree;
     HcfBlobDataClearAndFree;
+    HcfGetErrMsgByErrCode;
     FreeAsyKeySpec;
     DestroyAlg25519PriKeySpec;
     DestroyAlg25519PubKeySpec;
