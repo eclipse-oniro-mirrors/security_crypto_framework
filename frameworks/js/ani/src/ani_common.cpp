@@ -108,6 +108,14 @@ int ConvertResultCode(HcfResult res)
     return ERR_RUNTIME_ERROR;
 }
 
+void HcfAniLogThrowMappedMsg(HcfResult code, const char *msg)
+{
+    HcfResult err = code;
+    int rc = ConvertResultCode(err);
+    LOGE("%{public}s code: %{public}d", msg, rc);
+    set_business_error(rc, HcfGetErrMsgByErrCode(err));
+}
+
 template<typename T>
 void ArrayU8ToDataBlob(const T &arr, HcfBlob &blob)
 {

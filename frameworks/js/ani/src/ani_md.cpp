@@ -66,13 +66,13 @@ DataBlob MdImpl::DigestSync()
 DataBlob MdImpl::SqueezeSync(int32_t length)
 {
     if (this->md_ == nullptr) {
-        ANI_LOGE_THROW(HCF_ERR_ANI, "md obj is nullptr!");
+        HcfAniLogThrowMappedMsg(HCF_ERR_ANI, "md obj is nullptr!");
         return {};
     }
     HcfBlob outBlob = {};
     HcfResult res = this->md_->squeeze(this->md_, length, &outBlob);
     if (res != HCF_SUCCESS) {
-        ANI_LOGE_THROW(res, "md squeeze failed!");
+        HcfAniLogThrowMappedMsg(res, "md squeeze failed!");
         return {};
     }
     array<uint8_t> data = {};

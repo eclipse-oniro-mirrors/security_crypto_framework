@@ -28,6 +28,7 @@
 #include "object_base.h"
 #include "big_integer.h"
 #include "js_api_metrics.h"
+#include "crypto_error_msg.h"
 
 #include "key.h"
 #include "cipher.h"
@@ -59,6 +60,7 @@ constexpr int SPEC_ITEM_TYPE_BOOL = 5;
     } while (0)
 
 int ConvertResultCode(HcfResult res);
+void HcfAniLogThrowMappedMsg(HcfResult code, const char *msg);
 
 template<typename T>
 void ArrayU8ToDataBlob(const T &arr, HcfBlob &blob);
